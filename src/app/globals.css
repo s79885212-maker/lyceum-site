@@ -71,12 +71,6 @@ body {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Koʻzi ojizlar uchun rejim (header dagi koʻz tugmasi) */
-html.a11y {
-  font-size: 118%;
-  filter: grayscale(1) contrast(1.15);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee,
   .spin-slow,

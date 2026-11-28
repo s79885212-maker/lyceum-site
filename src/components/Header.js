@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Mail, Phone, Headset, Eye, Volume2, VolumeX, ChevronDown, Menu, X, MapPin, Clock } from "lucide-react";
+import { Mail, Phone, Headset, ChevronDown, Menu, X, MapPin, Clock } from "lucide-react";
 import Logo from "./Logo";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon, Flag } from "./BrandIcons";
 import { site, nav, languages } from "@/data/site";
@@ -20,32 +20,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [lang, setLang] = useState("uz");
-  const [a11y, setA11y] = useState(false);
-  const [voice, setVoice] = useState(false);
   const langRef = useRef(null);
-
-  // Koʻzi ojizlar rejimi
-  useEffect(() => {
-    document.documentElement.classList.toggle("a11y", a11y);
-  }, [a11y]);
-
-  // Ovozli rejim: belgilangan matnni ovoz chiqarib oʻqiydi
-  useEffect(() => {
-    if (!voice || typeof window === "undefined" || !window.speechSynthesis) return;
-    const speak = () => {
-      const text = window.getSelection()?.toString().trim();
-      if (!text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "ru" ? "ru-RU" : lang === "en" ? "en-US" : "uz-UZ";
-      window.speechSynthesis.speak(u);
-    };
-    document.addEventListener("mouseup", speak);
-    return () => {
-      document.removeEventListener("mouseup", speak);
-      window.speechSynthesis.cancel();
-    };
-  }, [voice, lang]);
 
   // Til menyusini tashqariga bosganda yopish
   useEffect(() => {
@@ -99,25 +74,6 @@ export default function Header() {
             </ul>
 
             <div className="flex shrink-0 items-center gap-1">
-              <button
-                type="button"
-                className={`${iconBtn} ${a11y ? "bg-white/15 text-white" : ""}`}
-                onClick={() => setA11y((v) => !v)}
-                aria-pressed={a11y}
-                title="Koʻzi ojizlar uchun versiya"
-              >
-                <Eye className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                className={`${iconBtn} ${voice ? "bg-white/15 text-white" : ""}`}
-                onClick={() => setVoice((v) => !v)}
-                aria-pressed={voice}
-                title="Ovozli rejim: matnni belgilang — u oʻqib beriladi"
-              >
-                {voice ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
-              </button>
-              <span className="mx-3 h-6 w-px bg-white/20" aria-hidden="true" />
               {socialLinks.map(({ href, label, Icon }) => (
                 <a key={label} href={href} className={iconBtn} aria-label={label} title={label}>
                   <Icon className="h-5 w-5" />
