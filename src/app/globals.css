@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Litsey ranglari: toʻq koʻk + koʻk + yashil */
+@theme {
+  --color-navy-950: #040b1e;
+  --color-navy-900: #08163a;
+  --color-navy-800: #0d2150;
+  --color-navy-700: #163068;
+  --color-navy-600: #22417f;
+  --color-brand-blue: #2f7cf6;
+  --color-brand-sky: #38bdf8;
+  --color-brand-green: #19b886;
+  --color-brand-teal: #14a3a8;
+  --color-paper: #f5f7fb;
+  --color-ink: #0b1630;
+  --color-muted: #5b6b8c;
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-manrope), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.brand-gradient {
+  background-image: linear-gradient(120deg, var(--color-brand-blue), var(--color-brand-green));
+}
+
+.brand-text {
+  background-image: linear-gradient(120deg, #6aa8ff, #3ddcaa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Eʼlonlar lentasi */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 120s linear infinite;
+}
+.spin-slower {
+  animation: spin-slow 180s linear infinite reverse;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Koʻzi ojizlar uchun rejim (header dagi koʻz tugmasi) */
+html.a11y {
+  font-size: 118%;
+  filter: grayscale(1) contrast(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .spin-slow,
+  .spin-slower,
+  .fade-up {
+    animation: none;
+  }
 }
