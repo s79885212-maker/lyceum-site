@@ -68,7 +68,7 @@ export default function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900/95 backdrop-blur supports-[backdrop-filter]:bg-navy-900/85">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900">
       <div className="mx-auto flex max-w-[1440px] items-center gap-6 px-4 py-3 lg:px-8 lg:py-4">
         <Logo />
 
