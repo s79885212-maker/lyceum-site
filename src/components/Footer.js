@@ -19,7 +19,7 @@ export default function Footer() {
   ];
   return (
     <footer id="contacts" className="scroll-mt-28 bg-navy-900 text-white/70">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-8 lg:py-20">
+      <div className="grid w-full gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-10 lg:py-20">
         <div>
           <Logo />
           <p className="mt-6 max-w-sm leading-relaxed">{site.fullName}</p>
@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 px-4 py-6 font-mono text-xs text-white/40 lg:px-8">
+        <div className="flex w-full flex-wrap justify-between gap-3 px-4 py-6 font-mono text-xs text-white/40 lg:px-10">
           <p>© 2026 {site.name}. Barcha huquqlar himoyalangan.</p>
           <p>SAMISI · Samarqand</p>
         </div>

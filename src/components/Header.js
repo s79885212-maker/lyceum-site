@@ -162,7 +162,7 @@ export default function Header() {
         aria-modal="true"
         aria-label="Menyu"
       >
-        <div className="mx-auto flex h-full max-w-[1440px] flex-col overflow-y-auto px-4 py-4 lg:px-8 lg:py-6">
+        <div className="flex h-full w-full flex-col overflow-y-auto px-4 py-4 lg:px-10 lg:py-6">
           <div className="flex items-center justify-between">
             <Logo compact />
             <button

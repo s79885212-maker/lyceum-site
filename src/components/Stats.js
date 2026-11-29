@@ -46,11 +46,11 @@ function Counter({ value, suffix }) {
 export default function Stats() {
   return (
     <section id="results" className="relative border-t border-white/10 bg-navy-900 text-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4">
+      <div className="grid w-full grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <div
             key={s.label}
-            className={`px-4 py-10 sm:px-8 lg:py-14 ${i % 2 === 1 ? "border-l border-white/10" : ""} ${
+            className={`px-4 py-10 sm:px-8 lg:px-10 lg:py-14 ${i % 2 === 1 ? "border-l border-white/10" : ""} ${
               i >= 2 ? "border-t border-white/10 lg:border-t-0" : ""
             } ${i === 2 ? "lg:border-l" : ""}`}
           >

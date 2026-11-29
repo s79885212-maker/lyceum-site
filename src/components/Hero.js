@@ -154,7 +154,7 @@ export default function Hero() {
       <Backdrop />
       <Orbit />
 
-      <div className="relative z-20 mx-auto flex min-h-[calc(100svh-72px)] max-w-[1440px] flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-8">
+      <div className="relative z-20 flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-10">
         <p className="fade-up font-mono text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-xs">
           Samarqand iqtisodiyot va servis instituti huzuridagi
         </p>

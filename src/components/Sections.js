@@ -49,7 +49,7 @@ export function Announcements() {
   const items = [...announcements, ...announcements];
   return (
     <section className="border-b border-navy-900/10 bg-white" aria-label="Eʼlonlar">
-      <div className="mx-auto flex max-w-[1440px] items-stretch">
+      <div className="flex w-full items-stretch">
         <p className="z-10 flex shrink-0 items-center gap-2 bg-brand-green px-4 py-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white sm:px-6">
           <Sparkles className="h-4 w-4" /> Eʼlonlar
         </p>
@@ -80,7 +80,7 @@ export function About() {
   ];
   return (
     <section id="about" className="scroll-mt-28 bg-paper py-20 lg:py-28">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-4 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-8">
+      <div className="grid w-full gap-14 px-4 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-10">
         <div>
           <SectionHead num="01" kicker="Litsey haqida" title="Bilimdan — natijaga." />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
@@ -115,7 +115,7 @@ export function About() {
 export function Directions() {
   return (
     <section id="directions" className="scroll-mt-28 bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="w-full px-4 lg:px-10">
         <SectionHead num="02" kicker="Taʼlim" title="Yoʻnalishlar" link={{ label: "Qabul shartlari", href: "#admission" }} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
           {directions.map((d, i) => {
@@ -162,7 +162,7 @@ export function News() {
   const [main, ...rest] = news;
   return (
     <section id="news" className="scroll-mt-28 bg-paper py-20 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="w-full px-4 lg:px-10">
         <SectionHead num="03" kicker="Matbuot xizmati" title="Yangiliklar" link={{ label: "Barchasi", href: "#news" }} />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
           <article className="group">
@@ -203,7 +203,7 @@ export function News() {
 export function Teachers() {
   return (
     <section id="teachers" className="scroll-mt-28 bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
+      <div className="w-full px-4 lg:px-10">
         <SectionHead num="04" kicker="Jamoa" title="Oʻqituvchilarimiz" link={{ label: "Barcha oʻqituvchilar", href: "#teachers" }} />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {teachers.map((t) => {
@@ -239,7 +239,7 @@ export function Admission() {
     <section id="admission" className="scroll-mt-28 relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
       <div className="absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-brand-blue/20 blur-3xl" aria-hidden="true" />
       <div className="absolute -bottom-40 left-0 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-14 px-4 lg:grid-cols-2 lg:px-8">
+      <div className="relative grid w-full gap-14 px-4 lg:grid-cols-2 lg:px-10">
         <div>
           <SectionHead num="05" kicker="2026/2027 oʻquv yili" title="Qabul ochiq" dark />
           <ol className="mt-10 space-y-5">
