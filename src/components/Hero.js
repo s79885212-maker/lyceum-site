@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { GraduationCap, Trophy, Award, Globe, Medal, Plane, ArrowDown, ArrowRight } from "lucide-react";
-import { heroResults } from "@/data/site";
 
 const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, plane: Plane };
 
@@ -35,7 +34,7 @@ function ResultCard({ item }) {
 }
 
 // Natijalar ellips boʻylab sekin aylanadi
-function Orbit() {
+function Orbit({ heroResults }) {
   const wrapRef = useRef(null);
   const itemRefs = useRef([]);
 
@@ -87,13 +86,13 @@ function Orbit() {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, []);
+  }, [heroResults.length]);
 
   return (
     <div ref={wrapRef} className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
       {heroResults.map((item, i) => (
         <div
-          key={item.label}
+          key={item.value}
           ref={(el) => (itemRefs.current[i] = el)}
           className="pointer-events-auto absolute left-0 top-0 transition-[filter] will-change-transform hover:brightness-110"
         >
@@ -148,15 +147,17 @@ function Backdrop() {
   );
 }
 
-export default function Hero() {
+export default function Hero({ c }) {
+  const { t, heroResults } = c;
+  const h = t.hero;
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">
       <Backdrop />
-      <Orbit />
+      <Orbit heroResults={heroResults} />
 
       <div className="relative z-20 flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-10">
         <p className="fade-up font-mono text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-xs">
-          Samarqand iqtisodiyot va servis instituti huzuridagi
+          {h.kicker}
         </p>
 
         <h1
@@ -170,14 +171,14 @@ export default function Hero() {
           className="fade-up mt-6 text-[clamp(28px,4.2vw,56px)] font-extrabold leading-tight tracking-tight"
           style={{ animationDelay: "160ms" }}
         >
-          Akademik <span className="brand-text">litsey.</span>
+          {h.line} <span className="brand-text">{h.accent}</span>
         </p>
 
         <p
           className="fade-up mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/60 sm:text-xl"
           style={{ animationDelay: "240ms" }}
         >
-          Oʻquvchilarni oliy taʼlimga chuqur tayyorlaydigan, natijaga yoʻnaltirilgan zamonaviy taʼlim maskani.
+          {h.text}
         </p>
 
         <div
@@ -188,29 +189,29 @@ export default function Hero() {
             href="#admission"
             className="inline-flex items-center justify-center gap-3 bg-white px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-navy-900 transition hover:bg-brand-green hover:text-white"
           >
-            <ArrowDown className="h-4 w-4" /> Hujjat topshirish
+            <ArrowDown className="h-4 w-4" /> {h.apply}
           </a>
           <a
             href="#directions"
             className="inline-flex items-center justify-center gap-3 border border-white/30 px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white/5"
           >
-            Yoʻnalishlar <ArrowRight className="h-4 w-4" />
+            {h.directions} <ArrowRight className="h-4 w-4" />
           </a>
         </div>
 
         <p className="fade-up mt-5 font-mono text-xs uppercase tracking-[0.22em] text-white/45" style={{ animationDelay: "380ms" }}>
-          2026/2027 oʻquv yili · qabul ochiq
+          {h.season}
         </p>
         <a
           href="#results"
           className="fade-up mt-3 text-base text-white/70 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
           style={{ animationDelay: "420ms" }}
         >
-          Barcha natijalarimiz bilan tanishing
+          {h.allResults}
         </a>
 
         {/* Mobil: natijalar lentasi */}
-        <div className="mt-12 w-screen overflow-hidden md:hidden" aria-label="Natijalar">
+        <div className="mt-12 w-screen overflow-hidden md:hidden" aria-label={h.results}>
           <div className="marquee flex w-max gap-6 px-4">
             {[...heroResults, ...heroResults].map((item, i) => (
               <div key={i} className="scale-90">
@@ -221,14 +222,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <nav className="absolute bottom-10 right-10 z-20 hidden text-right 2xl:block" aria-label="Tezkor havolalar">
-        {[
-          ["Yoʻnalishlar", "#directions"],
-          ["Natijalar", "#results"],
-          ["Oʻqituvchilar", "#teachers"],
-          ["Qabul", "#admission"],
-          ["Aloqa", "#contacts"],
-        ].map(([label, href]) => (
+      <nav className="absolute bottom-10 right-10 z-20 hidden text-right 2xl:block" aria-label={t.ui.mainMenu}>
+        {c.nav.filter((n) => ["#directions", "#results", "#teachers", "#admission", "#contacts"].includes(n.href)).map(({ label, href }) => (
           <a key={href} href={href} className="block font-display text-lg font-medium uppercase leading-snug tracking-wide text-white/45 transition hover:text-white">
             {label}
           </a>

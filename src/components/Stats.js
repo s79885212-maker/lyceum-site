@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { stats } from "@/data/site";
 
 // Raqam ekranga chiqqanda 0 dan sanab chiqadi
-function Counter({ value, suffix }) {
+function Counter({ value, suffix, lang }) {
   const ref = useRef(null);
   const [n, setN] = useState(0);
 
@@ -37,13 +36,14 @@ function Counter({ value, suffix }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {n.toLocaleString("ru-RU")}
+      {n.toLocaleString(lang === "en" ? "en-US" : "ru-RU")}
       {suffix}
     </span>
   );
 }
 
-export default function Stats() {
+export default function Stats({ c }) {
+  const { stats, lang } = c;
   return (
     <section id="results" className="relative border-t border-white/10 bg-navy-900 text-white">
       <div className="grid w-full grid-cols-2 lg:grid-cols-4">
@@ -55,7 +55,7 @@ export default function Stats() {
             } ${i === 2 ? "lg:border-l" : ""}`}
           >
             <p className="font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              <Counter value={s.value} suffix={s.suffix} />
+              <Counter value={s.value} suffix={s.suffix} lang={lang} />
             </p>
             <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/55 sm:text-xs">{s.label}</p>
           </div>

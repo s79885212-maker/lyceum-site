@@ -13,7 +13,6 @@ import {
   CalendarDays,
   FileText,
 } from "lucide-react";
-import { announcements, news, directions, teachers, site } from "@/data/site";
 import AdmissionForm from "./AdmissionForm";
 
 const directionIcons = { calculator: Calculator, chart: LineChart, flask: FlaskConical, languages: Languages };
@@ -45,13 +44,14 @@ export function SectionHead({ num, kicker, title, link, dark = false }) {
   );
 }
 
-export function Announcements() {
+export function Announcements({ c }) {
+  const { t, announcements } = c;
   const items = [...announcements, ...announcements];
   return (
-    <section className="border-b border-navy-900/10 bg-white" aria-label="Eʼlonlar">
+    <section className="border-b border-navy-900/10 bg-white" aria-label={t.announcementsTitle}>
       <div className="flex w-full items-stretch">
         <p className="z-10 flex shrink-0 items-center gap-2 bg-brand-green px-4 py-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white sm:px-6">
-          <Sparkles className="h-4 w-4" /> Eʼlonlar
+          <Sparkles className="h-4 w-4" /> {t.announcementsTitle}
         </p>
         <div className="relative flex-1 overflow-hidden">
           <ul className="marquee flex w-max items-center gap-10 py-4 pl-8">
@@ -72,26 +72,24 @@ export function Announcements() {
   );
 }
 
-export function About() {
-  const points = [
-    { Icon: BookOpen, title: "Chuqur bilim", text: "Ixtisoslashgan fanlar boʻyicha haftasiga qoʻshimcha soatlar." },
-    { Icon: Building2, title: "SamISI bilan hamkorlik", text: "Institut professorlari, laboratoriyalari va kutubxonasi." },
-    { Icon: Users, title: "Tajribali ustozlar", text: "Oliy toifali oʻqituvchilar va xalqaro sertifikat egalari." },
-  ];
+const aboutIcons = [BookOpen, Building2, Users];
+
+export function About({ c }) {
+  const a = c.t.about;
+  const points = a.points.map((p, i) => ({ ...p, Icon: aboutIcons[i] }));
   return (
     <section id="about" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="grid w-full gap-14 px-4 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-10">
         <div>
-          <SectionHead num="01" kicker="Litsey haqida" title="Bilimdan — natijaga." />
+          <SectionHead num="01" kicker={a.kicker} title={a.title} />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-            {site.fullName} — 9-sinfni tamomlagan oʻquvchilarni tanlangan yoʻnalish boʻyicha chuqurlashtirib oʻqitadi va
-            oliy taʼlim muassasalariga tayyorlaydi. Taʼlim jarayoni institut bazasida, zamonaviy sinfxona va laboratoriyalarda olib boriladi.
+            {c.t.site.fullName} {a.text}
           </p>
           <a
             href="#directions"
             className="group mt-8 inline-flex items-center gap-2 border-b-2 border-brand-blue pb-1 font-semibold text-navy-800 hover:text-brand-blue"
           >
-            Yoʻnalishlar bilan tanishish <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>
         </div>
         <ul className="grid content-start gap-4">
@@ -112,11 +110,12 @@ export function About() {
   );
 }
 
-export function Directions() {
+export function Directions({ c }) {
+  const { t, directions } = c;
   return (
     <section id="directions" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="02" kicker="Taʼlim" title="Yoʻnalishlar" link={{ label: "Qabul shartlari", href: "#admission" }} />
+        <SectionHead num="02" kicker={t.directions.kicker} title={t.directions.title} link={{ label: t.directions.link, href: "#admission" }} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
           {directions.map((d, i) => {
             const Icon = directionIcons[d.icon];
@@ -158,12 +157,13 @@ function NewsCover({ tag, big = false }) {
   );
 }
 
-export function News() {
+export function News({ c }) {
+  const { t, news } = c;
   const [main, ...rest] = news;
   return (
     <section id="news" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="03" kicker="Matbuot xizmati" title="Yangiliklar" link={{ label: "Barchasi", href: "#news" }} />
+        <SectionHead num="03" kicker={t.news.kicker} title={t.news.title} link={{ label: t.news.all, href: "#news" }} />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
           <article className="group">
             <NewsCover tag={main.tag} big />
@@ -200,11 +200,12 @@ export function News() {
   );
 }
 
-export function Teachers() {
+export function Teachers({ c }) {
+  const { t: tr, teachers } = c;
   return (
     <section id="teachers" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="04" kicker="Jamoa" title="Oʻqituvchilarimiz" link={{ label: "Barcha oʻqituvchilar", href: "#teachers" }} />
+        <SectionHead num="04" kicker={tr.teachers.kicker} title={tr.teachers.title} link={{ label: tr.teachers.all, href: "#teachers" }} />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {teachers.map((t) => {
             const initials = t.name.split(" ").map((w) => w[0]).join("");
@@ -228,20 +229,16 @@ export function Teachers() {
   );
 }
 
-export function Admission() {
-  const steps = [
-    "Onlayn ariza qoldiring yoki litseyga keling",
-    "Hujjatlarni topshiring: tugʻilganlik guvohnomasi, 9-sinf tabeli, 3×4 rasm",
-    "Kirish test sinovlaridan oʻting",
-    "Natijalar eʼlon qilinadi va oʻqishga qabul qilinasiz",
-  ];
+export function Admission({ c }) {
+  const a = c.t.admission;
+  const steps = a.steps;
   return (
     <section id="admission" className="scroll-mt-28 relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
       <div className="absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-brand-blue/20 blur-3xl" aria-hidden="true" />
       <div className="absolute -bottom-40 left-0 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" aria-hidden="true" />
       <div className="relative grid w-full gap-14 px-4 lg:grid-cols-2 lg:px-10">
         <div>
-          <SectionHead num="05" kicker="2026/2027 oʻquv yili" title="Qabul ochiq" dark />
+          <SectionHead num="05" kicker={a.kicker} title={a.title} dark />
           <ol className="mt-10 space-y-5">
             {steps.map((s, i) => (
               <li key={s} className="flex gap-5">
@@ -253,10 +250,10 @@ export function Admission() {
             ))}
           </ol>
           <a href="#" className="mt-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white">
-            <FileText className="h-4 w-4" /> Qabul nizomi (PDF)
+            <FileText className="h-4 w-4" /> {a.pdf}
           </a>
         </div>
-        <AdmissionForm />
+        <AdmissionForm f={a.form} directions={c.directions} />
       </div>
     </section>
   );
