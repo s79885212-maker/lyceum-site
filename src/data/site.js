@@ -24,7 +24,7 @@ export const languages = [
 ];
 
 // Menyu havolalari (nomlari tarjimada, tartibi bir xil)
-export const navHrefs = ["#", "#about", "#directions", "#results", "#news", "#teachers", "#admission", "#contacts"];
+export const navHrefs = ["#", "#about", "#directions", "#results", "#news", "#teachers", "#contacts"];
 
 // Hero atrofida aylanib yuradigan natijalar
 export const heroResults = [

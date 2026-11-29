@@ -11,9 +11,7 @@ import {
   Building2,
   Sparkles,
   CalendarDays,
-  FileText,
 } from "lucide-react";
-import AdmissionForm from "./AdmissionForm";
 
 const directionIcons = { calculator: Calculator, chart: LineChart, flask: FlaskConical, languages: Languages };
 
@@ -115,7 +113,7 @@ export function Directions({ c }) {
   return (
     <section id="directions" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="02" kicker={t.directions.kicker} title={t.directions.title} link={{ label: t.directions.link, href: "#admission" }} />
+        <SectionHead num="02" kicker={t.directions.kicker} title={t.directions.title} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
           {directions.map((d, i) => {
             const Icon = directionIcons[d.icon];
@@ -224,36 +222,6 @@ export function Teachers({ c }) {
             );
           })}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-export function Admission({ c }) {
-  const a = c.t.admission;
-  const steps = a.steps;
-  return (
-    <section id="admission" className="scroll-mt-28 relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
-      <div className="absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-brand-blue/20 blur-3xl" aria-hidden="true" />
-      <div className="absolute -bottom-40 left-0 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" aria-hidden="true" />
-      <div className="relative grid w-full gap-14 px-4 lg:grid-cols-2 lg:px-10">
-        <div>
-          <SectionHead num="05" kicker={a.kicker} title={a.title} dark />
-          <ol className="mt-10 space-y-5">
-            {steps.map((s, i) => (
-              <li key={s} className="flex gap-5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 font-mono text-sm text-brand-green">
-                  {i + 1}
-                </span>
-                <p className="pt-2 text-lg text-white/80">{s}</p>
-              </li>
-            ))}
-          </ol>
-          <a href="#" className="mt-10 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white">
-            <FileText className="h-4 w-4" /> {a.pdf}
-          </a>
-        </div>
-        <AdmissionForm f={a.form} directions={c.directions} />
       </div>
     </section>
   );

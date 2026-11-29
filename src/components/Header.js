@@ -226,13 +226,6 @@ export default function Header({ c }) {
                   </a>
                 ))}
               </div>
-              <a
-                href="#admission"
-                onClick={() => setMenuOpen(false)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-4 font-mono text-sm font-semibold uppercase tracking-[0.15em] text-navy-900 transition hover:bg-brand-green hover:text-white"
-              >
-                {t.ui.apply}
-              </a>
             </div>
           </div>
         </div>

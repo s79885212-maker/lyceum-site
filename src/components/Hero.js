@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { GraduationCap, Trophy, Award, Globe, Medal, Plane, ArrowDown, ArrowRight } from "lucide-react";
+import { GraduationCap, Trophy, Award, Globe, Medal, Plane, ArrowRight } from "lucide-react";
 
 const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, plane: Plane };
 
@@ -186,25 +186,21 @@ export default function Hero({ c }) {
           style={{ animationDelay: "320ms" }}
         >
           <a
-            href="#admission"
-            className="inline-flex items-center justify-center gap-3 bg-white px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-navy-900 transition hover:bg-brand-green hover:text-white"
-          >
-            <ArrowDown className="h-4 w-4" /> {h.apply}
-          </a>
-          <a
             href="#directions"
-            className="inline-flex items-center justify-center gap-3 border border-white/30 px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white/5"
+            className="inline-flex items-center justify-center gap-3 bg-white px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-navy-900 transition hover:bg-brand-green hover:text-white"
           >
             {h.directions} <ArrowRight className="h-4 w-4" />
           </a>
+          <a
+            href="#about"
+            className="inline-flex items-center justify-center gap-3 border border-white/30 px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white/5"
+          >
+            {c.nav[1].label}
+          </a>
         </div>
-
-        <p className="fade-up mt-5 font-mono text-xs uppercase tracking-[0.22em] text-white/45" style={{ animationDelay: "380ms" }}>
-          {h.season}
-        </p>
         <a
           href="#results"
-          className="fade-up mt-3 text-base text-white/70 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
+          className="fade-up mt-6 text-base text-white/70 underline decoration-white/30 underline-offset-4 transition hover:text-white hover:decoration-white"
           style={{ animationDelay: "420ms" }}
         >
           {h.allResults}
@@ -223,7 +219,7 @@ export default function Hero({ c }) {
       </div>
 
       <nav className="absolute bottom-10 right-10 z-20 hidden text-right 2xl:block" aria-label={t.ui.mainMenu}>
-        {c.nav.filter((n) => ["#directions", "#results", "#teachers", "#admission", "#contacts"].includes(n.href)).map(({ label, href }) => (
+        {c.nav.filter((n) => ["#directions", "#results", "#teachers", "#contacts"].includes(n.href)).map(({ label, href }) => (
           <a key={href} href={href} className="block font-display text-lg font-medium uppercase leading-snug tracking-wide text-white/45 transition hover:text-white">
             {label}
           </a>
