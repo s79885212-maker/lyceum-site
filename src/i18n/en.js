@@ -9,7 +9,7 @@ const en = {
     fullName: "Academic Lyceum at Samarkand Institute of Economics and Service",
     address: "Samarkand",
     hours: "Mon–Sat, 08:00–17:00",
-    logoSub: "Academic lyceum",
+    logoLines: ["Samarkand Lyceum of", "Economics and Service"],
   },
   ui: {
     callCenter: "Call center",

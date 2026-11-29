@@ -14,7 +14,7 @@ export default function Footer({ c }) {
     <footer id="contacts" className="scroll-mt-28 bg-navy-900 text-white/70">
       <div className="grid w-full gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-10 lg:py-20">
         <div>
-          <Logo lang={lang} sub={t.site.logoSub} />
+          <Logo lang={lang} lines={t.site.logoLines} />
           <p className="mt-6 max-w-sm leading-relaxed">{t.site.fullName}</p>
           <div className="mt-6 flex gap-2">
             {socials.map(([Icon, label, href]) => (

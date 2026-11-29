@@ -9,7 +9,7 @@ const uz = {
     fullName: "Samarqand iqtisodiyot va servis instituti huzuridagi akademik litsey",
     address: "Samarqand shahri",
     hours: "Dush–Shan, 08:00–17:00",
-    logoSub: "Akademik litsey",
+    logoLines: ["Samarqand iqtisodiyot va", "servis litseyi"],
   },
   ui: {
     callCenter: "Call markaz",

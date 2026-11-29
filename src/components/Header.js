@@ -59,8 +59,8 @@ export default function Header({ c }) {
   return (
     <>
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900">
-      <div className="flex w-full items-center gap-8 px-4 py-2 lg:px-10 lg:py-2">
-        <Logo lang={lang} sub={t.site.logoSub} />
+      <div className="flex w-full items-center gap-3 px-4 lg:gap-8 py-2 lg:px-10 lg:py-2">
+        <Logo lang={lang} lines={t.site.logoLines} />
 
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {/* 1-qator: kontaktlar + ikonkalar */}
@@ -98,14 +98,14 @@ export default function Header({ c }) {
           </div>
 
           {/* 2-qator: menyu + til + burger */}
-          <div className="flex items-center justify-end gap-3 xl:justify-between">
-            <nav className="hidden xl:block" aria-label={t.ui.mainMenu}>
+          <div className="flex items-center justify-end gap-3 2xl:justify-between">
+            <nav className="hidden 2xl:block" aria-label={t.ui.mainMenu}>
               <ul className="flex items-center gap-1">
                 {nav.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      className="rounded-full px-3 py-1 text-sm font-semibold text-white/75 transition hover:bg-white/8 hover:text-white"
+                      className="whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold text-white/75 transition hover:bg-white/8 hover:text-white"
                     >
                       {item.label}
                     </a>
@@ -177,7 +177,7 @@ export default function Header({ c }) {
       >
         <div className="flex h-full w-full flex-col overflow-y-auto px-4 py-4 lg:px-10 lg:py-6">
           <div className="flex items-center justify-between">
-            <Logo compact lang={lang} sub={t.site.logoSub} />
+            <Logo compact lang={lang} lines={t.site.logoLines} />
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

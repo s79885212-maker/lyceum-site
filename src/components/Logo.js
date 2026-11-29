@@ -17,15 +17,17 @@ export function LogoMark({ className = "h-12 w-12" }) {
   );
 }
 
-export default function Logo({ compact = false, lang = "uz", sub = "Akademik litsey" }) {
+// lines — litsey nomi ikki qatorda (tarjimalarda: site.logoLines)
+export default function Logo({ compact = false, lang = "uz", lines = [] }) {
   return (
-    <a href={`/${lang}`} className="flex items-center gap-3 text-white" aria-label="SAMISI">
-      <LogoMark className={compact ? "h-9 w-9" : "h-9 w-9 lg:h-10 lg:w-10"} />
-      <span className="leading-none">
-        <span className="block font-display text-lg font-bold tracking-wide lg:text-xl">SAMISI</span>
-        <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
-          {sub}
-        </span>
+    <a href={`/${lang}`} className="flex min-w-0 items-center gap-2.5 text-white sm:gap-3" aria-label={lines.join(" ")}>
+      <LogoMark className={compact ? "h-9 w-9" : "h-8 w-8 sm:h-9 sm:w-9 lg:h-11 lg:w-11"} />
+      <span className="font-sans text-[11px] font-bold uppercase leading-[1.25] tracking-[0.02em] sm:text-[13px] lg:text-[15px]">
+        {lines.map((line) => (
+          <span key={line} className="block whitespace-nowrap">
+            {line}
+          </span>
+        ))}
       </span>
     </a>
   );
