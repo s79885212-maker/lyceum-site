@@ -21,9 +21,7 @@ const en = {
   },
   nav: ["Home", "About", "Programs", "Results", "News", "Teachers", "Contacts"],
   hero: {
-    kicker: "At Samarkand Institute of Economics and Service",
-    line: "Academic",
-    accent: "lyceum.",
+    kicker: "Academic lyceum · since 2005",
     text: "A modern, results-driven school that thoroughly prepares students for university.",
     directions: "Programs",
     allResults: "See all our results",

@@ -161,18 +161,14 @@ export default function Hero({ c }) {
         </p>
 
         <h1
-          className="fade-up mt-6 font-display text-[clamp(64px,15vw,210px)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+          className="fade-up mt-6 font-display text-[clamp(34px,6.4vw,112px)] font-extrabold leading-[0.95] tracking-[-0.035em]"
           style={{ animationDelay: "80ms" }}
         >
-          <span className="bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent">SAMISI</span>
+          <span className="block bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-transparent">
+            {t.site.logoLines[0]}
+          </span>
+          <span className="brand-text block pb-[0.08em]">{t.site.logoLines[1]}</span>
         </h1>
-
-        <p
-          className="fade-up mt-6 text-[clamp(28px,4.2vw,56px)] font-extrabold leading-tight tracking-tight"
-          style={{ animationDelay: "160ms" }}
-        >
-          {h.line} <span className="brand-text">{h.accent}</span>
-        </p>
 
         <p
           className="fade-up mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/60 sm:text-xl"

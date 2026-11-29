@@ -21,9 +21,7 @@ const uz = {
   },
   nav: ["Bosh sahifa", "Litsey haqida", "Yoʻnalishlar", "Natijalar", "Yangiliklar", "Oʻqituvchilar", "Aloqa"],
   hero: {
-    kicker: "Samarqand iqtisodiyot va servis instituti huzuridagi",
-    line: "Akademik",
-    accent: "litsey.",
+    kicker: "Akademik litsey · 2005-yildan",
     text: "Oʻquvchilarni oliy taʼlimga chuqur tayyorlaydigan, natijaga yoʻnaltirilgan zamonaviy taʼlim maskani.",
     directions: "Yoʻnalishlar",
     allResults: "Barcha natijalarimiz bilan tanishing",
