@@ -44,10 +44,10 @@ export default function Header() {
   return (
     <>
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900">
-      <div className="mx-auto flex max-w-[1440px] items-center gap-6 px-4 py-3 lg:px-8 lg:py-4">
+      <div className="flex w-full items-center gap-8 px-4 py-2 lg:px-10 lg:py-2.5">
         <Logo />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           {/* 1-qator: kontaktlar + ikonkalar */}
           <div className="hidden items-center justify-between gap-6 lg:flex">
             <ul className="flex min-w-0 items-center gap-6 text-sm font-semibold text-white/90 xl:gap-8">
@@ -90,7 +90,7 @@ export default function Header() {
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      className="rounded-full px-3.5 py-2 text-[15px] font-semibold text-white/75 transition hover:bg-white/8 hover:text-white"
+                      className="rounded-full px-3 py-1.5 text-[15px] font-semibold text-white/75 transition hover:bg-white/8 hover:text-white"
                     >
                       {item.label}
                     </a>
@@ -106,7 +106,7 @@ export default function Header() {
                   onClick={() => setLangOpen((v) => !v)}
                   aria-expanded={langOpen}
                   aria-haspopup="listbox"
-                  className="flex h-12 items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 text-[15px] font-semibold text-white transition hover:bg-white/10 sm:h-14 sm:px-5"
+                  className="flex h-10 items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
                   <Flag code={lang} />
                   <span className="hidden sm:inline">{current.label}</span>
@@ -142,10 +142,10 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="grid h-12 w-12 place-items-center rounded-2xl border border-white/15 bg-white/5 text-white transition hover:bg-white/10 sm:h-14 sm:w-14"
+                className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:bg-white/10"
                 aria-label="Menyuni ochish"
               >
-                <Menu className="h-6 w-6" />
+                <Menu className="h-5 w-5" />
               </button>
             </div>
           </div>

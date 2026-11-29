@@ -79,7 +79,7 @@ export function About() {
     { Icon: Users, title: "Tajribali ustozlar", text: "Oliy toifali oʻqituvchilar va xalqaro sertifikat egalari." },
   ];
   return (
-    <section id="about" className="scroll-mt-40 bg-paper py-20 lg:py-28">
+    <section id="about" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="mx-auto grid max-w-[1440px] gap-14 px-4 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-8">
         <div>
           <SectionHead num="01" kicker="Litsey haqida" title="Bilimdan — natijaga." />
@@ -114,7 +114,7 @@ export function About() {
 
 export function Directions() {
   return (
-    <section id="directions" className="scroll-mt-40 bg-white py-20 lg:py-28">
+    <section id="directions" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
         <SectionHead num="02" kicker="Taʼlim" title="Yoʻnalishlar" link={{ label: "Qabul shartlari", href: "#admission" }} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
@@ -161,7 +161,7 @@ function NewsCover({ tag, big = false }) {
 export function News() {
   const [main, ...rest] = news;
   return (
-    <section id="news" className="scroll-mt-40 bg-paper py-20 lg:py-28">
+    <section id="news" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
         <SectionHead num="03" kicker="Matbuot xizmati" title="Yangiliklar" link={{ label: "Barchasi", href: "#news" }} />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
@@ -202,7 +202,7 @@ export function News() {
 
 export function Teachers() {
   return (
-    <section id="teachers" className="scroll-mt-40 bg-white py-20 lg:py-28">
+    <section id="teachers" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
         <SectionHead num="04" kicker="Jamoa" title="Oʻqituvchilarimiz" link={{ label: "Barcha oʻqituvchilar", href: "#teachers" }} />
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -236,7 +236,7 @@ export function Admission() {
     "Natijalar eʼlon qilinadi va oʻqishga qabul qilinasiz",
   ];
   return (
-    <section id="admission" className="scroll-mt-40 relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
+    <section id="admission" className="scroll-mt-28 relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
       <div className="absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-brand-blue/20 blur-3xl" aria-hidden="true" />
       <div className="absolute -bottom-40 left-0 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1440px] gap-14 px-4 lg:grid-cols-2 lg:px-8">

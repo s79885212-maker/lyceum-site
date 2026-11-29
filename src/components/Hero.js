@@ -154,13 +154,13 @@ export default function Hero() {
       <Backdrop />
       <Orbit />
 
-      <div className="relative z-20 mx-auto flex min-h-[calc(100svh-96px)] max-w-[1440px] flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-8">
+      <div className="relative z-20 mx-auto flex min-h-[calc(100svh-72px)] max-w-[1440px] flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-8">
         <p className="fade-up font-mono text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-xs">
           Samarqand iqtisodiyot va servis instituti huzuridagi
         </p>
 
         <h1
-          className="fade-up mt-6 font-display text-[clamp(64px,15vw,210px)] font-extrabold leading-[0.88] tracking-[-0.02em]"
+          className="fade-up mt-6 font-display text-[clamp(64px,15vw,210px)] font-extrabold leading-[0.88] tracking-[-0.045em]"
           style={{ animationDelay: "80ms" }}
         >
           <span className="bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent">SAMISI</span>

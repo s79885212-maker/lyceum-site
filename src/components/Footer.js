@@ -18,7 +18,7 @@ export default function Footer() {
     [YoutubeIcon, "YouTube", site.socials.youtube],
   ];
   return (
-    <footer id="contacts" className="scroll-mt-40 bg-navy-900 text-white/70">
+    <footer id="contacts" className="scroll-mt-28 bg-navy-900 text-white/70">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-8 lg:py-20">
         <div>
           <Logo />

@@ -1,15 +1,17 @@
-import { Manrope, Unbounded, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Matn uchun
+const inter = Inter({
+  variable: "--font-body",
   subsets: ["latin", "cyrillic"],
 });
 
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+// Sarlavhalar uchun
+const interTight = Inter_Tight({
+  variable: "--font-heading",
   subsets: ["latin", "cyrillic"],
-  weight: ["500", "700", "800"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const jetbrains = JetBrains_Mono({
@@ -27,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="uz"
-      className={`${manrope.variable} ${unbounded.variable} ${jetbrains.variable} antialiased`}
+      className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}
     >
       <body className="min-h-screen">{children}</body>
     </html>

@@ -15,8 +15,8 @@
   --color-ink: #0b1630;
   --color-muted: #5b6b8c;
 
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-display: var(--font-unbounded), var(--font-manrope), sans-serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 

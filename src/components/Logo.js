@@ -20,7 +20,7 @@ export function LogoMark({ className = "h-12 w-12" }) {
 export default function Logo({ compact = false }) {
   return (
     <a href="#" className="flex items-center gap-3 text-white" aria-label="SAMISI akademik litseyi — bosh sahifa">
-      <LogoMark className={compact ? "h-10 w-10" : "h-12 w-12 lg:h-14 lg:w-14"} />
+      <LogoMark className={compact ? "h-9 w-9" : "h-10 w-10 lg:h-12 lg:w-12"} />
       <span className="leading-none">
         <span className="block font-display text-xl font-bold tracking-wide lg:text-2xl">SAMISI</span>
         <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-white/60">
