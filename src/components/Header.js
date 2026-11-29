@@ -44,10 +44,10 @@ export default function Header() {
   return (
     <>
     <header className="sticky top-0 z-50 border-b border-white/10 bg-navy-900">
-      <div className="flex w-full items-center gap-8 px-4 py-2 lg:px-10 lg:py-2.5">
+      <div className="flex w-full items-center gap-8 px-4 py-2.5 lg:px-10 lg:py-3.5">
         <Logo />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           {/* 1-qator: kontaktlar + ikonkalar */}
           <div className="hidden items-center justify-between gap-6 lg:flex">
             <ul className="flex min-w-0 items-center gap-6 text-sm font-semibold text-white/90 xl:gap-8">
@@ -106,7 +106,7 @@ export default function Header() {
                   onClick={() => setLangOpen((v) => !v)}
                   aria-expanded={langOpen}
                   aria-haspopup="listbox"
-                  className="flex h-10 items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                  className="flex h-11 items-center gap-2.5 rounded-xl border border-white/15 bg-white/5 px-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
                 >
                   <Flag code={lang} />
                   <span className="hidden sm:inline">{current.label}</span>
@@ -142,7 +142,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="grid h-10 w-10 place-items-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:bg-white/10"
+                className="grid h-11 w-11 place-items-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:bg-white/10"
                 aria-label="Menyuni ochish"
               >
                 <Menu className="h-5 w-5" />
