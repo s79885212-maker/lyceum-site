@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { GraduationCap, Trophy, Award, Globe, Medal, Plane, ArrowRight } from "lucide-react";
 
 const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, plane: Plane };
@@ -14,8 +15,23 @@ const tile = {
   sky: "from-[#38bdf8] to-[#1683c4] shadow-[#38bdf8]/40",
 };
 
-function ResultCard({ item }) {
+function ResultCard({ item, small = false }) {
   const Icon = icons[item.icon] ?? Award;
+  if (small) {
+    return (
+      <div className="flex flex-col items-center gap-1.5">
+        <div
+          className={`relative grid h-[62px] w-[62px] place-items-center rounded-[17px] bg-gradient-to-br ${tile[item.color]} text-white shadow-xl ring-1 ring-white/25`}
+        >
+          <Icon className="absolute left-2 top-2 h-3.5 w-3.5 opacity-80" strokeWidth={2} />
+          <span className="mt-2.5 font-display text-[17px] font-bold leading-none tracking-tight">{item.value}</span>
+        </div>
+        <span className="max-w-[96px] bg-white px-1.5 py-0.5 text-center font-mono text-[8.5px] font-medium uppercase leading-tight tracking-[0.1em] text-navy-900">
+          {item.label}
+        </span>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col items-center gap-3">
       <div
@@ -33,8 +49,9 @@ function ResultCard({ item }) {
   );
 }
 
-// Natijalar ellips boʻylab sekin aylanadi
-function Orbit({ heroResults }) {
+// Kartalarni ellips boʻylab sekin aylantiradi.
+// rx, ry — ellips radiuslari (konteyner oʻlchamiga nisbatan), fade — markazdan oʻtganda xiralashish
+function useOrbit(n, { rx, ry, maxRx = 760, fade = true }) {
   const wrapRef = useRef(null);
   const itemRefs = useRef([]);
 
@@ -42,7 +59,6 @@ function Orbit({ heroResults }) {
     const wrap = wrapRef.current;
     if (!wrap) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const n = heroResults.length;
     let size = { w: wrap.clientWidth, h: wrap.clientHeight };
     const ro = new ResizeObserver(() => (size = { w: wrap.clientWidth, h: wrap.clientHeight }));
     ro.observe(wrap);
@@ -53,9 +69,9 @@ function Orbit({ heroResults }) {
 
     const place = () => {
       const cx = size.w / 2;
-      const cy = size.h * 0.5;
-      const a = Math.min(size.w * 0.43, 760);
-      const b = size.h * 0.47;
+      const cy = size.h / 2;
+      const a = Math.min(size.w * rx, maxRx);
+      const b = size.h * ry;
       itemRefs.current.forEach((el, i) => {
         if (!el) return;
         const t = angle0 + (i * Math.PI * 2) / n;
@@ -64,7 +80,7 @@ function Orbit({ heroResults }) {
         const depth = (Math.sin(t) + 1) / 2; // 0 = orqada (tepada), 1 = oldinda (pastda)
         const scale = 0.72 + depth * 0.28;
         // Markazdan (matn ustidan) oʻtayotganda karta xiralashib, matn ortiga "yashirinadi"
-        const side = Math.min(Math.max((Math.abs(Math.cos(t)) - 0.2) / 0.35, 0), 1);
+        const side = fade ? Math.min(Math.max((Math.abs(Math.cos(t)) - 0.2) / 0.35, 0), 1) : 1;
         el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${scale})`;
         el.style.opacity = String((0.6 + depth * 0.4) * (0.08 + side * 0.92));
         el.style.filter = side < 1 ? `blur(${(1 - side) * 3}px)` : "";
@@ -86,8 +102,14 @@ function Orbit({ heroResults }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
     };
-  }, [heroResults.length]);
+  }, [n, rx, ry, maxRx, fade]);
 
+  return { wrapRef, itemRefs };
+}
+
+// Katta ekran: natijalar butun hero atrofida aylanadi
+function Orbit({ heroResults }) {
+  const { wrapRef, itemRefs } = useOrbit(heroResults.length, { rx: 0.43, ry: 0.47 });
   return (
     <div ref={wrapRef} className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
       {heroResults.map((item, i) => (
@@ -97,6 +119,33 @@ function Orbit({ heroResults }) {
           className="pointer-events-auto absolute left-0 top-0 transition-[filter] will-change-transform hover:brightness-110"
         >
           <ResultCard item={item} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Telefon: natijalar litsey logotipi atrofida aylanadi
+function MiniOrbit({ heroResults, label }) {
+  const { wrapRef, itemRefs } = useOrbit(heroResults.length, { rx: 0.37, ry: 0.36, fade: false });
+  return (
+    <div
+      ref={wrapRef}
+      className="relative mx-auto mt-10 aspect-square w-full max-w-[380px] md:hidden"
+      role="img"
+      aria-label={`${label}: ${heroResults.map((r) => `${r.value} ${r.label}`).join(", ")}`}
+    >
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="50" rx="37" ry="36" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.3" />
+        <ellipse cx="50" cy="50" rx="24" ry="24" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="0.3" />
+      </svg>
+      <div className="absolute left-1/2 top-1/2 h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.35),transparent)] blur-xl" />
+      <span className="absolute left-1/2 top-1/2 z-[5] block h-[26%] w-[26%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-2xl ring-2 ring-white/20">
+        <Image src="/logo.jpg" alt="" fill sizes="110px" className="scale-[1.06] object-cover" />
+      </span>
+      {heroResults.map((item, i) => (
+        <div key={item.value} ref={(el) => (itemRefs.current[i] = el)} className="absolute left-0 top-0 will-change-transform" aria-hidden="true">
+          <ResultCard item={item} small />
         </div>
       ))}
     </div>
@@ -202,16 +251,8 @@ export default function Hero({ c }) {
           {h.allResults}
         </a>
 
-        {/* Mobil: natijalar lentasi */}
-        <div className="mt-12 w-screen overflow-hidden md:hidden" aria-label={h.results}>
-          <div className="marquee flex w-max gap-6 px-4">
-            {[...heroResults, ...heroResults].map((item, i) => (
-              <div key={i} className="scale-90">
-                <ResultCard item={item} />
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Telefon: natijalar logotip atrofida aylanadi */}
+        <MiniOrbit heroResults={heroResults} label={h.results} />
       </div>
 
       <nav className="absolute bottom-10 right-10 z-20 hidden text-right 2xl:block" aria-label={t.ui.mainMenu}>
