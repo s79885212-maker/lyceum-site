@@ -1,4 +1,4 @@
-import { Mail, Phone, Headset, MapPin, Clock } from "lucide-react";
+import { Mail, Phone, Printer, MapPin } from "lucide-react";
 import Logo from "./Logo";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon } from "./BrandIcons";
 export default function Footer({ c }) {
@@ -9,9 +9,9 @@ export default function Footer({ c }) {
     [TelegramIcon, "Telegram", c.socials.telegram],
     [InstagramIcon, "Instagram", c.socials.instagram],
     [YoutubeIcon, "YouTube", c.socials.youtube],
-  ];
+  ].filter(([, , href]) => href);
   return (
-    <footer id="contacts" className="scroll-mt-28 bg-navy-900 text-white/70">
+    <footer className="bg-navy-900 text-white/70">
       <div className="grid w-full gap-12 px-4 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:px-10 lg:py-20">
         <div>
           <Logo lang={lang} lines={t.site.logoLines} />
@@ -51,17 +51,16 @@ export default function Footer({ c }) {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{f.contacts}</p>
           <ul className="mt-5 space-y-3">
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {t.site.address}</li>
-            <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.phone}</li>
-            <li className="flex gap-3"><Headset className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.callCenter}</li>
-            <li className="flex gap-3"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.email}</li>
-            <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {t.site.hours}</li>
+            <li><a href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`} className="flex gap-3 transition hover:text-white"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.phone}</a></li>
+            <li className="flex gap-3"><Printer className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {t.ui.fax}: {contacts.fax}</li>
+            <li><a href={`mailto:${contacts.email}`} className="flex gap-3 transition hover:text-white"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.email}</a></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-white/10">
         <div className="flex w-full flex-wrap justify-between gap-3 px-4 py-6 font-mono text-xs text-white/40 lg:px-10">
           <p>© 2026 {t.site.name}. {f.rights}</p>
-          <p>SAMISI · {f.city}</p>
+          <p>{f.city} · 2005</p>
         </div>
       </div>
     </footer>

@@ -1,19 +1,24 @@
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
   Calculator,
   LineChart,
-  FlaskConical,
   Languages,
-  Eye,
+  Landmark,
   BookOpen,
-  Users,
-  Building2,
+  BedDouble,
+  Dumbbell,
   Sparkles,
-  CalendarDays,
+  MapPin,
+  Phone,
+  Printer,
+  Mail,
+  Navigation,
 } from "lucide-react";
+import { TelegramIcon } from "./BrandIcons";
 
-const directionIcons = { calculator: Calculator, chart: LineChart, flask: FlaskConical, languages: Languages };
+const directionIcons = { calculator: Calculator, chart: LineChart, languages: Languages, landmark: Landmark };
 
 export function SectionHead({ num, kicker, title, link, dark = false }) {
   return (
@@ -53,12 +58,9 @@ export function Announcements({ c }) {
         </p>
         <div className="relative flex-1 overflow-hidden">
           <ul className="marquee flex w-max items-center gap-10 py-4 pl-8">
-            {items.map((a, i) => (
-              <li key={i} className="flex items-center gap-3 whitespace-nowrap text-[15px]">
-                <span className="font-mono text-xs font-semibold text-brand-blue">{a.date}</span>
-                <a href="#news" className="font-semibold text-ink/85 hover:text-brand-blue">
-                  {a.text}
-                </a>
+            {items.map((text, i) => (
+              <li key={i} className="flex items-center gap-10 whitespace-nowrap text-[15px]" aria-hidden={i >= announcements.length}>
+                <span className="font-semibold text-ink/85">{text}</span>
                 <span className="text-brand-green" aria-hidden="true">✦</span>
               </li>
             ))}
@@ -70,7 +72,7 @@ export function Announcements({ c }) {
   );
 }
 
-const aboutIcons = [BookOpen, Building2, Users];
+const aboutIcons = [BedDouble, BookOpen, Dumbbell];
 
 export function About({ c }) {
   const a = c.t.about;
@@ -81,7 +83,7 @@ export function About({ c }) {
         <div>
           <SectionHead num="01" kicker={a.kicker} title={a.title} />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-            {c.t.site.fullName} {a.text}
+            <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
           </p>
           <a
             href="#directions"
@@ -89,6 +91,12 @@ export function About({ c }) {
           >
             {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>
+          <figure className="relative mt-10 aspect-[16/10] overflow-hidden rounded-3xl bg-navy-900">
+            <Image src="/photos/building.jpg" alt={a.photo} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <figcaption className="absolute bottom-4 left-4 bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-navy-900">
+              {a.photo}
+            </figcaption>
+          </figure>
         </div>
         <ul className="grid content-start gap-4">
           {points.map(({ Icon, title, text }) => (
@@ -98,7 +106,7 @@ export function About({ c }) {
               </span>
               <div>
                 <p className="text-lg font-bold">{title}</p>
-                <p className="mt-1 text-muted">{text}</p>
+                <p className="mt-1 leading-relaxed text-muted">{text}</p>
               </div>
             </li>
           ))}
@@ -110,85 +118,84 @@ export function About({ c }) {
 
 export function Directions({ c }) {
   const { t, directions } = c;
+  const d0 = t.directions;
   return (
     <section id="directions" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="02" kicker={t.directions.kicker} title={t.directions.title} />
+        <SectionHead num="02" kicker={d0.kicker} title={d0.title} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
           {directions.map((d, i) => {
             const Icon = directionIcons[d.icon];
             return (
               <li key={d.title} className="group relative flex flex-col bg-white p-8 transition hover:bg-navy-900">
-                <span className="font-mono text-xs text-muted group-hover:text-white/40">{String(i + 1).padStart(2, "0")}</span>
-                <Icon className="mt-8 h-10 w-10 text-brand-blue transition group-hover:text-brand-green" strokeWidth={1.5} />
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-xs text-muted group-hover:text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="text-right">
+                    <span className="font-display text-4xl font-bold text-navy-900 group-hover:text-white">{d.places}</span>
+                    <span className="ml-1.5 font-mono text-xs uppercase tracking-[0.15em] text-muted group-hover:text-white/50">{d0.places}</span>
+                  </p>
+                </div>
+                <Icon className="mt-6 h-10 w-10 text-brand-blue transition group-hover:text-brand-green" strokeWidth={1.5} />
                 <p className="mt-6 font-display text-2xl font-bold group-hover:text-white">{d.title}</p>
                 <p className="mt-2 font-mono text-xs uppercase tracking-[0.15em] text-brand-green">{d.subjects}</p>
-                <p className="mt-4 flex-1 leading-relaxed text-muted group-hover:text-white/65">{d.text}</p>
+                <p className="mt-4 flex-1 leading-relaxed text-muted group-hover:text-white/65">
+                  {d.groups}
+                  {d.ru > 0 && (
+                    <>
+                      <br />
+                      <span className="text-sm">
+                        {d0.ruGroup}: {d.ru}
+                      </span>
+                    </>
+                  )}
+                </p>
                 <ArrowUpRight className="mt-8 h-6 w-6 text-navy-900/30 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white" />
               </li>
             );
           })}
+        </ul>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {d0.summary.map((s) => (
+            <li key={s} className="rounded-full border border-navy-900/10 bg-paper px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-navy-800">
+              {s}
+            </li>
+          ))}
         </ul>
       </div>
     </section>
   );
 }
 
-function NewsCover({ tag, big = false }) {
+export function Life({ c }) {
+  const { t, life } = c;
+  const [main, ...rest] = life;
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-navy-900 ${big ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
-      <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-blue/40 blur-3xl" />
-      <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-brand-green/30 blur-3xl" />
-      <svg className="absolute inset-0 h-full w-full opacity-20" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M32 0H0V32" fill="none" stroke="white" strokeWidth="0.5" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid)" />
-      </svg>
-      <span className="absolute left-4 top-4 bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-navy-900">
-        {tag}
-      </span>
-      <span className="absolute bottom-4 right-5 font-display text-5xl font-extrabold text-white/10">SAMISI</span>
-    </div>
-  );
-}
-
-export function News({ c }) {
-  const { t, news } = c;
-  const [main, ...rest] = news;
-  return (
-    <section id="news" className="scroll-mt-28 bg-paper py-20 lg:py-28">
+    <section id="life" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="03" kicker={t.news.kicker} title={t.news.title} link={{ label: t.news.all, href: "#news" }} />
+        <SectionHead num="03" kicker={t.life.kicker} title={t.life.title} />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
-          <article className="group">
-            <NewsCover tag={main.tag} big />
-            <p className="mt-6 flex items-center gap-4 font-mono text-xs text-muted">
-              <span className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5" /> {main.date}</span>
-              <span className="flex items-center gap-1.5"><Eye className="h-3.5 w-3.5" /> {main.views}</span>
-            </p>
-            <h3 className="mt-3 text-2xl font-extrabold leading-snug tracking-tight group-hover:text-brand-blue sm:text-3xl">
-              <a href="#news">{main.title}</a>
-            </h3>
-            <p className="mt-3 text-lg leading-relaxed text-muted">{main.excerpt}</p>
+          <article>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-navy-900">
+              <Image src={main.image} alt={main.title} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+              <span className="absolute left-4 top-4 bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-navy-900">
+                {main.tag}
+              </span>
+            </div>
+            <h3 className="mt-6 text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl">{main.title}</h3>
+            <p className="mt-3 text-lg leading-relaxed text-muted">{main.text}</p>
           </article>
 
           <ol className="divide-y divide-navy-900/10 border-y border-navy-900/10">
-            {rest.map((n, i) => (
-              <li key={n.title}>
-                <a href="#news" className="group flex gap-5 py-6">
-                  <span className="font-mono text-sm text-brand-blue">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="flex-1">
-                    <p className="flex items-center gap-3 font-mono text-xs text-muted">
-                      {n.date} <span className="text-navy-900/20">·</span> {n.tag}
-                      <span className="text-navy-900/20">·</span> <Eye className="h-3.5 w-3.5" /> {n.views}
-                    </p>
-                    <p className="mt-2 text-lg font-bold leading-snug group-hover:text-brand-blue">{n.title}</p>
-                  </div>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-navy-900/25 transition group-hover:text-brand-blue" />
-                </a>
+            {rest.map((n) => (
+              <li key={n.title} className="flex gap-5 py-6">
+                <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-navy-900 sm:w-40">
+                  <Image src={n.image} alt={n.title} fill sizes="160px" className="object-cover" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-xs uppercase tracking-[0.15em] text-brand-blue">{n.tag}</p>
+                  <p className="mt-2 text-lg font-bold leading-snug">{n.title}</p>
+                  <p className="mt-2 hidden leading-relaxed text-muted sm:block">{n.text}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -198,30 +205,99 @@ export function News({ c }) {
   );
 }
 
-export function Teachers({ c }) {
-  const { t: tr, teachers } = c;
+export function Staff({ c }) {
+  const { t, staff } = c;
+  const [lead, ...rest] = staff;
   return (
     <section id="teachers" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="04" kicker={tr.teachers.kicker} title={tr.teachers.title} link={{ label: tr.teachers.all, href: "#teachers" }} />
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {teachers.map((t) => {
-            const initials = t.name.split(" ").map((w) => w[0]).join("");
-            return (
-              <li key={t.name} className="group">
-                <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-2xl bg-paper">
-                  <div className="brand-gradient absolute inset-x-0 bottom-0 h-1/2 opacity-0 transition duration-500 group-hover:opacity-15" />
-                  <span className="font-display text-6xl font-bold text-navy-900/15">{initials}</span>
-                  <span className="absolute bottom-4 left-4 bg-navy-900 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-white">
-                    {t.subject}
-                  </span>
-                </div>
-                <p className="mt-4 text-lg font-bold">{t.name}</p>
-                <p className="text-muted">{t.note}</p>
+        <SectionHead num="04" kicker={t.staff.kicker} title={t.staff.title} />
+        <p className="mt-6 max-w-2xl text-lg text-muted">{t.staff.text}</p>
+        <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_2fr]">
+          <div className="brand-gradient relative overflow-hidden rounded-3xl p-8 text-white lg:p-10">
+            <p className="font-display text-7xl font-bold tracking-tight lg:text-8xl">{lead.value}</p>
+            <p className="mt-4 text-xl font-bold">{lead.label}</p>
+            <p className="mt-1 text-white/80">{lead.note}</p>
+          </div>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {rest.map((s) => (
+              <li key={s.label} className="rounded-3xl border border-navy-900/10 bg-paper p-6">
+                <p className="font-display text-4xl font-bold text-navy-900 lg:text-5xl">{s.value}</p>
+                <p className="mt-3 font-semibold leading-snug">{s.label}</p>
+                {s.note && <p className="mt-1 text-sm text-muted">{s.note}</p>}
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Contact({ c }) {
+  const { t, contacts, map } = c;
+  const tel = (n) => `tel:${n.replace(/[^\d+]/g, "")}`;
+  const rows = [
+    { Icon: MapPin, label: t.ui.address, value: t.site.address },
+    { Icon: Phone, label: t.ui.phone, value: contacts.phone, href: tel(contacts.phone) },
+    { Icon: Printer, label: t.ui.fax, value: contacts.fax },
+    { Icon: Mail, label: t.ui.email, value: contacts.email, href: `mailto:${contacts.email}` },
+    { Icon: TelegramIcon, label: "Telegram", value: contacts.telegram, href: c.socials.telegram },
+  ];
+  return (
+    <section id="contacts" className="scroll-mt-28 bg-paper py-20 lg:py-28">
+      <div className="w-full px-4 lg:px-10">
+        <SectionHead num="05" kicker={t.contact.kicker} title={t.contact.title} />
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
+          <div className="flex flex-col rounded-3xl bg-navy-900 p-8 text-white lg:p-10">
+            <ul className="space-y-6">
+              {rows.map(({ Icon, label, value, href }) => (
+                <li key={label} className="flex gap-4">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-green">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">{label}</p>
+                    {href ? (
+                      <a href={href} className="mt-1 block break-words font-semibold transition hover:text-brand-green">
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="mt-1 break-words font-semibold">{value}</p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto flex flex-wrap gap-3 pt-10">
+              <a
+                href={map.google}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-white px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-navy-900 transition hover:bg-brand-green hover:text-white"
+              >
+                <Navigation className="h-4 w-4" /> {t.contact.route}
+              </a>
+              <a
+                href={map.yandex}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.15em] text-white transition hover:border-white"
+              >
+                Yandex
+              </a>
+            </div>
+          </div>
+          <div className="relative min-h-[360px] overflow-hidden rounded-3xl border border-navy-900/10 bg-white lg:min-h-[520px]">
+            <iframe
+              src={map.embed}
+              title={t.contact.mapTitle}
+              className="absolute inset-0 h-full w-full"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

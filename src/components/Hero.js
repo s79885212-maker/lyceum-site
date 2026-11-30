@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { GraduationCap, Trophy, Award, Globe, Medal, Plane, ArrowRight } from "lucide-react";
+import { GraduationCap, Trophy, Award, Globe, Medal, Users, House, ArrowRight } from "lucide-react";
 
-const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, plane: Plane };
+const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, users: Users, home: House };
 
 const tile = {
   blue: "from-[#2f7cf6] to-[#1d4fc4] shadow-[#2f7cf6]/40",
@@ -210,13 +210,18 @@ export default function Hero({ c }) {
         </p>
 
         <h1
-          className="fade-up mt-6 font-display text-[clamp(34px,6.4vw,112px)] font-extrabold leading-[0.95] tracking-[-0.035em]"
+          className="fade-up mt-6 font-display text-[clamp(32px,6vw,104px)] font-extrabold leading-[0.98] tracking-[-0.035em]"
           style={{ animationDelay: "80ms" }}
         >
-          <span className="block bg-gradient-to-b from-white via-white to-white/75 bg-clip-text text-transparent">
-            {t.site.logoLines[0]}
-          </span>
-          <span className="brand-text block pb-[0.08em]">{t.site.logoLines[1]}</span>
+          {t.site.heroLines.map((line, i, all) =>
+            i === all.length - 1 ? (
+              <span key={line} className="brand-text block pb-[0.08em]">{line}</span>
+            ) : (
+              <span key={line} className="block bg-gradient-to-b from-white via-white to-white/80 bg-clip-text text-transparent">
+                {line}
+              </span>
+            ),
+          )}
         </h1>
 
         <p

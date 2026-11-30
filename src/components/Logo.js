@@ -14,9 +14,9 @@ export default function Logo({ compact = false, lang = "uz", lines = [] }) {
   return (
     <a href={`/${lang}`} className="flex min-w-0 items-center gap-2.5 text-white sm:gap-3" aria-label={lines.join(" ")}>
       <LogoMark className={compact ? "h-10 w-10" : "h-9 w-9 sm:h-10 sm:w-10 lg:h-12 lg:w-12"} />
-      <span className="font-sans text-[11px] font-bold uppercase leading-[1.25] tracking-[0.02em] sm:text-[13px] lg:text-[15px]">
+      <span className="min-w-0 font-sans text-[10px] font-bold uppercase leading-[1.2] tracking-[0.01em] sm:text-[12px] sm:leading-[1.25] lg:text-[14px] 2xl:text-[15px]">
         {lines.map((line) => (
-          <span key={line} className="block whitespace-nowrap">
+          <span key={line} className="block sm:whitespace-nowrap">
             {line}
           </span>
         ))}

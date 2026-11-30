@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Mail, Phone, Headset, ChevronDown, Menu, X, MapPin, Clock } from "lucide-react";
+import { Mail, Phone, Printer, ChevronDown, Menu, X, MapPin } from "lucide-react";
 import Logo from "./Logo";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon, Flag } from "./BrandIcons";
 
@@ -11,7 +11,7 @@ const socialLinks = (socials) => [
   { href: socials.telegram, label: "Telegram", Icon: TelegramIcon },
   { href: socials.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: socials.youtube, label: "YouTube", Icon: YoutubeIcon },
-];
+].filter((s) => s.href); // havolasi yoʻqlari koʻrsatilmaydi
 
 const iconBtn =
   "grid h-8 w-8 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-green";
@@ -62,7 +62,7 @@ export default function Header({ c }) {
       <div className="flex w-full items-center gap-3 px-4 lg:gap-8 py-2 lg:px-10 lg:py-2">
         <Logo lang={lang} lines={t.site.logoLines} />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-max flex-1 flex-col gap-1 lg:min-w-0">
           {/* 1-qator: kontaktlar + ikonkalar */}
           <div className="hidden items-center justify-between gap-6 lg:flex">
             <ul className="flex min-w-0 items-center gap-6 text-[13px] font-semibold text-white/90 xl:gap-8">
@@ -71,19 +71,14 @@ export default function Header({ c }) {
                   <Mail className="h-4 w-4 text-white/60" /> {site.email}
                 </a>
               </li>
-              <li className="hidden 2xl:block">
-                <a href={`mailto:${site.email2}`} className="flex items-center gap-2 transition hover:text-brand-green">
-                  <Mail className="h-4 w-4 text-white/60" /> {site.email2}
-                </a>
-              </li>
               <li>
                 <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
                   <Phone className="h-4 w-4 text-white/60" /> {site.phone}
                 </a>
               </li>
               <li className="hidden xl:block">
-                <a href={`tel:${site.callCenter.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
-                  <Headset className="h-4 w-4 text-white/60" /> {t.ui.callCenter}: {site.callCenter}
+                <a href="#contacts" className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
+                  <MapPin className="h-4 w-4 text-white/60" /> {t.site.address}
                 </a>
               </li>
             </ul>
@@ -212,11 +207,10 @@ export default function Header({ c }) {
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{t.ui.contacts}</p>
                 <ul className="mt-4 space-y-3 text-base font-semibold">
-                  <li className="flex items-center gap-3"><Phone className="h-4 w-4 text-brand-green" /> {site.phone}</li>
-                  <li className="flex items-center gap-3"><Headset className="h-4 w-4 text-brand-green" /> {site.callCenter}</li>
-                  <li className="flex items-center gap-3"><Mail className="h-4 w-4 text-brand-green" /> {site.email}</li>
-                  <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-brand-green" /> {t.site.address}</li>
-                  <li className="flex items-center gap-3"><Clock className="h-4 w-4 text-brand-green" /> {t.site.hours}</li>
+                  <li><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 shrink-0 text-brand-green" /> {site.phone}</a></li>
+                  <li className="flex items-center gap-3"><Printer className="h-4 w-4 shrink-0 text-brand-green" /> {t.ui.fax}: {site.fax}</li>
+                  <li><a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white"><Mail className="h-4 w-4 shrink-0 text-brand-green" /> {site.email}</a></li>
+                  <li className="flex items-start gap-3"><MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-green" /> {t.site.address}</li>
                 </ul>
               </div>
               <div className="flex gap-2">

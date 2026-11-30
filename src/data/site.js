@@ -1,20 +1,28 @@
-// Barcha tillar uchun umumiy maʼlumotlar (raqamlar, kontaktlar, ikonkalar).
+// Barcha tillar uchun umumiy maʼlumotlar (raqamlar, kontaktlar, ikonkalar, rasmlar).
 // Matnlar esa src/i18n/uz.js, ru.js, en.js fayllarida.
-// Keyinchalik bular admin paneldan (Payload CMS) olinadi.
-// ⚠️ Hozircha raqamlar va kontaktlar — namunaviy (vaqtinchalik).
+// Manba: litseyning 2026-yilgi bukleti. Keyinchalik bular admin paneldan olinadi.
 
 export const contacts = {
-  email: "info@samisi-litsey.uz",
-  email2: "qabul@samisi-litsey.uz",
-  phone: "+998 66 000-00-00",
-  callCenter: "+998 66 000-00-01",
+  phone: "+998 93 356-89-31",
+  fax: "+998 66 233-95-56",
+  email: "samisi_al@mail.ru",
+  telegram: "@LITSEY_QABUL",
 };
 
+// Xarita: Samarqand sh., Amir Temur koʻchasi, 70
+const mapQuery = encodeURIComponent("Samarqand, Amir Temur ko'chasi 70");
+export const map = {
+  embed: `https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`,
+  google: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  yandex: `https://yandex.uz/maps/?text=${mapQuery}`,
+};
+
+// Faqat haqiqiy havolasi borlari koʻrsatiladi ("" — yashiriladi)
 export const socials = {
-  facebook: "#",
-  instagram: "#",
-  telegram: "#",
-  youtube: "#",
+  telegram: "https://t.me/LITSEY_QABUL",
+  facebook: "",
+  instagram: "",
+  youtube: "",
 };
 
 export const languages = [
@@ -24,42 +32,37 @@ export const languages = [
 ];
 
 // Menyu havolalari (nomlari tarjimada, tartibi bir xil)
-export const navHrefs = ["#", "#about", "#directions", "#results", "#news", "#teachers", "#contacts"];
+export const navHrefs = ["#", "#about", "#directions", "#results", "#life", "#teachers", "#contacts"];
 
 // Hero atrofida aylanib yuradigan natijalar
 export const heroResults = [
-  { value: "96%", icon: "graduation", color: "blue" },
-  { value: "47", icon: "trophy", color: "green" },
-  { value: "212", icon: "award", color: "teal" },
-  { value: "7.0+", icon: "globe", color: "indigo" },
-  { value: "№1", icon: "medal", color: "emerald" },
-  { value: "38", icon: "plane", color: "sky" },
+  { value: "92%", icon: "graduation", color: "blue" },
+  { value: "3", icon: "globe", color: "green" },
+  { value: "10", icon: "trophy", color: "teal" },
+  { value: "125", icon: "award", color: "indigo" },
+  { value: "63", icon: "users", color: "emerald" },
+  { value: "240", icon: "home", color: "sky" },
 ];
 
 export const stats = [
-  { value: 850, suffix: "+" },
-  { value: 64, suffix: "+" },
+  { value: 572, suffix: "" },
+  { value: 63, suffix: "" },
   { value: 4, suffix: "" },
-  { value: 96, suffix: "%" },
+  { value: 92, suffix: "%" },
 ];
 
-export const announcementDates = ["28.11", "25.11", "22.11", "18.11", "15.11"];
-
-export const news = [
-  { date: "26.11.2026", views: 214 },
-  { date: "24.11.2026", views: 157 },
-  { date: "20.11.2026", views: 189 },
-  { date: "18.11.2026", views: 132 },
-  { date: "14.11.2026", views: 241 },
+// Yoʻnalishlar: ikonka, qabul oʻrinlari (jami / shundan rus guruhi)
+export const directions = [
+  { icon: "chart", places: 156, ru: 26 },
+  { icon: "calculator", places: 26, ru: 0 },
+  { icon: "languages", places: 78, ru: 26 },
+  { icon: "landmark", places: 26, ru: 0 },
 ];
 
-export const directionIcons = ["calculator", "chart", "flask", "languages"];
+// Ilmiy salohiyat — raqamlar (nomlari tarjimada)
+export const staff = [63, 63, 4, 34, 9, 5, 3];
 
-export const teachers = [
-  { name: "Karimova Dilnoza" },
-  { name: "Rahimov Bekzod" },
-  { name: "Yusupova Malika" },
-  { name: "Toshmatov Jahongir" },
-];
+// "Hayotimizdan" boʻlimi rasmlari
+export const life = ["/photos/awards.jpg", "/photos/sport.jpg", "/photos/tourism.jpg", "/photos/cefr.jpg"];
 
-export const usefulHrefs = ["https://sies.uz", "https://uzedu.uz", "https://uzbmb.uz", "https://my.gov.uz"];
+export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.uz", "https://my.gov.uz"];

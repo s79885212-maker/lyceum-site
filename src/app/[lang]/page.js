@@ -3,7 +3,7 @@ import { hasLocale, getContent } from "@/i18n";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
-import { Announcements, About, Directions, News, Teachers } from "@/components/Sections";
+import { Announcements, About, Directions, Life, Staff, Contact } from "@/components/Sections";
 import Footer from "@/components/Footer";
 
 export default async function Home({ params }) {
@@ -22,8 +22,9 @@ export default async function Home({ params }) {
         <Announcements c={c} />
         <About c={c} />
         <Directions c={c} />
-        <News c={c} />
-        <Teachers c={c} />
+        <Life c={c} />
+        <Staff c={c} />
+        <Contact c={c} />
       </main>
       <Footer c={c} />
     </>
