@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { GraduationCap, Trophy, Award, Globe, Medal, Users, House, ArrowRight } from "lucide-react";
+import { GraduationCap, Trophy, Award, Globe, Medal, House, ArrowRight } from "lucide-react";
 
-const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, users: Users, home: House };
+const icons = { graduation: GraduationCap, trophy: Trophy, award: Award, globe: Globe, medal: Medal, home: House };
 
 const tile = {
   blue: "from-[#2f7cf6] to-[#1d4fc4] shadow-[#2f7cf6]/40",
@@ -15,34 +15,40 @@ const tile = {
   sky: "from-[#38bdf8] to-[#1683c4] shadow-[#38bdf8]/40",
 };
 
+// Natija kartasi: yutuq rasmi + raqam (small — telefon uchun)
 function ResultCard({ item, small = false }) {
   const Icon = icons[item.icon] ?? Award;
-  if (small) {
-    return (
-      <div className="flex flex-col items-center gap-1.5">
-        <div
-          className={`relative grid h-[62px] w-[62px] place-items-center rounded-[17px] bg-gradient-to-br ${tile[item.color]} text-white shadow-xl ring-1 ring-white/25`}
-        >
-          <Icon className="absolute left-2 top-2 h-3.5 w-3.5 opacity-80" strokeWidth={2} />
-          <span className="mt-2.5 font-display text-[17px] font-bold leading-none tracking-tight">{item.value}</span>
-        </div>
-        <span className="max-w-[96px] bg-white px-1.5 py-0.5 text-center font-mono text-[8.5px] font-medium uppercase leading-tight tracking-[0.1em] text-navy-900">
-          {item.label}
-        </span>
-      </div>
-    );
-  }
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className={`flex flex-col items-center ${small ? "gap-1.5" : "gap-3"}`}>
       <div
-        className={`relative grid h-[104px] w-[104px] place-items-center rounded-[26px] bg-gradient-to-br ${tile[item.color]} p-3 text-white shadow-2xl ring-1 ring-white/25 xl:h-[120px] xl:w-[120px]`}
+        className={`relative overflow-hidden bg-navy-800 text-white shadow-2xl ring-1 ring-white/25 ${
+          small ? "h-[62px] w-[84px] rounded-[14px]" : "h-[112px] w-[150px] rounded-[22px] xl:h-[132px] xl:w-[176px]"
+        }`}
       >
-        <Icon className="absolute left-3 top-3 h-5 w-5 opacity-80" strokeWidth={2} />
-        <span className="mt-4 font-display text-[26px] font-bold leading-none tracking-tight xl:text-[30px]">
+        <Image src={item.photo} alt="" fill sizes={small ? "84px" : "176px"} className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />
+        <span
+          className={`absolute grid place-items-center bg-gradient-to-br ${tile[item.color]} ${
+            small ? "left-1.5 top-1.5 h-5 w-5 rounded-md" : "left-2.5 top-2.5 h-8 w-8 rounded-lg"
+          }`}
+        >
+          <Icon className={small ? "h-3 w-3" : "h-4 w-4"} strokeWidth={2.2} />
+        </span>
+        <span
+          className={`absolute font-display font-bold leading-none tracking-tight drop-shadow ${
+            small ? "bottom-1.5 left-2 text-[17px]" : "bottom-2.5 left-3 text-[28px] xl:text-[32px]"
+          }`}
+        >
           {item.value}
         </span>
       </div>
-      <span className="whitespace-nowrap bg-white px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-navy-900">
+      <span
+        className={
+          small
+            ? "max-w-[96px] bg-white px-1.5 py-0.5 text-center font-mono text-[8.5px] font-medium uppercase leading-tight tracking-[0.1em] text-navy-900"
+            : "whitespace-nowrap bg-white px-2.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-navy-900"
+        }
+      >
         {item.label}
       </span>
     </div>

@@ -31,14 +31,7 @@ const uz = {
     allResults: "Barcha natijalarimiz bilan tanishing",
     results: "Natijalar",
   },
-  results: [
-    "OTMga kirish",
-    "Xalqaro oltin medal",
-    "Respublika medali",
-    "Stipendiya sohibi",
-    "Oʻqituvchi",
-    "Yotoqxona oʻrni",
-  ],
+  results: ["OTMga kirish", "Xalqaro oltin medal", "Stipendiya sohibi", "Respublika medali", "Yotoqxona oʻrni"],
   stats: ["Oʻquvchi oʻrni", "Oʻqituvchi", "Taʼlim yoʻnalishi", "OTMga kirish (oʻrtacha)"],
   announcementsTitle: "Eʼlonlar",
   announcements: [

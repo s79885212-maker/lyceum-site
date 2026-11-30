@@ -31,14 +31,7 @@ const en = {
     allResults: "See all our results",
     results: "Results",
   },
-  results: [
-    "University admission",
-    "International gold",
-    "National medals",
-    "Scholarship holders",
-    "Teachers",
-    "Dormitory places",
-  ],
+  results: ["University admission", "International gold", "Scholarship holders", "National medals", "Dormitory places"],
   stats: ["Student places", "Teachers", "Study programs", "University admission (avg.)"],
   announcementsTitle: "Announcements",
   announcements: [

@@ -34,14 +34,13 @@ export const languages = [
 // Menyu havolalari (nomlari tarjimada, tartibi bir xil)
 export const navHrefs = ["#", "#about", "#directions", "#results", "#life", "#teachers", "#contacts"];
 
-// Hero atrofida aylanib yuradigan natijalar
+// Hero atrofida aylanib yuradigan natijalar (rasm — yutuq surati)
 export const heroResults = [
-  { value: "92%", icon: "graduation", color: "blue" },
-  { value: "3", icon: "globe", color: "green" },
-  { value: "10", icon: "trophy", color: "teal" },
-  { value: "125", icon: "award", color: "indigo" },
-  { value: "63", icon: "users", color: "emerald" },
-  { value: "240", icon: "home", color: "sky" },
+  { value: "92%", icon: "graduation", color: "blue", photo: "/photos/cefr.jpg" },
+  { value: "3", icon: "globe", color: "green", photo: "/photos/sport.jpg" },
+  { value: "125", icon: "award", color: "indigo", photo: "/photos/awards.jpg" },
+  { value: "10", icon: "trophy", color: "teal", photo: "/photos/tourism.jpg" },
+  { value: "240", icon: "home", color: "sky", photo: "/photos/building.jpg" },
 ];
 
 export const stats = [
