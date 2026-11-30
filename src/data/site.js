@@ -31,8 +31,52 @@ export const languages = [
   { code: "en", label: "English" },
 ];
 
-// Menyu havolalari (nomlari tarjimada, tartibi bir xil)
-export const navHrefs = ["#", "#about", "#directions", "#results", "#life", "#teachers", "#contacts"];
+// Sayt menyusi (menyu.docx asosida). Nomlari tarjimada: t.menu[key].
+// slug — sahifa manzili (/uz/<slug>), children — sahifa ichidagi boʻlimlar (#id)
+export const menu = [
+  { key: "home", slug: "" },
+  { key: "about", slug: "litsey-haqida" },
+  {
+    key: "leadership",
+    slug: "rahbariyat",
+    children: [
+      { key: "director", id: "direktor" },
+      { key: "deputyStudy", id: "oquv-ishlari" },
+      { key: "deputyYouth", id: "yoshlar-bilan-ishlash" },
+      { key: "qualitySpecialist", id: "talim-sifati-nazorati" },
+    ],
+  },
+  {
+    key: "education",
+    slug: "talim-jarayoni",
+    children: [
+      { key: "directions", id: "yonalishlar" },
+      { key: "admission", id: "qabul" },
+      { key: "graduates", id: "bitiruvchilar" },
+      { key: "quality", id: "talim-sifati" },
+    ],
+  },
+  { key: "news", slug: "yangiliklar" },
+  {
+    key: "achievements",
+    slug: "yutuqlar",
+    children: [
+      { key: "olympiads", id: "olimpiadalar" },
+      { key: "sport", id: "sport" },
+      { key: "contests", id: "korik-tanlovlar" },
+    ],
+  },
+  {
+    key: "departments",
+    slug: "kafedralar",
+    children: [
+      { key: "exact", id: "aniq-va-tabiiy-fanlar" },
+      { key: "languages", id: "xorijiy-tillar" },
+      { key: "humanities", id: "ijtimoiy-gumanitar" },
+    ],
+  },
+  { key: "contacts", slug: "aloqa" },
+];
 
 // Hero atrofida aylanib yuradigan natijalar (rasm — yutuq surati)
 export const heroResults = [

@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { locales, hasLocale, getContent } from "@/i18n";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import "../globals.css";
 
 // Matn uchun
@@ -31,7 +33,7 @@ export async function generateMetadata({ params }) {
   if (!hasLocale(lang)) return {};
   const { t } = getContent(lang);
   return {
-    title: t.meta.title,
+    title: { default: t.meta.title, template: `%s — ${t.meta.title}` },
     description: t.meta.description,
     alternates: {
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
@@ -42,10 +44,16 @@ export async function generateMetadata({ params }) {
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  // c — tanlangan tildagi barcha matn va maʼlumotlar (header va footer uchun)
+  const c = getContent(lang);
 
   return (
     <html lang={lang} className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <Header c={c} />
+        <main className="flex-1">{children}</main>
+        <Footer c={c} />
+      </body>
     </html>
   );
 }

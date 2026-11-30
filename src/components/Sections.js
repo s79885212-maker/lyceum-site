@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -34,14 +35,14 @@ export function SectionHead({ num, kicker, title, link, dark = false }) {
         </h2>
       </div>
       {link && (
-        <a
+        <Link
           href={link.href}
           className={`group inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] ${
             dark ? "text-white/70 hover:text-white" : "text-navy-800 hover:text-brand-blue"
           }`}
         >
           {link.label} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-        </a>
+        </Link>
       )}
     </div>
   );
@@ -74,14 +75,14 @@ export function Announcements({ c }) {
 
 const aboutIcons = [BedDouble, BookOpen, Dumbbell];
 
-export function About({ c }) {
+export function About({ c, num = "01" }) {
   const a = c.t.about;
   const points = a.points.map((p, i) => ({ ...p, Icon: aboutIcons[i] }));
   return (
     <section id="about" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="grid w-full gap-14 px-4 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-10">
         <div>
-          <SectionHead num="01" kicker={a.kicker} title={a.title} />
+          <SectionHead num={num} kicker={a.kicker} title={a.title} />
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
             <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
           </p>
@@ -116,13 +117,13 @@ export function About({ c }) {
   );
 }
 
-export function Directions({ c }) {
+export function Directions({ c, id = "directions", num = "02", link }) {
   const { t, directions } = c;
   const d0 = t.directions;
   return (
-    <section id="directions" className="scroll-mt-28 bg-white py-20 lg:py-28">
+    <section id={id} className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="02" kicker={d0.kicker} title={d0.title} />
+        <SectionHead num={num} kicker={d0.kicker} title={d0.title} link={link} />
         <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
           {directions.map((d, i) => {
             const Icon = directionIcons[d.icon];
@@ -166,13 +167,13 @@ export function Directions({ c }) {
   );
 }
 
-export function Life({ c }) {
+export function Life({ c, id = "life", num = "03", title, link }) {
   const { t, life } = c;
   const [main, ...rest] = life;
   return (
-    <section id="life" className="scroll-mt-28 bg-paper py-20 lg:py-28">
+    <section id={id} className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="03" kicker={t.life.kicker} title={t.life.title} />
+        <SectionHead num={num} kicker={t.life.kicker} title={title ?? t.life.title} link={link} />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
           <article>
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-navy-900">
@@ -205,13 +206,13 @@ export function Life({ c }) {
   );
 }
 
-export function Staff({ c }) {
+export function Staff({ c, num = "04" }) {
   const { t, staff } = c;
   const [lead, ...rest] = staff;
   return (
     <section id="teachers" className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="04" kicker={t.staff.kicker} title={t.staff.title} />
+        <SectionHead num={num} kicker={t.staff.kicker} title={t.staff.title} />
         <p className="mt-6 max-w-2xl text-lg text-muted">{t.staff.text}</p>
         <div className="mt-12 grid gap-4 lg:grid-cols-[1fr_2fr]">
           <div className="brand-gradient relative overflow-hidden rounded-3xl p-8 text-white lg:p-10">
@@ -234,7 +235,7 @@ export function Staff({ c }) {
   );
 }
 
-export function Contact({ c }) {
+export function Contact({ c, num = "05" }) {
   const { t, contacts, map } = c;
   const tel = (n) => `tel:${n.replace(/[^\d+]/g, "")}`;
   const rows = [
@@ -247,7 +248,7 @@ export function Contact({ c }) {
   return (
     <section id="contacts" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num="05" kicker={t.contact.kicker} title={t.contact.title} />
+        <SectionHead num={num} kicker={t.contact.kicker} title={t.contact.title} />
         <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
           <div className="flex flex-col rounded-3xl bg-navy-900 p-8 text-white lg:p-10">
             <ul className="space-y-6">

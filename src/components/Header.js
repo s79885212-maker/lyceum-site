@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Mail, Phone, Printer, ChevronDown, Menu, X, MapPin } from "lucide-react";
 import Logo from "./Logo";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon, Flag } from "./BrandIcons";
@@ -24,6 +25,7 @@ function saveLang(code) {
 export default function Header({ c }) {
   const { t, lang, nav, languages, contacts: site, socials } = c;
   const router = useRouter();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
@@ -34,7 +36,9 @@ export default function Header({ c }) {
     setLangOpen(false);
     if (code === lang) return;
     saveLang(code);
-    router.push(`/${code}${window.location.hash}`);
+    // Joriy sahifada qolib, faqat tilni almashtiramiz: /uz/yutuqlar -> /ru/yutuqlar
+    const rest = pathname.replace(/^\/(uz|ru|en)(?=\/|$)/, "");
+    router.push(`/${code}${rest}${window.location.hash}`);
   };
 
   // Til menyusini tashqariga bosganda yopish
@@ -77,9 +81,9 @@ export default function Header({ c }) {
                 </a>
               </li>
               <li className="hidden xl:block">
-                <a href="#contacts" className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
+                <Link href={c.pages.contacts} className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
                   <MapPin className="h-4 w-4 text-white/60" /> {t.site.address}
-                </a>
+                </Link>
               </li>
             </ul>
 
@@ -95,17 +99,41 @@ export default function Header({ c }) {
           {/* 2-qator: menyu + til + burger */}
           <div className="flex items-center justify-end gap-3 2xl:justify-between">
             <nav className="hidden 2xl:block" aria-label={t.ui.mainMenu}>
-              <ul className="flex items-center gap-1">
-                {nav.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold text-white/75 transition hover:bg-white/8 hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+              <ul className="flex items-center gap-0.5">
+                {nav.map((item) => {
+                  const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
+                  return (
+                    <li key={item.key} className="group/item relative">
+                      <Link
+                        href={item.href}
+                        className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
+                          active ? "text-white" : "text-white/75"
+                        }`}
+                      >
+                        {item.label}
+                        {item.children.length > 0 && (
+                          <ChevronDown className="h-3.5 w-3.5 opacity-60 transition group-hover/item:rotate-180" />
+                        )}
+                      </Link>
+                      {item.children.length > 0 && (
+                        <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100">
+                          <ul className="w-80 rounded-2xl border border-white/10 bg-navy-800 p-2 shadow-2xl shadow-black/40">
+                            {item.children.map((ch) => (
+                              <li key={ch.key}>
+                                <Link
+                                  href={ch.href}
+                                  className="block rounded-xl px-3.5 py-2.5 text-sm font-medium leading-snug text-white/80 transition hover:bg-white/8 hover:text-white"
+                                >
+                                  {ch.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
 
@@ -185,19 +213,34 @@ export default function Header({ c }) {
 
           <div className="mt-10 grid flex-1 gap-12 lg:mt-16 lg:grid-cols-[1.4fr_1fr]">
             <nav aria-label={t.ui.mainMenu}>
-              <ol className="space-y-1">
+              <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
                 {nav.map((item, i) => (
-                  <li key={item.label}>
-                    <a
+                  <li key={item.key}>
+                    <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className="group flex items-baseline gap-5 py-2 text-white/80 transition hover:text-white"
+                      className="group flex items-baseline gap-4 text-white/85 transition hover:text-white"
                     >
                       <span className="font-mono text-xs text-white/35">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-display text-3xl font-medium tracking-tight transition group-hover:translate-x-2 sm:text-4xl lg:text-5xl">
+                      <span className="font-display text-2xl font-semibold tracking-tight transition group-hover:translate-x-1 lg:text-3xl">
                         {item.label}
                       </span>
-                    </a>
+                    </Link>
+                    {item.children.length > 0 && (
+                      <ul className="mt-2 space-y-1 border-l border-white/10 pl-4 ml-[1.15rem]">
+                        {item.children.map((ch) => (
+                          <li key={ch.key}>
+                            <Link
+                              href={ch.href}
+                              onClick={() => setMenuOpen(false)}
+                              className="block py-1 text-[15px] leading-snug text-white/55 transition hover:text-brand-green"
+                            >
+                              {ch.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ol>

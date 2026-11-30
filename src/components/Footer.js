@@ -1,4 +1,5 @@
 import { Mail, Phone, Printer, MapPin } from "lucide-react";
+import Link from "next/link";
 import Logo from "./Logo";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon } from "./BrandIcons";
 export default function Footer({ c }) {
@@ -29,8 +30,8 @@ export default function Footer({ c }) {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{f.sections}</p>
           <ul className="mt-5 space-y-2.5">
             {nav.slice(1).map((n) => (
-              <li key={n.label}>
-                <a href={n.href} className="transition hover:text-white">{n.label}</a>
+              <li key={n.key}>
+                <Link href={n.href} className="transition hover:text-white">{n.label}</Link>
               </li>
             ))}
           </ul>

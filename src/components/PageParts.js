@@ -1,0 +1,330 @@
+// Ichki sahifalar uchun bloklar (Rahbariyat, Taʼlim jarayoni, Yutuqlar, Kafedralar ...)
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ChevronRight,
+  Clock,
+  UserRound,
+  CalendarDays,
+  GraduationCap,
+
+  BedDouble,
+  BadgeCheck,
+  ClipboardCheck,
+  LineChart,
+  TrendingUp,
+  ShieldCheck,
+  Trophy,
+  Medal,
+  Award,
+  FlaskConical,
+  Languages,
+  Landmark,
+  Phone,
+} from "lucide-react";
+import { SectionHead } from "./Sections";
+import { TelegramIcon } from "./BrandIcons";
+
+// Sahifa sarlavhasi: yoʻl (breadcrumb), nom, qisqa matn va boʻlimlarga tezkor havolalar
+export function PageHeader({ c, pageKey, lead }) {
+  const item = c.nav.find((n) => n.key === pageKey);
+  return (
+    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-brand-blue/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-48 left-1/4 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" />
+      <div className="relative w-full px-4 pb-14 pt-10 lg:px-10 lg:pb-20 lg:pt-14">
+        <nav aria-label="breadcrumb" className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
+          <Link href={c.pages.home} className="transition hover:text-white">{c.t.menu.home}</Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="text-white/80">{item.label}</span>
+        </nav>
+        <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl">{item.label}</h1>
+        {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/65">{lead}</p>}
+        {item.children.length > 0 && (
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {item.children.map((ch) => (
+              <li key={ch.key}>
+                <a
+                  href={`#${ch.id}`}
+                  className="inline-block rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:bg-white/10"
+                >
+                  {ch.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// "Tez orada" belgisi — maʼlumot hali yoʻq joylar uchun
+export function Soon({ c, className = "" }) {
+  return (
+    <p className={`inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-medium text-muted ${className}`}>
+      <Clock className="h-4 w-4 text-brand-blue" /> {c.t.pages.soon}
+    </p>
+  );
+}
+
+function Block({ id, bg = "bg-white", children }) {
+  return (
+    <section id={id} className={`scroll-mt-28 py-16 lg:py-24 ${bg}`}>
+      <div className="w-full px-4 lg:px-10">{children}</div>
+    </section>
+  );
+}
+
+const childOf = (c, pageKey) => c.nav.find((n) => n.key === pageKey).children;
+
+// ---------- Rahbariyat ----------
+export function Leadership({ c }) {
+  const p = c.t.pages.leadership;
+  return (
+    <Block>
+      <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        {childOf(c, "leadership").map((ch) => (
+          <li key={ch.key} id={ch.id} className="scroll-mt-28 overflow-hidden rounded-3xl border border-navy-900/10 bg-white">
+            <div className="relative grid aspect-[4/3] place-items-center bg-paper">
+              <div className="brand-gradient absolute inset-x-0 bottom-0 h-1/2 opacity-10" />
+              <UserRound className="h-20 w-20 text-navy-900/15" strokeWidth={1.2} />
+            </div>
+            <div className="p-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-blue">{ch.label}</p>
+              <p className="mt-3 text-lg font-bold text-ink/40">{p.name}</p>
+              <p className="mt-4 flex items-center gap-2 text-sm text-muted">
+                <CalendarDays className="h-4 w-4" /> {p.reception}: —
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Block>
+  );
+}
+
+// ---------- Taʼlim jarayoni: Qabul ----------
+export function Admission({ c }) {
+  const a = c.t.pages.education.admission;
+  const ch = childOf(c, "education").find((x) => x.key === "admission");
+  const rows = c.directions;
+  const sum = (f) => rows.reduce((n, d) => n + f(d), 0);
+  return (
+    <Block id={ch.id} bg="bg-paper">
+      <SectionHead num="02" kicker={c.t.menu.education} title={ch.label} />
+      <p className="mt-6 max-w-2xl text-lg text-muted">{a.lead}</p>
+
+      <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+        {a.facts.map(([k, v]) => (
+          <li key={k} className="rounded-3xl bg-navy-900 p-6 text-white">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">{k}</p>
+            <p className="mt-3 font-display text-3xl font-bold">{v}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-6 overflow-x-auto rounded-3xl border border-navy-900/10 bg-white">
+        <table className="w-full min-w-[640px] text-left">
+          <thead>
+            <tr className="border-b border-navy-900/10 font-mono text-[11px] uppercase tracking-[0.15em] text-muted">
+              {a.table.map((h, i) => (
+                <th key={h} className={`px-6 py-4 font-medium ${i > 0 && i < 4 ? "text-right" : ""}`}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-navy-900/10">
+            {rows.map((d) => (
+              <tr key={d.title}>
+                <td className="px-6 py-4 font-semibold">{d.title}</td>
+                <td className="px-6 py-4 text-right font-display text-xl font-bold">{d.places}</td>
+                <td className="px-6 py-4 text-right">{d.places - d.ru}</td>
+                <td className="px-6 py-4 text-right">{d.ru}</td>
+                <td className="px-6 py-4 text-muted">{d.subjects}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr className="border-t-2 border-navy-900/15 bg-paper font-bold">
+              <td className="px-6 py-4">{a.total}</td>
+              <td className="px-6 py-4 text-right font-display text-xl">{sum((d) => d.places)}</td>
+              <td className="px-6 py-4 text-right">{sum((d) => d.places - d.ru)}</td>
+              <td className="px-6 py-4 text-right">{sum((d) => d.ru)}</td>
+              <td />
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr_0.9fr]">
+        {a.perks.map((text, i) => {
+          const Icon = [BedDouble, BadgeCheck][i];
+          return (
+            <div key={text} className="flex gap-4 rounded-3xl border border-navy-900/10 bg-white p-6">
+              <span className="brand-gradient grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white">
+                <Icon className="h-5 w-5" />
+              </span>
+              <p className="font-semibold leading-relaxed">{text}</p>
+            </div>
+          );
+        })}
+        <div className="rounded-3xl bg-brand-green p-6 text-white">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/75">{a.ask}</p>
+          <a href={`tel:${c.contacts.phone.replace(/[^\d+]/g, "")}`} className="mt-3 flex items-center gap-2 font-bold hover:underline">
+            <Phone className="h-4 w-4" /> {c.contacts.phone}
+          </a>
+          <a href={c.socials.telegram} className="mt-2 flex items-center gap-2 font-bold hover:underline">
+            <TelegramIcon className="h-4 w-4" /> {c.contacts.telegram}
+          </a>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+// ---------- Taʼlim jarayoni: Bitiruvchilar ----------
+export function Graduates({ c }) {
+  const g = c.t.pages.education.graduates;
+  const ch = childOf(c, "education").find((x) => x.key === "graduates");
+  return (
+    <Block id={ch.id}>
+      <SectionHead num="03" kicker={c.t.menu.education} title={ch.label} />
+      <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.5fr]">
+        <div className="brand-gradient rounded-3xl p-8 text-white lg:p-10">
+          <GraduationCap className="h-10 w-10" />
+          <p className="mt-6 font-display text-7xl font-bold tracking-tight lg:text-8xl">92%</p>
+          <p className="mt-3 text-lg font-semibold text-white/85">{g.stat}</p>
+        </div>
+        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-navy-900/10 bg-paper p-8 lg:p-10">
+          <p className="text-xl leading-relaxed">{g.lead}</p>
+          <Soon c={c} className="self-start bg-white" />
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+// ---------- Taʼlim jarayoni: Taʼlim sifati ----------
+export function Quality({ c }) {
+  const q = c.t.pages.education.quality;
+  const ch = childOf(c, "education").find((x) => x.key === "quality");
+  const icons = [ClipboardCheck, LineChart, TrendingUp, ShieldCheck];
+  return (
+    <Block id={ch.id} bg="bg-paper">
+      <SectionHead num="04" kicker={c.t.menu.education} title={ch.label} />
+      <p className="mt-6 max-w-2xl text-lg text-muted">{q.lead}</p>
+      <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {q.items.map((title, i) => {
+          const Icon = icons[i];
+          return (
+            <li key={title} className="flex flex-col rounded-3xl border border-navy-900/10 bg-white p-6">
+              <Icon className="h-9 w-9 text-brand-blue" strokeWidth={1.5} />
+              <p className="mt-5 font-display text-xl font-bold">{title}</p>
+              <Soon c={c} className="mt-5 self-start" />
+            </li>
+          );
+        })}
+      </ul>
+    </Block>
+  );
+}
+
+// ---------- Yutuqlar ----------
+export function Achievements({ c }) {
+  const p = c.t.pages.achievements;
+  const [olympiads, sport, contests] = childOf(c, "achievements");
+  return (
+    <>
+      <Block id={olympiads.id}>
+        <SectionHead num="01" kicker={c.t.menu.achievements} title={olympiads.label} />
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div>
+            <p className="text-lg leading-relaxed text-muted">{p.olympiads}</p>
+            <ul className="mt-8 grid grid-cols-3 gap-3">
+              {p.years.map(([year, n]) => (
+                <li key={year} className="rounded-2xl bg-paper p-5">
+                  <p className="font-mono text-xs text-brand-blue">{year}</p>
+                  <p className="mt-2 font-display text-2xl font-bold">{n}</p>
+                </li>
+              ))}
+            </ul>
+            <Soon c={c} className="mt-8" />
+          </div>
+          <Photo src="/photos/awards.jpg" alt={olympiads.label} />
+        </div>
+      </Block>
+
+      <Block id={sport.id} bg="bg-paper">
+        <SectionHead num="02" kicker={c.t.menu.achievements} title={sport.label} />
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <Photo src="/photos/sport.jpg" alt={sport.label} />
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{p.sport}</p>
+            <ul className="mt-6 space-y-4">
+              {p.medals.map(([value, label], i) => {
+                const Icon = [Trophy, Medal, Award][i];
+                return (
+                  <li key={label} className="flex items-center gap-5 rounded-3xl border border-navy-900/10 bg-white p-6">
+                    <span className="brand-gradient grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white">
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <div>
+                      <p className="font-display text-3xl font-bold">{value}</p>
+                      <p className="mt-1 text-muted">{label}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </Block>
+
+      <Block id={contests.id}>
+        <SectionHead num="03" kicker={c.t.menu.achievements} title={contests.label} />
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+          <div className="brand-gradient rounded-3xl p-8 text-white lg:p-10">
+            <Trophy className="h-10 w-10" />
+            <p className="mt-6 font-display text-6xl font-bold">2018</p>
+          </div>
+          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-navy-900/10 bg-paper p-8 lg:p-10">
+            <p className="text-xl leading-relaxed">{p.contests}</p>
+            <Soon c={c} className="self-start bg-white" />
+          </div>
+        </div>
+      </Block>
+    </>
+  );
+}
+
+function Photo({ src, alt }) {
+  return (
+    <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-navy-900">
+      <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+    </div>
+  );
+}
+
+// ---------- Kafedralar ----------
+export function Departments({ c }) {
+  const p = c.t.pages.departments;
+  const icons = [FlaskConical, Languages, Landmark];
+  return (
+    <Block>
+      <ul className="grid gap-6 lg:grid-cols-3">
+        {childOf(c, "departments").map((ch, i) => {
+          const Icon = icons[i];
+          return (
+            <li key={ch.key} id={ch.id} className="flex scroll-mt-28 flex-col rounded-3xl border border-navy-900/10 bg-white p-8 transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5">
+              <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+              <Icon className="mt-6 h-11 w-11 text-brand-blue" strokeWidth={1.5} />
+              <p className="mt-6 font-display text-2xl font-bold leading-tight">{ch.label}</p>
+              <p className="mt-4 flex-1 leading-relaxed text-muted">{p.text}</p>
+              <Soon c={c} className="mt-6 self-start" />
+            </li>
+          );
+        })}
+      </ul>
+    </Block>
+  );
+}

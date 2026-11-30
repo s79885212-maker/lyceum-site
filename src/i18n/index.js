@@ -20,11 +20,22 @@ export function getContent(lang) {
     map: data.map,
     socials: data.socials,
     languages: data.languages,
-    nav: t.nav.map((label, i) => ({ label, href: data.navHrefs[i] })),
+    // Menyu: { key, label, href, children: [{ key, label, href }] }
+    nav: data.menu.map((m) => {
+      const href = m.slug ? `/${lang}/${m.slug}` : `/${lang}`;
+      return {
+        key: m.key,
+        label: t.menu[m.key],
+        href,
+        children: (m.children ?? []).map((ch) => ({ key: ch.key, id: ch.id, label: t.menu[ch.key], href: `${href}#${ch.id}` })),
+      };
+    }),
     heroResults: data.heroResults.map((r, i) => ({ ...r, label: t.results[i] })),
     stats: data.stats.map((s, i) => ({ ...s, label: t.stats[i] })),
     announcements: t.announcements,
     life: data.life.map((image, i) => ({ image, ...t.life.items[i] })),
+    // sahifa manzillari: pages.achievements -> /uz/yutuqlar
+    pages: Object.fromEntries(data.menu.map((m) => [m.key, m.slug ? `/${lang}/${m.slug}` : `/${lang}`])),
     directions: t.directions.items.map((d, i) => ({ ...d, ...data.directions[i] })),
     staff: data.staff.map((value, i) => ({ value, ...t.staff.items[i] })),
     useful: data.usefulHrefs.map((href, i) => ({ href, label: t.footer.usefulLinks[i] })),
