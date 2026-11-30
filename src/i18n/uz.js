@@ -1,11 +1,11 @@
 // Oʻzbekcha matnlar
 const uz = {
   meta: {
-    title: "SAMISI akademik litseyi",
+    title: "Samarqand iqtisodiyot va servis litseyi",
     description: "Samarqand iqtisodiyot va servis instituti huzuridagi akademik litseyning rasmiy veb-sayti",
   },
   site: {
-    name: "SAMISI akademik litseyi",
+    name: "Samarqand iqtisodiyot va servis litseyi",
     fullName: "Samarqand iqtisodiyot va servis instituti huzuridagi akademik litsey",
     address: "Samarqand shahri",
     hours: "Dush–Shan, 08:00–17:00",

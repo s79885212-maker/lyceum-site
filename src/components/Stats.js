@@ -19,7 +19,7 @@ function Counter({ value, suffix, lang }) {
         const start = performance.now();
         const dur = 1600;
         const tick = (now) => {
-          const p = reduce ? 1 : Math.min((now - start) / dur, 1);
+          const p = reduce ? 1 : Math.min(Math.max((now - start) / dur, 0), 1);
           setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
           if (p < 1) raf = requestAnimationFrame(tick);
         };

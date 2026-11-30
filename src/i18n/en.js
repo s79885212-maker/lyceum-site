@@ -1,11 +1,11 @@
 // English texts
 const en = {
   meta: {
-    title: "SAMISI Academic Lyceum",
+    title: "Samarkand Lyceum of Economics and Service",
     description: "Official website of the Academic Lyceum at Samarkand Institute of Economics and Service",
   },
   site: {
-    name: "SAMISI Academic Lyceum",
+    name: "Samarkand Lyceum of Economics and Service",
     fullName: "Academic Lyceum at Samarkand Institute of Economics and Service",
     address: "Samarkand",
     hours: "Mon–Sat, 08:00–17:00",
