@@ -9,12 +9,13 @@ export const contacts = {
   telegram: "@LITSEY_QABUL",
 };
 
-// Xarita: Samarqand sh., Amir Temur koʻchasi, 70
-const mapQuery = encodeURIComponent("Samarqand, Amir Temur ko'chasi 70");
+// Xarita: Samarqand sh., Amir Temur koʻchasi, 70.
+// Google Maps'da litsey alohida joy sifatida bor — nuqta aniq shu joyga tushishi uchun nomi bilan qidiramiz.
+const mapQuery = encodeURIComponent("Samarkand Academic lyceum under SIES, Samarkand");
 export const map = {
-  embed: `https://maps.google.com/maps?q=${mapQuery}&z=16&output=embed`,
+  embed: `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`,
   google: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
-  yandex: `https://yandex.uz/maps/?text=${mapQuery}`,
+  yandex: `https://yandex.uz/maps/?text=${encodeURIComponent("Samarqand, Amir Temur ko'chasi 70")}`,
 };
 
 // Faqat haqiqiy havolasi borlari koʻrsatiladi ("" — yashiriladi)
