@@ -96,46 +96,8 @@ export default function Header({ c }) {
             </div>
           </div>
 
-          {/* 2-qator: menyu + til + burger */}
-          <div className="flex items-center justify-end gap-3 2xl:justify-between">
-            <nav className="hidden 2xl:block" aria-label={t.ui.mainMenu}>
-              <ul className="flex items-center gap-0.5">
-                {nav.map((item) => {
-                  const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
-                  return (
-                    <li key={item.key} className="group/item relative">
-                      <Link
-                        href={item.href}
-                        className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
-                          active ? "text-white" : "text-white/75"
-                        }`}
-                      >
-                        {item.label}
-                        {item.children.length > 0 && (
-                          <ChevronDown className="h-3.5 w-3.5 opacity-60 transition group-hover/item:rotate-180" />
-                        )}
-                      </Link>
-                      {item.children.length > 0 && (
-                        <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100">
-                          <ul className="w-80 rounded-2xl border border-white/10 bg-navy-800 p-2 shadow-2xl shadow-black/40">
-                            {item.children.map((ch) => (
-                              <li key={ch.key}>
-                                <Link
-                                  href={ch.href}
-                                  className="block rounded-xl px-3.5 py-2.5 text-sm font-medium leading-snug text-white/80 transition hover:bg-white/8 hover:text-white"
-                                >
-                                  {ch.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+          {/* 2-qator: til + burger */}
+          <div className="flex items-center justify-end gap-3">
 
             <div className="flex items-center gap-3">
               <div className="relative" ref={langRef}>
@@ -178,7 +140,7 @@ export default function Header({ c }) {
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-white/5 text-white transition hover:bg-white/10"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-white/15 bg-white/5 text-white transition hover:bg-white/10 lg:hidden"
                 aria-label={t.ui.openMenu}
               >
                 <Menu className="h-5 w-5" />
@@ -187,6 +149,46 @@ export default function Header({ c }) {
           </div>
         </div>
       </div>
+
+        {/* 3-qator: asosiy menyu (kompyuterda) */}
+        <nav className="hidden border-t border-white/10 lg:block" aria-label={t.ui.mainMenu}>
+          <ul className="flex w-full items-center justify-between gap-1 px-6 py-1.5 xl:px-8">
+            {nav.map((item, i) => {
+              const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
+              return (
+                <li key={item.key} className="group/item relative">
+                  <Link
+                    href={item.href}
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[15px] font-semibold transition hover:bg-white/8 hover:text-white ${
+                      active ? "text-white" : "text-white/75"
+                    }`}
+                  >
+                    {item.label}
+                    {item.children.length > 0 && (
+                      <ChevronDown className="h-3.5 w-3.5 opacity-60 transition group-hover/item:rotate-180" />
+                    )}
+                  </Link>
+                  {item.children.length > 0 && (
+                    <div className={`invisible absolute ${i >= nav.length - 3 ? "right-0" : "left-0"} top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100`}>
+                      <ul className="w-80 rounded-2xl border border-white/10 bg-navy-800 p-2 shadow-2xl shadow-black/40">
+                        {item.children.map((ch) => (
+                          <li key={ch.key}>
+                            <Link
+                              href={ch.href}
+                              className="block rounded-xl px-3.5 py-2.5 text-sm font-medium leading-snug text-white/80 transition hover:bg-white/8 hover:text-white"
+                            >
+                              {ch.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+              </ul>
+        </nav>
     </header>
 
       {/* Toʻliq ekranli menyu (header tashqarisida — backdrop-blur fixed ni buzmasligi uchun) */}
