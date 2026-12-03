@@ -66,9 +66,9 @@ export default function Header({ c }) {
       <div className="flex w-full items-center gap-3 px-4 lg:gap-8 py-2 lg:px-10 lg:py-2">
         <Logo lang={lang} lines={t.site.logoLines} />
 
-        <div className="flex min-w-max flex-1 flex-col gap-1 lg:min-w-0">
+        <div className="flex min-w-max flex-1 flex-col gap-1 lg:min-w-0 lg:flex-row lg:items-center lg:gap-4">
           {/* 1-qator: kontaktlar + ikonkalar */}
-          <div className="hidden items-center justify-between gap-6 lg:flex">
+          <div className="hidden min-w-0 flex-1 items-center justify-between gap-6 lg:flex">
             <ul className="flex min-w-0 items-center gap-6 text-[13px] font-semibold text-white/90 xl:gap-8">
               <li>
                 <a href={`mailto:${site.email}`} className="flex items-center gap-2 transition hover:text-brand-green">
@@ -97,7 +97,7 @@ export default function Header({ c }) {
           </div>
 
           {/* 2-qator: til + burger */}
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex shrink-0 items-center justify-end gap-3">
 
             <div className="flex items-center gap-3">
               <div className="relative" ref={langRef}>
@@ -152,14 +152,14 @@ export default function Header({ c }) {
 
         {/* 3-qator: asosiy menyu (kompyuterda) */}
         <nav className="hidden border-t border-white/10 lg:block" aria-label={t.ui.mainMenu}>
-          <ul className="flex w-full items-center justify-between gap-1 px-6 py-1.5 xl:px-8">
+          <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:px-8">
             {nav.map((item, i) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
               return (
                 <li key={item.key} className="group/item relative">
                   <Link
                     href={item.href}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-[15px] font-semibold transition hover:bg-white/8 hover:text-white ${
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
                       active ? "text-white" : "text-white/75"
                     }`}
                   >
