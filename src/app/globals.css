@@ -79,3 +79,103 @@ body {
     animation: none;
   }
 }
+
+/* ---------- Yuklanish ekrani (Splash) ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  background: var(--color-navy-800);
+  transition: opacity 0.5s ease, visibility 0.5s;
+  /* JS ishlamasa ham 5 soniyadan keyin oʻzi yoʻqoladi */
+  animation: splash-failsafe 0.01s 5s forwards;
+}
+.splash-seen .splash,
+.splash[data-state="hidden"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  transition: transform 0.5s ease;
+}
+.splash[data-state="hidden"] .splash-mark {
+  transform: scale(1.06);
+}
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.splash-track,
+.splash-arc {
+  fill: none;
+  stroke-width: 3;
+}
+.splash-track {
+  stroke: rgb(255 255 255 / 0.1);
+}
+.splash-arc {
+  stroke: url(#splash-grad);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  /* yuklanayotganda 80% gacha sekin toʻladi... */
+  animation: splash-fill 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+/* ...yuklanib boʻlgach oxirigacha tez toʻladi */
+.splash[data-state="done"] .splash-arc,
+.splash[data-state="hidden"] .splash-arc {
+  animation: none;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.4s ease-out;
+}
+.splash-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.85);
+}
+@media (min-width: 640px) {
+  .splash-name {
+    font-size: 1.05rem;
+  }
+}
+@keyframes splash-fill {
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+@keyframes splash-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-arc {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .splash,
+  .splash-mark {
+    transition-duration: 0.01s;
+  }
+}

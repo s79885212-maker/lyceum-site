@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { hasLocale, getContent } from "@/i18n";
+import { locales, hasLocale, getContent } from "@/i18n";
+import { menu } from "@/data/site";
 
 // Ichki sahifa uchun: tilni tekshiradi va maʼlumotlarni qaytaradi
 export async function loadContent(params) {
@@ -13,6 +14,14 @@ export function pageMetadata(key) {
   return async function generateMetadata({ params }) {
     const { lang } = await params;
     if (!hasLocale(lang)) return {};
-    return { title: getContent(lang).t.menu[key] };
+    const path = `/${menu.find((m) => m.key === key).slug}`;
+    return {
+      title: getContent(lang).t.menu[key],
+      // Google/Yandex uchun: shu sahifaning asosiy manzili va boshqa tillardagi versiyalari
+      alternates: {
+        canonical: `/${lang}${path}`,
+        languages: Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
+      },
+    };
   };
 }

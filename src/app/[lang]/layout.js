@@ -3,6 +3,8 @@ import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { locales, hasLocale, getContent } from "@/i18n";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Splash from "@/components/Splash";
+import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 // Matn uchun
@@ -33,9 +35,11 @@ export async function generateMetadata({ params }) {
   if (!hasLocale(lang)) return {};
   const { t } = getContent(lang);
   return {
+    metadataBase: new URL(siteUrl),
     title: { default: t.meta.title, template: `%s — ${t.meta.title}` },
     description: t.meta.description,
     alternates: {
+      canonical: `/${lang}`,
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
     },
   };
@@ -48,8 +52,9 @@ export default async function RootLayout({ children, params }) {
   const c = getContent(lang);
 
   return (
-    <html lang={lang} className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}>
+    <html lang={lang} suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
+        <Splash lines={c.t.site.logoLines} />
         <Header c={c} />
         <main className="flex-1">{children}</main>
         <Footer c={c} />
