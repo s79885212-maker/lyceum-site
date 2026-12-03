@@ -62,7 +62,7 @@ export default function Header({ c }) {
 
   return (
     <>
-    <header className="sticky top-0 z-50 bg-navy-900 shadow-lg shadow-black/30">
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-navy-800 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.55)]">
       <div className="flex w-full items-center gap-3 px-4 lg:gap-8 py-2 lg:px-10 lg:py-2">
         <Logo lang={lang} lines={t.site.logoLines} />
 
@@ -149,7 +149,7 @@ export default function Header({ c }) {
       </div>
 
         {/* 3-qator: asosiy menyu (kompyuterda) */}
-        <nav className="hidden border-t border-white/10 lg:block" aria-label={t.ui.mainMenu}>
+        <nav className="hidden border-t border-white/[0.06] lg:block" aria-label={t.ui.mainMenu}>
           <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:px-8">
             {nav.map((item, i) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
@@ -168,7 +168,7 @@ export default function Header({ c }) {
                   </Link>
                   {item.children.length > 0 && (
                     <div className={`invisible absolute ${i >= nav.length - 3 ? "right-0" : "left-0"} top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100`}>
-                      <ul className="w-80 rounded-2xl border border-white/10 bg-navy-800 p-2 shadow-2xl shadow-black/40">
+                      <ul className="w-80 rounded-2xl border border-white/10 bg-navy-700 p-2 shadow-2xl shadow-black/40">
                         {item.children.map((ch) => (
                           <li key={ch.key}>
                             <Link
@@ -187,9 +187,6 @@ export default function Header({ c }) {
             })}
               </ul>
         </nav>
-
-        {/* pastki ajratuvchi chiziq: brend ranglarida (koʻk → yashil) */}
-        <div className="brand-gradient h-0.5 w-full" aria-hidden="true" />
     </header>
 
       {/* Toʻliq ekranli menyu (header tashqarisida — backdrop-blur fixed ni buzmasligi uchun) */}
