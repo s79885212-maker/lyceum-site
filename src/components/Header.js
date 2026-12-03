@@ -62,7 +62,7 @@ export default function Header({ c }) {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-white/70 bg-navy-900">
+    <header className="sticky top-0 z-50 bg-navy-900 shadow-lg shadow-black/30">
       <div className="flex w-full items-center gap-3 px-4 lg:gap-8 py-2 lg:px-10 lg:py-2">
         <Logo lang={lang} lines={t.site.logoLines} />
 
@@ -187,6 +187,9 @@ export default function Header({ c }) {
             })}
               </ul>
         </nav>
+
+        {/* pastki ajratuvchi chiziq: brend ranglarida (koʻk → yashil) */}
+        <div className="brand-gradient h-0.5 w-full" aria-hidden="true" />
     </header>
 
       {/* Toʻliq ekranli menyu (header tashqarisida — backdrop-blur fixed ni buzmasligi uchun) */}
