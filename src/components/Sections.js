@@ -7,9 +7,6 @@ import {
   LineChart,
   Languages,
   Landmark,
-  BookOpen,
-  BedDouble,
-  Dumbbell,
   Sparkles,
   MapPin,
   Phone,
@@ -73,39 +70,37 @@ export function Announcements({ c }) {
   );
 }
 
-const aboutIcons = [BedDouble, BookOpen, Dumbbell];
-
+// Litsey haqida — faqat matn: chapda sarlavha, oʻngda maʼlumot
 export function About({ c, num = "01" }) {
   const a = c.t.about;
-  const points = a.points.map((p, i) => ({ ...p, Icon: aboutIcons[i] }));
   return (
     <section id="about" className="scroll-mt-28 bg-paper py-20 lg:py-28">
-      <div className="grid w-full gap-14 px-4 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:px-10">
+      <div className="grid w-full gap-10 px-4 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:px-10">
         <div>
           <SectionHead num={num} kicker={a.kicker} title={a.title} />
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-            <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
-          </p>
-          <a
-            href="#directions"
-            className="group mt-8 inline-flex items-center gap-2 border-b-2 border-brand-blue pb-1 font-semibold text-navy-800 hover:text-brand-blue"
+          <Link
+            href={`${c.pages.education}#yonalishlar`}
+            className="group mt-10 hidden items-center gap-2 border-b-2 border-brand-blue pb-1 font-semibold text-navy-800 hover:text-brand-blue lg:inline-flex"
           >
             {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </a>
+          </Link>
         </div>
-        <ul className="grid content-start gap-4">
-          {points.map(({ Icon, title, text }) => (
-            <li key={title} className="flex gap-5 rounded-2xl border border-navy-900/8 bg-white p-6 transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5">
-              <span className="brand-gradient grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white">
-                <Icon className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="text-lg font-bold">{title}</p>
-                <p className="mt-1 leading-relaxed text-muted">{text}</p>
-              </div>
-            </li>
+        <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted">
+          <p>
+            <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
+          </p>
+          {a.points.map(({ title, text }) => (
+            <p key={title}>
+              <span className="font-semibold text-ink">{title}.</span> {text}
+            </p>
           ))}
-        </ul>
+          <Link
+            href={`${c.pages.education}#yonalishlar`}
+            className="group inline-flex items-center gap-2 border-b-2 border-brand-blue pb-1 font-semibold text-navy-800 hover:text-brand-blue lg:hidden"
+          >
+            {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </section>
   );
