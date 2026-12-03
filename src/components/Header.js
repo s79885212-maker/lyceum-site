@@ -71,11 +71,6 @@ export default function Header({ c }) {
           <div className="hidden min-w-0 flex-1 items-center justify-between gap-6 lg:flex">
             <ul className="flex min-w-0 items-center gap-6 text-[13px] font-semibold text-white/90 xl:gap-8">
               <li>
-                <a href={`mailto:${site.email}`} className="flex items-center gap-2 transition hover:text-brand-green">
-                  <Mail className="h-4 w-4 text-white/60" /> {site.email}
-                </a>
-              </li>
-              <li>
                 <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
                   <Phone className="h-4 w-4 text-white/60" /> {site.phone}
                 </a>
@@ -88,6 +83,9 @@ export default function Header({ c }) {
             </ul>
 
             <div className="flex shrink-0 items-center gap-1">
+              <a href={`mailto:${site.email}`} className={iconBtn} aria-label={site.email} title={site.email}>
+                <Mail className="h-5 w-5" />
+              </a>
               {socialItems.map(({ href, label, Icon }) => (
                 <a key={label} href={href} className={iconBtn} aria-label={label} title={label}>
                   <Icon className="h-5 w-5" />
