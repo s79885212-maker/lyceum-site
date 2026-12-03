@@ -92,12 +92,6 @@ export function About({ c, num = "01" }) {
           >
             {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </a>
-          <figure className="relative mt-10 aspect-[16/10] overflow-hidden rounded-3xl bg-navy-900">
-            <Image src="/photos/building.jpg" alt={a.photo} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-            <figcaption className="absolute bottom-4 left-4 bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-navy-900">
-              {a.photo}
-            </figcaption>
-          </figure>
         </div>
         <ul className="grid content-start gap-4">
           {points.map(({ Icon, title, text }) => (
