@@ -3,7 +3,7 @@
 // Manba: litseyning 2026-yilgi bukleti. Keyinchalik bular admin paneldan olinadi.
 
 export const contacts = {
-  phone: "+998 93 356-89-31",
+  phone: "+998 66 233-95-55",
   fax: "+998 66 233-95-56",
   email: "samisi_al@mail.ru",
   telegram: "@LITSEY_QABUL",
