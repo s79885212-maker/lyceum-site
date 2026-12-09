@@ -71,36 +71,19 @@ export function Announcements({ c }) {
 }
 
 // Litsey haqida — faqat matn: chapda sarlavha, oʻngda maʼlumot
-export function About({ c, num = "01" }) {
+export function About({ c }) {
   const a = c.t.about;
   return (
-    <section id="about" className="scroll-mt-28 bg-paper py-20 lg:py-28">
-      <div className="grid w-full gap-10 px-4 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:px-10">
-        <div>
-          <SectionHead num={num} kicker={a.kicker} title={a.title} />
-          <Link
-            href={`${c.pages.education}#yonalishlar`}
-            className="group mt-10 hidden items-center gap-2 border-b-2 border-brand-blue pb-1 font-semibold text-navy-800 hover:text-brand-blue lg:inline-flex"
-          >
-            {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </Link>
-        </div>
-        <div className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted">
-          <p>
-            <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
+    <section id="about" className="scroll-mt-28 bg-paper py-16 lg:py-24">
+      <div className="mx-auto max-w-3xl space-y-6 px-4 text-center text-lg leading-relaxed text-muted">
+        <p>
+          <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
+        </p>
+        {a.points.map(({ title, text }) => (
+          <p key={title}>
+            <span className="font-semibold text-ink">{title}.</span> {text}
           </p>
-          {a.points.map(({ title, text }) => (
-            <p key={title}>
-              <span className="font-semibold text-ink">{title}.</span> {text}
-            </p>
-          ))}
-          <Link
-            href={`${c.pages.education}#yonalishlar`}
-            className="group inline-flex items-center gap-2 border-b-2 border-brand-blue pb-1 font-semibold text-navy-800 hover:text-brand-blue lg:hidden"
-          >
-            {a.link} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-          </Link>
-        </div>
+        ))}
       </div>
     </section>
   );
