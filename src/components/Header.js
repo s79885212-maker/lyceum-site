@@ -62,7 +62,7 @@ export default function Header({ c }) {
 
   return (
     <>
-    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-navy-800 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.55)]">
+    <header className="sticky top-0 z-50 border-b border-white/15 bg-navy-800 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.55)]">
       <div className="flex w-full items-center gap-3 px-4 lg:gap-8 py-2 lg:px-10 lg:py-2">
         <Logo lang={lang} lines={t.site.logoLines} />
 
@@ -149,7 +149,7 @@ export default function Header({ c }) {
       </div>
 
         {/* 3-qator: asosiy menyu (kompyuterda) */}
-        <nav className="hidden border-t border-white/[0.06] lg:block" aria-label={t.ui.mainMenu}>
+        <nav className="hidden border-t border-white/15 lg:block" aria-label={t.ui.mainMenu}>
           <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:px-8">
             {nav.map((item, i) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
