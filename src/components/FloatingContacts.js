@@ -17,7 +17,7 @@ export default function FloatingContacts({ c }) {
       {items.map(({ href, label, Icon }) => (
         <li key={label}>
           <a
-            href={href}
+            href={href === "#" ? undefined : href} // "#" — havola hali berilmagan
             target={href.startsWith("http") ? "_blank" : undefined}
             rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
             aria-label={label}

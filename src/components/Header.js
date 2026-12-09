@@ -230,7 +230,7 @@ export default function Header({ c }) {
               </div>
               <div className="flex gap-2">
                 {socialItems.map(({ href, label, Icon }) => (
-                  <a key={label} href={href} aria-label={label} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition hover:bg-white/10 hover:text-white">
+                  <a key={label} href={href === "#" ? undefined : href} aria-label={label} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white/80 transition hover:bg-white/10 hover:text-white">
                     <Icon className="h-5 w-5" />
                   </a>
                 ))}

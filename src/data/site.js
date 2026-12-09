@@ -18,11 +18,11 @@ export const map = {
   yandex: `https://yandex.uz/maps/?text=${encodeURIComponent("Samarqand, Amir Temur ko'chasi 70")}`,
 };
 
-// Faqat haqiqiy havolasi borlari koʻrsatiladi ("" — yashiriladi)
+// "" — yashiriladi; "#" — ikonka koʻrinadi, lekin hozircha havola yoʻq (keyin haqiqiy manzil qoʻyiladi)
 export const socials = {
   telegram: "https://t.me/LITSEY_QABUL",
-  facebook: "",
-  instagram: "",
+  facebook: "#",
+  instagram: "#",
   youtube: "",
 };
 

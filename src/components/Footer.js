@@ -19,7 +19,7 @@ export default function Footer({ c }) {
           <p className="mt-6 max-w-sm leading-relaxed">{t.site.fullName}</p>
           <div className="mt-6 flex gap-2">
             {socials.map(([Icon, label, href]) => (
-              <a key={label} href={href} aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 hover:text-white">
+              <a key={label} href={href === "#" ? undefined : href} aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 hover:text-white">
                 <Icon className="h-5 w-5" />
               </a>
             ))}
