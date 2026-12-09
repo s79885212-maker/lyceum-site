@@ -75,7 +75,7 @@ export function About({ c }) {
   const a = c.t.about;
   return (
     <section id="about" className="scroll-mt-28 bg-paper py-16 lg:py-24">
-      <div className="mx-auto max-w-3xl space-y-6 px-4 text-center text-lg leading-relaxed text-muted">
+      <div className="mx-auto max-w-5xl space-y-6 px-4 text-left text-lg leading-relaxed text-muted sm:text-justify">
         <p>
           <span className="font-semibold text-ink">{c.t.site.fullName}</span> {a.text}
         </p>
