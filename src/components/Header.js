@@ -14,9 +14,6 @@ const socialLinks = (socials) => [
   { href: socials.youtube, label: "YouTube", Icon: YoutubeIcon },
 ].filter((s) => s.href); // havolasi yoʻqlari koʻrsatilmaydi
 
-const iconBtn =
-  "grid h-8 w-8 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-brand-green";
-
 // Tanlangan tilni 1 yilga eslab qolish
 function saveLang(code) {
   document.cookie = `lang=${code}; path=/; max-age=31536000; samesite=lax`;
@@ -82,16 +79,6 @@ export default function Header({ c }) {
               </li>
             </ul>
 
-            <div className="flex shrink-0 items-center gap-1">
-              <a href={`mailto:${site.email}`} className={iconBtn} aria-label={site.email} title={site.email}>
-                <Mail className="h-5 w-5" />
-              </a>
-              {socialItems.map(({ href, label, Icon }) => (
-                <a key={label} href={href} className={iconBtn} aria-label={label} title={label}>
-                  <Icon className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* 2-qator: til + burger */}
