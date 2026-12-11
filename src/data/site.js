@@ -22,7 +22,7 @@ export const map = {
 export const socials = {
   telegram: "https://t.me/litsey_matbuot_xizmati", // rasmiy kanal (qabul: @LITSEY_QABUL)
   facebook: "https://www.facebook.com/profile.php?id=61550120025286",
-  instagram: "#",
+  instagram: "",
   youtube: "",
 };
 
