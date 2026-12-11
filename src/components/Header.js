@@ -138,37 +138,18 @@ export default function Header({ c }) {
         {/* 3-qator: asosiy menyu (kompyuterda) */}
         <nav className="hidden border-t border-white/15 lg:block" aria-label={t.ui.mainMenu}>
           <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:px-8">
-            {nav.map((item, i) => {
+            {nav.map((item) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
               return (
-                <li key={item.key} className="group/item relative">
+                <li key={item.key}>
                   <Link
                     href={item.href}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
+                    className={`block whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
                       active ? "text-white" : "text-white/95"
                     }`}
                   >
                     {item.label}
-                    {item.children.length > 0 && (
-                      <ChevronDown className="h-3.5 w-3.5 opacity-90 transition group-hover/item:rotate-180" />
-                    )}
                   </Link>
-                  {item.children.length > 0 && (
-                    <div className={`invisible absolute ${i >= nav.length - 3 ? "right-0" : "left-0"} top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100`}>
-                      <ul className="w-80 rounded-2xl border border-white/10 bg-navy-700 p-2 shadow-2xl shadow-black/40">
-                        {item.children.map((ch) => (
-                          <li key={ch.key}>
-                            <Link
-                              href={ch.href}
-                              className="block rounded-xl px-3.5 py-2.5 text-sm font-medium leading-snug text-white/80 transition hover:bg-white/8 hover:text-white"
-                            >
-                              {ch.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                 </li>
               );
             })}
