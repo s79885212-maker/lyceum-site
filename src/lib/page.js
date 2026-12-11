@@ -15,8 +15,19 @@ export function pageMetadata(key) {
     const { lang } = await params;
     if (!hasLocale(lang)) return {};
     const path = `/${menu.find((m) => m.key === key).slug}`;
+    const { t } = getContent(lang);
+    const title = `${t.menu[key]} — ${t.meta.title}`;
     return {
-      title: getContent(lang).t.menu[key],
+      title: t.menu[key],
+      // Havola yuborilganda: sahifa nomi + litsey rasmi
+      openGraph: {
+        type: "website",
+        siteName: t.site.fullName,
+        title,
+        description: t.meta.description,
+        url: `/${lang}${path}`,
+        images: [{ url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: t.site.fullName }],
+      },
       // Google/Yandex uchun: shu sahifaning asosiy manzili va boshqa tillardagi versiyalari
       alternates: {
         canonical: `/${lang}${path}`,

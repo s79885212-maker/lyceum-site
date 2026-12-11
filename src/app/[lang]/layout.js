@@ -39,6 +39,22 @@ export async function generateMetadata({ params }) {
     metadataBase: new URL(siteUrl),
     title: { default: t.meta.title, template: `%s — ${t.meta.title}` },
     description: t.meta.description,
+    // Havola yuborilganda (Telegram, Facebook ...) chiqadigan rasm va matn
+    openGraph: {
+      type: "website",
+      siteName: t.site.fullName,
+      title: t.meta.title,
+      description: t.meta.description,
+      locale: { uz: "uz_UZ", ru: "ru_RU", en: "en_US" }[lang],
+      url: `/${lang}`,
+      images: [{ url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: t.site.fullName }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [`/og-${lang}.jpg`],
+    },
     alternates: {
       canonical: `/${lang}`,
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
@@ -55,6 +71,12 @@ export default async function RootLayout({ children, params }) {
   return (
     <html lang={lang} suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
+        {/* Yuklanish ekrani shu seansda koʻrilgan boʻlsa, birinchi kadrdayoq yashiriladi */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("splash-seen")}catch(e){}`,
+          }}
+        />
         <Splash lines={c.t.site.logoLines} />
         <Header c={c} />
         <main className="flex-1">{children}</main>
