@@ -14,6 +14,9 @@ const socialLinks = (socials) => [
   { href: socials.youtube, label: "YouTube", Icon: YoutubeIcon },
 ].filter((s) => s.href); // havolasi yoʻqlari koʻrsatilmaydi
 
+// Kompyuter menyusida ochiladigan ichki roʻyxati bor boʻlimlar
+const DROPDOWNS = ["education", "achievements"];
+
 // Tanlangan tilni 1 yilga eslab qolish
 function saveLang(code) {
   document.cookie = `lang=${code}; path=/; max-age=31536000; samesite=lax`;
@@ -140,16 +143,37 @@ export default function Header({ c }) {
           <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:w-[92%] xl:px-7">
             {nav.filter((n) => !n.hidden).map((item) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
+              // Faqat shu boʻlimlarda ochiladigan ichki menyu bor
+              const sub = DROPDOWNS.includes(item.key) ? item.children : [];
               return (
-                <li key={item.key}>
+                <li key={item.key} className="group/item relative">
                   <Link
                     href={item.href}
-                    className={`block whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
                       active ? "text-white" : "text-white/95"
                     }`}
                   >
                     {item.label}
+                    {sub.length > 0 && (
+                      <ChevronDown className="h-3.5 w-3.5 opacity-90 transition group-hover/item:rotate-180" />
+                    )}
                   </Link>
+                  {sub.length > 0 && (
+                    <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100">
+                      <ul className="w-72 rounded-2xl border border-white/10 bg-navy-700 p-2 shadow-2xl shadow-black/40">
+                        {sub.map((ch) => (
+                          <li key={ch.key}>
+                            <Link
+                              href={ch.href}
+                              className="block rounded-xl px-3.5 py-2.5 text-sm font-medium leading-snug text-white/90 transition hover:bg-white/8 hover:text-white"
+                            >
+                              {ch.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </li>
               );
             })}
