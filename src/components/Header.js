@@ -66,15 +66,15 @@ export default function Header({ c }) {
         <div className="flex min-w-max flex-1 flex-col gap-1 lg:min-w-0 lg:flex-row lg:items-center lg:gap-4">
           {/* 1-qator: kontaktlar + ikonkalar */}
           <div className="hidden min-w-0 flex-1 items-center justify-between gap-6 lg:flex">
-            <ul className="flex min-w-0 items-center gap-6 text-[13px] font-semibold text-white/90 xl:gap-8">
+            <ul className="flex min-w-0 items-center gap-6 text-[13px] font-semibold text-white xl:gap-8">
               <li>
                 <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
-                  <Phone className="h-4 w-4 text-white/60" /> {site.phone}
+                  <Phone className="h-4 w-4 text-white/85" /> {site.phone}
                 </a>
               </li>
               <li className="hidden xl:block">
                 <Link href={c.pages.contacts} className="flex items-center gap-2 whitespace-nowrap transition hover:text-brand-green">
-                  <MapPin className="h-4 w-4 text-white/60" /> {t.site.address}
+                  <MapPin className="h-4 w-4 text-white/85" /> {t.site.address}
                 </Link>
               </li>
             </ul>
@@ -145,12 +145,12 @@ export default function Header({ c }) {
                   <Link
                     href={item.href}
                     className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
-                      active ? "text-white" : "text-white/75"
+                      active ? "text-white" : "text-white/95"
                     }`}
                   >
                     {item.label}
                     {item.children.length > 0 && (
-                      <ChevronDown className="h-3.5 w-3.5 opacity-60 transition group-hover/item:rotate-180" />
+                      <ChevronDown className="h-3.5 w-3.5 opacity-90 transition group-hover/item:rotate-180" />
                     )}
                   </Link>
                   {item.children.length > 0 && (
