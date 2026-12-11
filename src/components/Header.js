@@ -137,7 +137,7 @@ export default function Header({ c }) {
 
         {/* 3-qator: asosiy menyu (kompyuterda) */}
         <nav className="hidden border-t border-white/15 lg:block" aria-label={t.ui.mainMenu}>
-          <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 lg:w-[88%] xl:w-[78%] xl:px-7">
+          <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:w-[92%] xl:px-7">
             {nav.map((item) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
               return (
