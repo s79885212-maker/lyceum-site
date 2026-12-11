@@ -138,7 +138,7 @@ export default function Header({ c }) {
         {/* 3-qator: asosiy menyu (kompyuterda) */}
         <nav className="hidden border-t border-white/15 lg:block" aria-label={t.ui.mainMenu}>
           <ul className="flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:w-[92%] xl:px-7">
-            {nav.map((item) => {
+            {nav.filter((n) => !n.hidden).map((item) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
               return (
                 <li key={item.key}>
@@ -182,7 +182,7 @@ export default function Header({ c }) {
           <div className="mt-10 grid flex-1 gap-12 lg:mt-16 lg:grid-cols-[1.4fr_1fr]">
             <nav aria-label={t.ui.mainMenu}>
               <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                {nav.map((item, i) => (
+                {nav.filter((n) => !n.hidden).map((item, i) => (
                   <li key={item.key}>
                     <Link
                       href={item.href}

@@ -76,7 +76,9 @@ export const menu = [
       { key: "humanities", id: "ijtimoiy-gumanitar" },
     ],
   },
-  { key: "contacts", slug: "aloqa" },
+  { key: "gallery", slug: "galereya" },
+  // Aloqa sahifasi bor, lekin asosiy menyuda koʻrsatilmaydi (hidden)
+  { key: "contacts", slug: "aloqa", hidden: true },
 ];
 
 // Hero atrofida aylanib yuradigan natijalar (rasm — yutuq surati)
@@ -118,3 +120,42 @@ export const staff = [63, 63, 4, 34, 9, 5, 3];
 export const life = ["/photos/awards.jpg", "/photos/sport.jpg", "/photos/tourism.jpg", "/photos/cefr.jpg"];
 
 export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.uz", "https://my.gov.uz"];
+
+// Galereya: rasm, kategoriya va oʻlchami (kategoriya nomlari tarjimada: pages.gallery.cats)
+export const galleryCats = ["building", "hall", "classes", "computers", "library", "dorm"];
+export const gallery = [
+  { src: "/gallery/building-9192.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9195.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9203.jpg", cat: "building", w: 1200, h: 1600 },
+  { src: "/gallery/building-9208.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9152.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9159.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9133.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9138.jpg", cat: "building", w: 1200, h: 1600 },
+  { src: "/gallery/building-9180.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/building-9162.jpg", cat: "building", w: 1200, h: 1600 },
+  { src: "/gallery/building-9177.jpg", cat: "building", w: 1600, h: 1200 },
+  { src: "/gallery/hall-9127.jpg", cat: "hall", w: 1600, h: 1200 },
+  { src: "/gallery/hall-9129.jpg", cat: "hall", w: 1600, h: 1200 },
+  { src: "/gallery/hall-9130.jpg", cat: "hall", w: 1600, h: 1200 },
+  { src: "/gallery/hall-9132.jpg", cat: "hall", w: 1600, h: 1200 },
+  { src: "/gallery/hall-9136.jpg", cat: "hall", w: 1600, h: 1200 },
+  { src: "/gallery/computers-9143.jpg", cat: "computers", w: 1600, h: 1200 },
+  { src: "/gallery/computers-9145.jpg", cat: "computers", w: 1600, h: 1200 },
+  { src: "/gallery/computers-9147.jpg", cat: "computers", w: 1600, h: 1200 },
+  { src: "/gallery/computers-9148.jpg", cat: "computers", w: 1600, h: 1200 },
+  { src: "/gallery/computers-9150.jpg", cat: "computers", w: 1600, h: 1200 },
+  { src: "/gallery/classes-9183.jpg", cat: "classes", w: 1600, h: 1200 },
+  { src: "/gallery/classes-9188.jpg", cat: "classes", w: 1600, h: 1200 },
+  { src: "/gallery/classes-9190.jpg", cat: "classes", w: 1600, h: 1200 },
+  { src: "/gallery/classes-9232.jpg", cat: "classes", w: 1600, h: 1200 },
+  { src: "/gallery/classes-9233.jpg", cat: "classes", w: 1600, h: 1200 },
+  { src: "/gallery/library-9245.jpg", cat: "library", w: 1600, h: 1200 },
+  { src: "/gallery/library-9248.jpg", cat: "library", w: 1600, h: 1200 },
+  { src: "/gallery/library-9249.jpg", cat: "library", w: 1600, h: 1200 },
+  { src: "/gallery/library-9252.jpg", cat: "library", w: 1600, h: 1200 },
+  { src: "/gallery/library-9253.jpg", cat: "library", w: 1600, h: 1200 },
+  { src: "/gallery/dorm-9238.jpg", cat: "dorm", w: 1600, h: 1200 },
+  { src: "/gallery/dorm-9239.jpg", cat: "dorm", w: 1600, h: 1200 },
+  { src: "/gallery/dorm-9243.jpg", cat: "dorm", w: 1600, h: 1200 },
+];

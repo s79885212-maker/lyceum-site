@@ -31,6 +31,7 @@ const en = {
     news: "News",
     achievements: "Achievements",
     departments: "Departments",
+    gallery: "Gallery",
     contacts: "Contacts",
     director: "Director",
     deputyStudy: "Deputy Director for Academic Affairs",
@@ -202,6 +203,14 @@ const en = {
     departments: {
       lead: "The lyceum has 3 departments.",
       text: "Information about heads of department, teachers and subjects is coming soon.",
+    },
+    gallery: {
+      lead: "The lyceum building, classrooms and dormitory in photos.",
+      all: "All",
+      close: "Close",
+      prev: "Previous",
+      next: "Next",
+      cats: { building: "Building", hall: "Assembly hall", classes: "Classrooms", computers: "Computer labs", library: "Information resource center", dorm: "Dormitory" },
     },
     contacts: { lead: "Have a question? Get in touch." },
   },

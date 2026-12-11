@@ -267,7 +267,7 @@ export default function Hero({ c }) {
       </div>
 
       <nav className="absolute bottom-10 right-10 z-20 hidden text-right 2xl:block" aria-label={t.ui.mainMenu}>
-        {c.nav.filter((n) => ["education", "achievements", "departments", "contacts"].includes(n.key)).map(({ label, href }) => (
+        {c.nav.filter((n) => ["education", "achievements", "departments", "gallery"].includes(n.key)).map(({ label, href }) => (
           <a key={href} href={href} className="block font-display text-lg font-medium uppercase leading-snug tracking-wide text-white/45 transition hover:text-white">
             {label}
           </a>

@@ -31,6 +31,7 @@ const uz = {
     news: "Yangiliklar",
     achievements: "Yutuqlar",
     departments: "Kafedralar",
+    gallery: "Galereya",
     contacts: "Aloqa",
     director: "Direktor",
     deputyStudy: "Oʻquv ishlari boʻyicha direktor oʻrinbosari",
@@ -203,6 +204,14 @@ const uz = {
     departments: {
       lead: "Litseyda 3 ta kafedra faoliyat yuritadi.",
       text: "Kafedra mudiri, oʻqituvchilar va fanlar haqida maʼlumot tez orada qoʻshiladi.",
+    },
+    gallery: {
+      lead: "Litsey binosi, oʻquv xonalari va yotoqxona suratlarda.",
+      all: "Hammasi",
+      close: "Yopish",
+      prev: "Oldingi",
+      next: "Keyingi",
+      cats: { building: "Bino", hall: "Majlislar zali", classes: "Oʻquv xonalari", computers: "Kompyuter xonalari", library: "Axborot-resurs markazi", dorm: "Yotoqxona" },
     },
     contacts: { lead: "Savollaringiz boʻlsa, biz bilan bogʻlaning." },
   },

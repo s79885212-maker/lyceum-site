@@ -26,6 +26,7 @@ export function getContent(lang) {
       return {
         key: m.key,
         label: t.menu[m.key],
+        hidden: Boolean(m.hidden),
         href,
         children: (m.children ?? []).map((ch) => ({ key: ch.key, id: ch.id, label: t.menu[ch.key], href: `${href}#${ch.id}` })),
       };
@@ -43,6 +44,8 @@ export function getContent(lang) {
       name: t.pages.leadership.names[i],
       days: l.days.map((d) => t.pages.leadership.days[d]),
     })),
+    gallery: data.gallery,
+    galleryCats: data.galleryCats.map((key) => ({ key, label: t.pages.gallery.cats[key] })),
     staff: data.staff.map((value, i) => ({ value, ...t.staff.items[i] })),
     useful: data.usefulHrefs.map((href, i) => ({ href, label: t.footer.usefulLinks[i] })),
   };
