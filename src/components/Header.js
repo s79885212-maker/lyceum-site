@@ -144,8 +144,6 @@ export default function Header({ c }) {
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    target="_blank" // har bir boʻlim yangi vkladkada ochiladi
-                    rel="noopener"
                     className={`block whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-semibold transition hover:bg-white/8 hover:text-white ${
                       active ? "text-white" : "text-white/95"
                     }`}
