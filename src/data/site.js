@@ -20,8 +20,8 @@ export const map = {
 
 // "" — yashiriladi; "#" — ikonka koʻrinadi, lekin hozircha havola yoʻq (keyin haqiqiy manzil qoʻyiladi)
 export const socials = {
-  telegram: "https://t.me/LITSEY_QABUL",
-  facebook: "#",
+  telegram: "https://t.me/litsey_matbuot_xizmati", // rasmiy kanal (qabul: @LITSEY_QABUL)
+  facebook: "https://www.facebook.com/profile.php?id=61550120025286",
   instagram: "#",
   youtube: "",
 };
