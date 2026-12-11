@@ -37,6 +37,12 @@ export function getContent(lang) {
     // sahifa manzillari: pages.achievements -> /uz/yutuqlar
     pages: Object.fromEntries(data.menu.map((m) => [m.key, m.slug ? `/${lang}/${m.slug}` : `/${lang}`])),
     directions: t.directions.items.map((d, i) => ({ ...d, ...data.directions[i] })),
+    // Rahbariyat: rasm, telefon, qabul kunlari + ism va lavozim (tarjimada)
+    leaders: data.leaders.map((l, i) => ({
+      ...l,
+      name: t.pages.leadership.names[i],
+      days: l.days.map((d) => t.pages.leadership.days[d]),
+    })),
     staff: data.staff.map((value, i) => ({ value, ...t.staff.items[i] })),
     useful: data.usefulHrefs.map((href, i) => ({ href, label: t.footer.usefulLinks[i] })),
   };

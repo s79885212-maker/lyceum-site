@@ -103,6 +103,14 @@ export const directions = [
   { icon: "landmark", places: 26, ru: 0 },
 ];
 
+// Rahbariyat (menyudagi tartibda). days: 0 — dushanba ... 4 — juma. Ismlar tarjimada.
+export const leaders = [
+  { photo: "/leaders/barotov.jpg", phone: "+998 66 233-95-50", days: [1, 3], hours: "14:00–16:00" },
+  { photo: "/leaders/rasulova.jpg", phone: "+998 66 233-95-52", days: [0, 2], hours: "14:00–16:00" },
+  { photo: "/leaders/tuxtamishov.jpg", phone: "+998 66 233-95-56", days: [1, 4], hours: "14:00–16:00" },
+  { photo: "/leaders/xushvaktov.jpg", phone: "", days: [0, 3], hours: "14:00–16:00" },
+];
+
 // Ilmiy salohiyat — raqamlar (nomlari tarjimada)
 export const staff = [63, 63, 4, 34, 9, 5, 3];
 

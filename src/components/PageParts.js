@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ChevronRight,
   Clock,
-  UserRound,
   CalendarDays,
   GraduationCap,
 
@@ -81,21 +80,61 @@ const childOf = (c, pageKey) => c.nav.find((n) => n.key === pageKey).children;
 // ---------- Rahbariyat ----------
 export function Leadership({ c }) {
   const p = c.t.pages.leadership;
+  const people = childOf(c, "leadership").map((ch, i) => ({ ...ch, ...c.leaders[i] }));
   return (
     <Block>
-      <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {childOf(c, "leadership").map((ch) => (
-          <li key={ch.key} id={ch.id} className="scroll-mt-28 overflow-hidden rounded-3xl border border-navy-900/10 bg-white">
-            <div className="relative grid aspect-[4/3] place-items-center bg-paper">
-              <div className="brand-gradient absolute inset-x-0 bottom-0 h-1/2 opacity-10" />
-              <UserRound className="h-20 w-20 text-navy-900/15" strokeWidth={1.2} />
+      <ul className="grid gap-6 xl:grid-cols-2">
+        {people.map((m) => (
+          <li
+            key={m.key}
+            id={m.id}
+            className="scroll-mt-28 flex overflow-hidden rounded-2xl bg-navy-800 shadow-lg shadow-navy-900/10"
+          >
+            {/* Rasm */}
+            <div className="relative w-[38%] shrink-0 bg-paper sm:w-[34%]">
+              <Image
+                src={m.photo}
+                alt={m.name.join(" ")}
+                fill
+                sizes="(min-width: 1280px) 260px, (min-width: 640px) 34vw, 38vw"
+                className="object-cover object-top"
+              />
             </div>
-            <div className="p-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-brand-blue">{ch.label}</p>
-              <p className="mt-3 text-lg font-bold text-ink/40">{p.name}</p>
-              <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-                <CalendarDays className="h-4 w-4" /> {p.reception}: —
-              </p>
+
+            {/* Maʼlumot */}
+            <div className="relative flex min-h-[240px] flex-1 flex-col bg-gradient-to-br from-navy-800 via-navy-700 to-[#0f3d6e] p-5 text-white sm:min-h-[280px] sm:p-7">
+              <span className="brand-gradient absolute inset-x-0 top-0 h-1" />
+              <h3 className="font-display text-lg font-bold leading-tight sm:text-2xl">
+                {m.name.map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+              </h3>
+              <p className="mt-2 text-sm font-medium leading-snug text-white/75 sm:text-base">{m.label}</p>
+
+              <dl className="mt-auto space-y-3 pt-6 text-sm sm:text-[15px]">
+                {m.phone && (
+                  <div className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                    <div>
+                      <dt className="sr-only">{p.phone}</dt>
+                      <dd>
+                        <a href={`tel:${m.phone.replace(/[^\d+]/g, "")}`} className="font-semibold hover:text-brand-green">
+                          {m.phone}
+                        </a>
+                      </dd>
+                    </div>
+                  </div>
+                )}
+                <div className="flex items-start gap-3">
+                  <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                  <div>
+                    <dt className="text-white/60">{p.reception}</dt>
+                    <dd className="font-semibold">
+                      {m.days.join(", ")} · {m.hours}
+                    </dd>
+                  </div>
+                </div>
+              </dl>
             </div>
           </li>
         ))}

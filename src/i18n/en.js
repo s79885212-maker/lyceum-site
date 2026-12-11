@@ -150,8 +150,15 @@ const en = {
     about: { lead: "Preparing gifted young people for university since 2005." },
     leadership: {
       lead: "The lyceum's leadership and education quality control unit.",
-      name: "Name coming soon",
+      phone: "Phone",
       reception: "Office hours",
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      names: [
+        ["Adizjon Barotov", "Sadiyevich"],
+        ["Lutfiya Rasulova", "Abduraxmanovna"],
+        ["Alisher Tuxtamishov", "Jonizokovich"],
+        ["Alimardon Xushvaktov", "Abduraimovich"],
+      ],
     },
     education: {
       lead: "Study programs, admission, graduates and education quality.",

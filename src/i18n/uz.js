@@ -150,8 +150,16 @@ const uz = {
     about: { lead: "2005-yildan buyon iqtidorli yoshlarni oliy taʼlimga tayyorlaymiz." },
     leadership: {
       lead: "Litsey rahbariyati va taʼlim sifati nazorati boʻlimi.",
-      name: "F.I.Sh. tez orada qoʻshiladi",
+      phone: "Telefon",
       reception: "Qabul kunlari",
+      days: ["Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma"],
+      // Tartib: direktor, oʻquv ishlari, yoshlar bilan ishlash, taʼlim sifati
+      names: [
+        ["Barotov Adizjon", "Sadiyevich"],
+        ["Rasulova Lutfiya", "Abduraxmanovna"],
+        ["Tuxtamishov Alisher", "Jonizokovich"],
+        ["Xushvaktov Alimardon", "Abduraimovich"],
+      ],
     },
     education: {
       lead: "Taʼlim yoʻnalishlari, qabul tartibi, bitiruvchilar va taʼlim sifati.",
