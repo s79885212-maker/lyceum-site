@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronRight,
-  Clock,
   CalendarDays,
   GraduationCap,
 
@@ -39,31 +38,8 @@ export function PageHeader({ c, pageKey, lead }) {
         </nav>
         <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl">{item.label}</h1>
         {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/65">{lead}</p>}
-        {item.children.length > 0 && (
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {item.children.map((ch) => (
-              <li key={ch.key}>
-                <a
-                  href={`#${ch.id}`}
-                  className="inline-block rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-white/85 transition hover:border-white/40 hover:bg-white/10"
-                >
-                  {ch.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </section>
-  );
-}
-
-// "Tez orada" belgisi — maʼlumot hali yoʻq joylar uchun
-export function Soon({ c, className = "" }) {
-  return (
-    <p className={`inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-sm font-medium text-muted ${className}`}>
-      <Clock className="h-4 w-4 text-brand-blue" /> {c.t.pages.soon}
-    </p>
   );
 }
 
@@ -236,7 +212,6 @@ export function Graduates({ c }) {
         </div>
         <div className="flex flex-col justify-between gap-6 rounded-3xl border border-navy-900/10 bg-paper p-8 lg:p-10">
           <p className="text-xl leading-relaxed">{g.lead}</p>
-          <Soon c={c} className="self-start bg-white" />
         </div>
       </div>
     </Block>
@@ -259,7 +234,6 @@ export function Quality({ c }) {
             <li key={title} className="flex flex-col rounded-3xl border border-navy-900/10 bg-white p-6">
               <Icon className="h-9 w-9 text-brand-blue" strokeWidth={1.5} />
               <p className="mt-5 font-display text-xl font-bold">{title}</p>
-              <Soon c={c} className="mt-5 self-start" />
             </li>
           );
         })}
@@ -287,7 +261,6 @@ export function Achievements({ c }) {
                 </li>
               ))}
             </ul>
-            <Soon c={c} className="mt-8" />
           </div>
           <Photo src="/photos/awards.jpg" alt={olympiads.label} />
         </div>
@@ -328,7 +301,6 @@ export function Achievements({ c }) {
           </div>
           <div className="flex flex-col justify-between gap-6 rounded-3xl border border-navy-900/10 bg-paper p-8 lg:p-10">
             <p className="text-xl leading-relaxed">{p.contests}</p>
-            <Soon c={c} className="self-start bg-white" />
           </div>
         </div>
       </Block>
@@ -346,7 +318,6 @@ function Photo({ src, alt }) {
 
 // ---------- Kafedralar ----------
 export function Departments({ c }) {
-  const p = c.t.pages.departments;
   const icons = [FlaskConical, Languages, Landmark];
   return (
     <Block>
@@ -358,8 +329,6 @@ export function Departments({ c }) {
               <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
               <Icon className="mt-6 h-11 w-11 text-brand-blue" strokeWidth={1.5} />
               <p className="mt-6 font-display text-2xl font-bold leading-tight">{ch.label}</p>
-              <p className="mt-4 flex-1 leading-relaxed text-muted">{p.text}</p>
-              <Soon c={c} className="mt-6 self-start" />
             </li>
           );
         })}
