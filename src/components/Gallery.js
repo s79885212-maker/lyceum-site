@@ -73,7 +73,7 @@ export default function Gallery({ photos, cats, t }) {
                   alt={label(p.cat)}
                   fill
                   sizes="(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, 50vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                  className={`object-cover transition duration-500 group-hover:scale-[1.03] ${p.h > p.w && i !== 0 ? "object-[50%_20%]" : ""}`}
                 />
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/70 to-transparent px-4 pb-3 pt-10 text-left text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
                   {label(p.cat)}
