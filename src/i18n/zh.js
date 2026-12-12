@@ -154,10 +154,10 @@ const zh = {
       reception: "接待时间",
       days: ["星期一", "星期二", "星期三", "星期四", "星期五"],
       names: [
-        ["Barotov Adizjon", "Sadiyevich"],
-        ["Rasulova Lutfiya", "Abduraxmanovna"],
-        ["Tuxtamishov Alisher", "Jonizokovich"],
-        ["Xushvaktov Alimardon", "Abduraimovich"],
+        ["巴罗托夫·阿迪兹琼", "萨迪耶维奇"],
+        ["拉苏洛娃·卢特菲娅", "阿布杜拉赫曼诺夫娜"],
+        ["图赫塔米绍夫·阿利舍尔", "乔尼佐科维奇"],
+        ["胡什瓦克托夫·阿利马尔东", "阿布杜赖伊莫维奇"],
       ],
     },
     education: {
