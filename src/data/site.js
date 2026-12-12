@@ -125,8 +125,8 @@ export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.
 export const galleryCats = ["building", "hall", "classes", "computers", "library", "dorm"];
 export const gallery = [
   // Tartib: eng chiroyli rasmlar boshida, oddiylari oxirida
-  { src: "/gallery/building-9208.jpg", cat: "building", w: 1600, h: 1200 },
   { src: "/gallery/building-9203.jpg", cat: "building", w: 1200, h: 1600 },
+  { src: "/gallery/building-9208.jpg", cat: "building", w: 1600, h: 1200 },
   { src: "/gallery/hall-9132.jpg", cat: "hall", w: 1600, h: 1200 },
   { src: "/gallery/hall-9136.jpg", cat: "hall", w: 1600, h: 1200 },
   { src: "/gallery/building-9152.jpg", cat: "building", w: 1600, h: 1200 },

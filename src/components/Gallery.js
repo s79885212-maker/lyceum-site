@@ -60,11 +60,12 @@ export default function Gallery({ photos, cats, t }) {
         {/* Rasmlar */}
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
           {list.map((p, i) => (
-            <li key={p.src}>
+            // Birinchi rasm (vertikal fasad) — ikki qator balandlikda
+            <li key={p.src} className={i === 0 && p.h > p.w ? "row-span-2" : undefined}>
               <button
                 type="button"
                 onClick={() => setOpen(i)}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className={`group relative block w-full overflow-hidden ${i === 0 && p.h > p.w ? "h-full min-h-full" : "aspect-[4/3]"} rounded-2xl bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue`}
                 aria-label={label(p.cat)}
               >
                 <Image
