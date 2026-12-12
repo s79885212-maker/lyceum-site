@@ -36,7 +36,7 @@ function Counter({ value, suffix, lang }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {n.toLocaleString(lang === "en" ? "en-US" : "ru-RU")}
+      {n.toLocaleString(lang === "en" || lang === "zh" ? "en-US" : "ru-RU")}
       {suffix}
     </span>
   );

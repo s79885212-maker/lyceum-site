@@ -21,11 +21,16 @@ const text = {
     text: "The address may be mistyped or the page may have moved. Go back to the home page or pick a section from the menu.",
     home: "Back to home page",
   },
+  zh: {
+    title: "该页面不存在",
+    text: "网址可能输入有误，或页面已被移动。请返回首页，或从菜单中选择所需栏目。",
+    home: "返回首页",
+  },
 };
 
 export default function NotFound() {
   const pathname = usePathname() ?? "";
-  const lang = ["uz", "ru", "en"].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`)) ?? "uz";
+  const lang = ["uz", "ru", "en", "zh"].find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`)) ?? "uz";
   const t = text[lang];
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 text-white">

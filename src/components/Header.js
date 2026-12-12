@@ -37,7 +37,7 @@ export default function Header({ c }) {
     if (code === lang) return;
     saveLang(code);
     // Joriy sahifada qolib, faqat tilni almashtiramiz: /uz/yutuqlar -> /ru/yutuqlar
-    const rest = pathname.replace(/^\/(uz|ru|en)(?=\/|$)/, "");
+    const rest = pathname.replace(/^\/(uz|ru|en|zh)(?=\/|$)/, "");
     router.push(`/${code}${rest}${window.location.hash}`);
   };
 

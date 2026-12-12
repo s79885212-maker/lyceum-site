@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
       siteName: t.site.fullName,
       title: t.meta.title,
       description: t.meta.description,
-      locale: { uz: "uz_UZ", ru: "ru_RU", en: "en_US" }[lang],
+      locale: { uz: "uz_UZ", ru: "ru_RU", en: "en_US", zh: "zh_CN" }[lang],
       url: `/${lang}`,
       images: [{ url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: t.site.fullName }],
     },

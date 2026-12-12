@@ -1,12 +1,13 @@
 import uz from "./uz";
 import ru from "./ru";
 import en from "./en";
+import zh from "./zh";
 import * as data from "@/data/site";
 
-export const locales = ["uz", "ru", "en"];
+export const locales = ["uz", "ru", "en", "zh"];
 export const defaultLocale = "uz";
 
-const dictionaries = { uz, ru, en };
+const dictionaries = { uz, ru, en, zh };
 
 export const hasLocale = (lang) => locales.includes(lang);
 

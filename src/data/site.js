@@ -30,6 +30,7 @@ export const languages = [
   { code: "uz", label: "Oʻzbekcha" },
   { code: "ru", label: "Русский" },
   { code: "en", label: "English" },
+  { code: "zh", label: "中文" },
 ];
 
 // Sayt menyusi (menyu.docx asosida). Nomlari tarjimada: t.menu[key].

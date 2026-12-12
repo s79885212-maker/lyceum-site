@@ -51,6 +51,26 @@ export function Flag({ code, className = "h-4 w-6" }) {
       </svg>
     );
   }
+  if (code === "zh") {
+    const star = (cx, cy, r, rot = 0) =>
+      Array.from({ length: 10 }, (_, i) => {
+        const a = ((i * 36 + rot - 90) * Math.PI) / 180;
+        const rr = i % 2 ? r * 0.38 : r;
+        return `${(cx + rr * Math.cos(a)).toFixed(2)},${(cy + rr * Math.sin(a)).toFixed(2)}`;
+      }).join(" ");
+    return (
+      <svg viewBox="0 0 30 20" className={`${className} overflow-hidden rounded-[3px]`} aria-hidden="true">
+        <rect width="30" height="20" fill="#de2910" />
+        <g fill="#ffde00">
+          <polygon points={star(5, 5, 3)} />
+          <polygon points={star(10, 2, 1)} />
+          <polygon points={star(12, 4, 1)} />
+          <polygon points={star(12, 7, 1)} />
+          <polygon points={star(10, 9, 1)} />
+        </g>
+      </svg>
+    );
+  }
   if (code === "ru") {
     return (
       <svg viewBox="0 0 30 20" className={`${className} overflow-hidden rounded-[3px]`} aria-hidden="true">
