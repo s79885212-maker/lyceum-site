@@ -58,22 +58,21 @@ export default function Gallery({ photos, cats, t }) {
         </div>
 
         {/* Rasmlar */}
-        <ul className="mt-8 columns-2 gap-3 sm:gap-4 lg:columns-3 2xl:columns-4">
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
           {list.map((p, i) => (
-            <li key={p.src} className="mb-3 break-inside-avoid sm:mb-4">
+            <li key={p.src}>
               <button
                 type="button"
                 onClick={() => setOpen(i)}
-                className="group relative block w-full overflow-hidden rounded-2xl bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                 aria-label={label(p.cat)}
               >
                 <Image
                   src={p.src}
                   alt={label(p.cat)}
-                  width={p.w}
-                  height={p.h}
-                  sizes="(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+                  fill
+                  sizes="(min-width: 1536px) 25vw, (min-width: 1024px) 33vw, 50vw"
+                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/70 to-transparent px-4 pb-3 pt-10 text-left text-sm font-semibold text-white opacity-0 transition group-hover:opacity-100">
                   {label(p.cat)}
