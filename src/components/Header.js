@@ -104,7 +104,7 @@ export default function Header({ c }) {
                 {langOpen && (
                   <ul
                     role="listbox"
-                    className="absolute right-0 mt-2 w-48 overflow-hidden rounded-2xl border border-white/10 bg-navy-800 p-1.5 shadow-2xl shadow-black/40"
+                    className="absolute right-0 z-[60] mt-2 w-48 overflow-hidden rounded-2xl border border-white/10 bg-navy-800 p-1.5 shadow-2xl shadow-black/40"
                   >
                     {languages.map((l) => (
                       <li key={l.code}>
