@@ -119,12 +119,12 @@ export const staff = [63, 63, 4, 34, 9, 5, 3];
 
 // "Hayotimizdan" boʻlimi rasmlari
 // Xalqaro sertifikatlar: ismlar tarjimada (pages.achievements.certificates.names), tartib bir xil.
-// photo — keyin qoʻshiladi (masalan "/certificates/ilxomjonov.jpg"); boʻlmasa ism bosh harflari chiqadi.
+// photo — oʻquvchi posteri toʻliq (public/certificates), w/h — oʻlchami
 // exam: "IELTS", "SAT" yoki tarjimadagi kalit ("math")
 export const certificates = [
-  { photo: null, initials: "AI", scores: [{ exam: "IELTS", score: "8.0" }, { exam: "SAT", score: "1550" }] },
-  { photo: null, initials: "DM", scores: [{ exam: "SAT", score: "1580" }] },
-  { photo: null, initials: "AM", scores: [{ exam: "IELTS", score: "7.0" }, { exam: "SAT", score: "1430" }, { exam: "math", score: "A+" }] },
+  { photo: "/certificates/ilxomjonov.jpg", w: 1280, h: 853, initials: "AI", scores: [{ exam: "IELTS", score: "8.0" }, { exam: "SAT", score: "1550" }] },
+  { photo: "/certificates/mamadiyorov.jpg", w: 1280, h: 853, initials: "DM", scores: [{ exam: "SAT", score: "1580" }] },
+  { photo: "/certificates/majidov.jpg", w: 1254, h: 1254, initials: "AM", scores: [{ exam: "IELTS", score: "7.0" }, { exam: "SAT", score: "1430" }, { exam: "math", score: "A+" }] },
 ];
 
 // Yangiliklar: eng yangisi birinchi. Matnlar — tarjimada (newsItems[slug])

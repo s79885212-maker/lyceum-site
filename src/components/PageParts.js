@@ -291,37 +291,22 @@ function OlympiadWinners({ c }) {
   );
 }
 
-// Xalqaro sertifikatlar: oʻquvchi rasmi (yoki bosh harflari), ismi va natijalari
+// Xalqaro sertifikatlar: oʻquvchi posterlari toʻliq koʻrinishda
 function Certificates({ c }) {
-  const p = c.t.pages.achievements.certificates;
   return (
-    <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="mt-10 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
       {c.certificates.map((x) => (
-        <li key={x.name} className="flex flex-col overflow-hidden rounded-3xl bg-navy-800 text-white shadow-lg">
-          <div className="brand-gradient h-1.5" />
-          <div className="flex items-center gap-4 p-6">
-            {x.photo ? (
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20">
-                <Image src={x.photo} alt={x.name} fill sizes="64px" className="object-cover object-top" />
-              </div>
-            ) : (
-              <span className="brand-gradient grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-xl font-bold">
-                {x.initials}
-              </span>
-            )}
-            <div className="min-w-0">
-              <p className="text-lg font-bold leading-snug">{x.name}</p>
-              <p className="mt-0.5 text-sm text-white/60">{p.student}</p>
-            </div>
+        <li key={x.name}>
+          <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-navy-900/10">
+            <Image
+              src={x.photo}
+              alt={`${x.name}: ${x.scores.map((sc) => `${sc.label} ${sc.score}`).join(", ")}`}
+              width={x.w}
+              height={x.h}
+              sizes="(min-width: 1280px) 31vw, (min-width: 768px) 48vw, 100vw"
+              className="h-auto w-full"
+            />
           </div>
-          <ul className="mt-auto grid grid-cols-3 gap-2 px-6 pb-6">
-            {x.scores.map((sc) => (
-              <li key={sc.exam} className="rounded-2xl bg-white/8 px-3 py-4 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wide text-white/60">{sc.label}</p>
-                <p className="mt-1 font-display text-2xl font-bold text-[#f2c14e]">{sc.score}</p>
-              </li>
-            ))}
-          </ul>
         </li>
       ))}
     </ul>
