@@ -188,7 +188,7 @@ const uz = {
         items: ["Ichki baholash", "Monitoring", "Takomillashtirish", "Akkreditatsiya"],
       },
     },
-    news: { lead: "Litsey hayotidagi voqealar va yutuqlar." },
+    news: { lead: "Litsey hayotidagi voqealar va yutuqlar.", latest: "Soʻnggi yangiliklar", back: "Barcha yangiliklar", photos: "Fotosuratlar", read: "Batafsil" },
     achievements: {
       lead: "Oʻquvchilarimizning fan olimpiadalari, sport musobaqalari va koʻrik-tanlovlardagi natijalari.",
       olympiads: "Fan olimpiadalari Respublika bosqichi gʻoliblari va eng yuqori oʻzlashtirish koʻrsatkichiga erishgan oʻquvchilar “Akademik litseyimiz iftixori” va “Rektor stipendiyasi” bilan taqdirlanadi.",
@@ -214,6 +214,27 @@ const uz = {
       cats: { building: "Bino", hall: "Majlislar zali", classes: "Oʻquv xonalari", computers: "Kompyuter xonalari", library: "Axborot-resurs markazi", dorm: "Yotoqxona" },
     },
     contacts: { lead: "Savollaringiz boʻlsa, biz bilan bogʻlaning." },
+  },
+  // Yangiliklar (slug boʻyicha; rasmlar va sana — src/data/site.js)
+  newsItems: {
+    "olimpiada-davlat-tili": {
+      tag: "Olimpiada",
+      title: "Baxromova Moxida davlat tili olimpiadasining hududiy bosqichida 1-oʻrinni egalladi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyi 2-bosqich oʻquvchisi Baxromova Moxida Nizomiddin qizi davlat tili fanidan asosiy olimpiadaning uchinchi (hududiy) bosqichida yuqori bilim va salohiyatini namoyon etib, faxrli 1-oʻrinni egalladi.",
+        "Oʻquvchimiz 74,2 ball toʻpladi. Ustozi — Tirkasheva Maftuna Uktamovna.",
+        "Oʻquvchilarimizga kelgusi bosqichlarda ham omad yor boʻlishini tilab qolamiz!",
+      ],
+    },
+    "tibbiy-korik": {
+      tag: "Salomatlik",
+      title: "Litseyda tibbiy koʻrik oʻtkazildi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyida oʻquvchi-yoshlarning salomatligini muhofaza qilish, kasalliklarning oldini olish hamda sogʻlom turmush tarzini shakllantirish maqsadida tibbiy koʻrik tashkil etildi.",
+        "Tibbiy koʻrik davomida oʻquvchilarning umumiy salomatligi mutaxassis shifokorlar tomonidan tekshirildi, zarur tibbiy tavsiyalar va maslahatlar berildi. Shuningdek, sogʻlom ovqatlanish, shaxsiy gigiyena qoidalariga rioya qilish hamda kasalliklarning profilaktikasi yuzasidan tushuntirish ishlari olib borildi.",
+        "Bunday tadbirlar yosh avlod salomatligini mustahkamlash, sogʻlom va barkamol avlodni tarbiyalash hamda oʻquvchilarda sogʻlom turmush tarziga oid koʻnikmalarni shakllantirishda muhim ahamiyat kasb etadi.",
+      ],
+    },
   },
   footer: {
     sections: "Boʻlimlar",

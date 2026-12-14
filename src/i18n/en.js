@@ -187,7 +187,7 @@ const en = {
         items: ["Internal assessment", "Monitoring", "Improvement", "Accreditation"],
       },
     },
-    news: { lead: "Events and achievements from lyceum life." },
+    news: { lead: "Events and achievements from lyceum life.", latest: "Latest news", back: "All news", photos: "Photos", read: "Read more" },
     achievements: {
       lead: "Our students' results at subject olympiads, sports competitions and contests.",
       olympiads: "Winners of national olympiad rounds and top-performing students are awarded the “Pride of Our Lyceum” and “Rector's Scholarship”.",
@@ -213,6 +213,27 @@ const en = {
       cats: { building: "Building", hall: "Assembly hall", classes: "Classrooms", computers: "Computer labs", library: "Information resource center", dorm: "Dormitory" },
     },
     contacts: { lead: "Have a question? Get in touch." },
+  },
+  // Yangiliklar (slug boʻyicha; rasmlar va sana — src/data/site.js)
+  newsItems: {
+    "olimpiada-davlat-tili": {
+      tag: "Olympiad",
+      title: "Moxida Baxromova takes first place at the regional round of the State Language Olympiad",
+      text: [
+        "Moxida Baxromova, a second-year student at the Academic Lyceum of Samarkand Institute of Economics and Service, showed excellent knowledge and ability at the third (regional) round of the main olympiad in the state language and won first place.",
+        "She scored 74.2 points. Her teacher is Maftuna Tirkasheva.",
+        "We wish our students the best of luck in the next rounds!",
+      ],
+    },
+    "tibbiy-korik": {
+      tag: "Health",
+      title: "Medical check-up held at the lyceum",
+      text: [
+        "The Academic Lyceum of Samarkand Institute of Economics and Service organized a medical check-up to protect students' health, prevent illness and promote a healthy lifestyle.",
+        "During the check-up, specialist doctors examined the students' general health and gave them the necessary medical recommendations and advice. They also talked with students about healthy eating, personal hygiene and disease prevention.",
+        "Events like this play an important role in strengthening young people's health, raising a healthy and well-rounded generation, and helping students build healthy lifestyle habits.",
+      ],
+    },
   },
   footer: {
     sections: "Sections",

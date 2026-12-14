@@ -1,11 +1,11 @@
 import { locales } from "@/i18n";
-import { menu } from "@/data/site";
+import { menu, news } from "@/data/site";
 import { siteUrl } from "@/lib/site-url";
 
 // /sitemap.xml — barcha sahifalar 3 tilda, har biri uchun boshqa tillardagi versiyalari bilan
 export default function sitemap() {
   const now = new Date();
-  return menu.flatMap(({ slug }) => {
+  const pages = menu.flatMap(({ slug }) => {
     const path = slug ? `/${slug}` : "";
     const languages = Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`]));
     return locales.map((lang) => ({
@@ -16,4 +16,17 @@ export default function sitemap() {
       alternates: { languages },
     }));
   });
+  // Yangiliklar sahifalari
+  const articles = news.flatMap(({ slug, date }) => {
+    const path = `/yangiliklar/${slug}`;
+    const languages = Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`]));
+    return locales.map((lang) => ({
+      url: `${siteUrl}/${lang}${path}`,
+      lastModified: new Date(date),
+      changeFrequency: "yearly",
+      priority: 0.6,
+      alternates: { languages },
+    }));
+  });
+  return [...pages, ...articles];
 }

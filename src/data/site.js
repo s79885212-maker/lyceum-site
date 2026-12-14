@@ -118,6 +118,20 @@ export const leaders = [
 export const staff = [63, 63, 4, 34, 9, 5, 3];
 
 // "Hayotimizdan" boʻlimi rasmlari
+// Yangiliklar: eng yangisi birinchi. Matnlar — tarjimada (newsItems[slug])
+export const news = [
+  {
+    slug: "olimpiada-davlat-tili",
+    date: "2026-12-14",
+    photos: [{ src: "/news/olimpiada-davlat-tili.jpg", w: 1200, h: 900 }],
+  },
+  {
+    slug: "tibbiy-korik",
+    date: "2026-12-14",
+    photos: [1, 2, 3, 4, 5].map((n) => ({ src: `/news/tibbiy-korik-${n}.jpg`, w: 960, h: 1280 })),
+  },
+];
+
 export const life = ["/photos/awards.jpg", "/photos/sport.jpg", "/photos/tourism.jpg", "/photos/cefr.jpg"];
 
 export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.uz", "https://my.gov.uz"];

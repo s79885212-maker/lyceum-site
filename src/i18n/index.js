@@ -9,6 +9,11 @@ export const defaultLocale = "uz";
 
 const dictionaries = { uz, ru, en, zh };
 
+const dateLocales = { uz: "uz-Latn-UZ", ru: "ru-RU", en: "en-GB", zh: "zh-CN" };
+function formatDate(iso, lang) {
+  return new Intl.DateTimeFormat(dateLocales[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
+}
+
 export const hasLocale = (lang) => locales.includes(lang);
 
 // Tarjima matnlari + umumiy raqamlarni bitta obyektga birlashtiradi
@@ -44,6 +49,13 @@ export function getContent(lang) {
       ...l,
       name: t.pages.leadership.names[i],
       days: l.days.map((d) => t.pages.leadership.days[d]),
+    })),
+    // Yangiliklar: sana tilga mos yoziladi
+    news: data.news.map((n) => ({
+      ...n,
+      ...t.newsItems[n.slug],
+      href: `/${lang}/yangiliklar/${n.slug}`,
+      dateLabel: formatDate(n.date, lang),
     })),
     gallery: data.gallery,
     galleryCats: data.galleryCats.map((key) => ({ key, label: t.pages.gallery.cats[key] })),
