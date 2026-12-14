@@ -198,6 +198,9 @@ const en = {
         ["2 · 5 · 3", "National gold, silver and bronze medals"],
         ["1 · 2", "“Barkamol Avlod-2024”: gold and silver"],
       ],
+      winners: "Olympiad winners",
+      places: ["1st place", "2nd place", "3rd place", "4th place"],
+      points: "points",
       contests: "Our information resource center won the regional and national contest in 2018.",
     },
     departments: {
@@ -216,7 +219,35 @@ const en = {
   },
   // Yangiliklar (slug boʻyicha; rasmlar va sana — src/data/site.js)
   newsItems: {
+    "olimpiada-matematika": {
+      winners: ["Azizbek Majidov", "Sardor Saydullayev"],
+      subject: "Mathematics",
+      stage: "Main olympiad, regional round",
+      tag: "Olympiad",
+      title: "Our students win top places at the regional round of the Mathematics Olympiad",
+      text: [
+        "Students of the Academic Lyceum of Samarkand Institute of Economics and Service showed excellent knowledge and ability at the third (regional) round of the main olympiad in mathematics and won top places:",
+        "2nd place — Azizbek Majidov, second-year student (50.1 points); 4th place — Sardor Saydullayev, second-year student (35.5 points).",
+        "These results matter: they give our students the chance to take part in selecting candidates for the national team for international olympiads.",
+        "We wish our students the best of luck in the next rounds!",
+      ],
+    },
+    "olimpiada-davlat-tili-2": {
+      winners: ["Aminabegim Xayitova"],
+      subject: "State language",
+      stage: "Main olympiad, regional round",
+      tag: "Olympiad",
+      title: "Aminabegim Xayitova takes second place at the regional round of the State Language Olympiad",
+      text: [
+        "Aminabegim Xayitova, a first-year student at the Academic Lyceum of Samarkand Institute of Economics and Service, showed excellent knowledge and ability at the third (regional) round of the main olympiad in the state language and won second place.",
+        "She scored 58.7 points. Her teacher is Adiba Umarova.",
+        "We wish our students the best of luck in the next rounds!",
+      ],
+    },
     "olimpiada-davlat-tili": {
+      winners: ["Moxida Baxromova"],
+      subject: "State language",
+      stage: "Main olympiad, regional round",
       tag: "Olympiad",
       title: "Moxida Baxromova takes first place at the regional round of the State Language Olympiad",
       text: [

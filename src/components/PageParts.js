@@ -243,6 +243,54 @@ export function Quality({ c }) {
 }
 
 // ---------- Yutuqlar ----------
+// Olimpiada gʻoliblari (yangiliklardan): har bir natija — alohida kartochka, bosilsa yangilik ochiladi
+const medal = [
+  "from-[#ffe49a] via-[#f2b632] to-[#b9801a] text-[#7a4f06]",
+  "from-white via-[#c9d1dc] to-[#8a96a8] text-[#3c4656]",
+  "from-[#f3c39a] via-[#cd7f32] to-[#8c5321] text-[#4a2a0c]",
+];
+function OlympiadWinners({ c }) {
+  const p = c.t.pages.achievements;
+  const results = c.news
+    .filter((n) => n.olympiad)
+    .flatMap((n) => n.olympiad.results.map((r, i) => ({ ...r, news: n, name: n.winners[i] })))
+    .sort((a, b) => a.place - b.place);
+  if (results.length === 0) return null;
+  return (
+    <div className="mt-14">
+      <h3 className="font-display text-2xl font-bold tracking-tight">{p.winners}</h3>
+      <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {results.map(({ place, score, news: n, name }) => (
+          <li key={`${n.slug}-${place}`}>
+            <Link
+              href={n.href}
+              className="group flex h-full items-start gap-5 rounded-2xl border border-navy-900/10 bg-paper p-6 transition hover:border-brand-blue/40 hover:shadow-lg hover:shadow-navy-900/10"
+            >
+              <span
+                className={`grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br font-display text-2xl font-extrabold shadow-md ${
+                  medal[place - 1] ?? "from-navy-600 to-navy-800 text-white"
+                }`}
+              >
+                {place}
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-brand-blue">
+                  {p.places[place - 1]} · {score} {p.points}
+                </p>
+                <p className="mt-1 text-lg font-bold leading-snug">{name}</p>
+                <p className="mt-1 text-muted">{n.subject}</p>
+                <p className="mt-0.5 text-sm text-muted">
+                  {n.stage} · {n.olympiad.year}
+                </p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function Achievements({ c }) {
   const p = c.t.pages.achievements;
   const [olympiads, sport, contests] = childOf(c, "achievements");
@@ -264,6 +312,7 @@ export function Achievements({ c }) {
           </div>
           <Photo src="/photos/awards.jpg" alt={olympiads.label} />
         </div>
+        <OlympiadWinners c={c} />
       </Block>
 
       <Block id={sport.id} bg="bg-paper">

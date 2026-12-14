@@ -121,8 +121,22 @@ export const staff = [63, 63, 4, 34, 9, 5, 3];
 // Yangiliklar: eng yangisi birinchi. Matnlar — tarjimada (newsItems[slug])
 export const news = [
   {
+    slug: "olimpiada-matematika",
+    date: "2026-12-14",
+    photos: [{ src: "/news/olimpiada-matematika.jpg", w: 1200, h: 900 }],
+    olympiad: { year: "2026/2027", results: [{ place: 2, score: "50,1" }, { place: 4, score: "35,5" }] },
+  },
+  {
+    slug: "olimpiada-davlat-tili-2",
+    date: "2026-12-14",
+    photos: [{ src: "/news/olimpiada-davlat-tili-2.jpg", w: 1200, h: 900 }],
+    olympiad: { year: "2026/2027", results: [{ place: 2, score: "58,7" }] },
+  },
+  {
     slug: "olimpiada-davlat-tili",
     date: "2026-12-14",
+    // Olimpiada natijasi — "Yutuqlar > Fan olimpiadalari" boʻlimida ham chiqadi
+    olympiad: { year: "2026/2027", results: [{ place: 1, score: "74,2" }] },
     photos: [{ src: "/news/olimpiada-davlat-tili.jpg", w: 1200, h: 900 }],
   },
   {

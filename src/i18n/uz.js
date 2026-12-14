@@ -199,6 +199,9 @@ const uz = {
         ["2 · 5 · 3", "Respublika miqyosida oltin, kumush va bronza medal"],
         ["1 · 2", "“Barkamol avlod-2024”: oltin va kumush medal"],
       ],
+      winners: "Olimpiada gʻoliblari",
+      places: ["1-oʻrin", "2-oʻrin", "3-oʻrin", "4-oʻrin"],
+      points: "ball",
       contests: "Axborot-resurs markazimiz 2018-yilda viloyat va respublika koʻrik-tanlovida gʻolib boʻlgan.",
     },
     departments: {
@@ -217,7 +220,35 @@ const uz = {
   },
   // Yangiliklar (slug boʻyicha; rasmlar va sana — src/data/site.js)
   newsItems: {
+    "olimpiada-matematika": {
+      winners: ["Majidov Azizbek Roziqovich", "Saydullayev Sardor Komil oʻgʻli"],
+      subject: "Matematika",
+      stage: "Asosiy olimpiada, hududiy bosqich",
+      tag: "Olimpiada",
+      title: "Oʻquvchilarimiz matematika olimpiadasining hududiy bosqichida faxrli oʻrinlarni egalladi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyi oʻquvchilari matematika fanidan asosiy olimpiadaning uchinchi (hududiy) bosqichida yuqori bilim va salohiyatlarini namoyon etib, faxrli oʻrinlarni egalladilar:",
+        "2-oʻrin — Majidov Azizbek Roziqovich, 2-bosqich oʻquvchisi (50,1 ball); 4-oʻrin — Saydullayev Sardor Komil oʻgʻli, 2-bosqich oʻquvchisi (35,5 ball).",
+        "Oʻquvchilarimizning mazkur natijalari xalqaro olimpiadalarda ishtirok etuvchi terma jamoaga nomzodlarni saralash bosqichida qatnashish imkoniyatini berishi bilan ahamiyatlidir.",
+        "Oʻquvchilarimizga kelgusi bosqichlarda ham omad yor boʻlishini tilab qolamiz!",
+      ],
+    },
+    "olimpiada-davlat-tili-2": {
+      winners: ["Xayitova Aminabegim Lochinbekovna"],
+      subject: "Davlat tili",
+      stage: "Asosiy olimpiada, hududiy bosqich",
+      tag: "Olimpiada",
+      title: "Xayitova Aminabegim davlat tili olimpiadasining hududiy bosqichida 2-oʻrinni egalladi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyi 1-bosqich oʻquvchisi Xayitova Aminabegim Lochinbekovna davlat tili fanidan asosiy olimpiadaning uchinchi (hududiy) bosqichida yuqori bilim va salohiyatini namoyon etib, faxrli 2-oʻrinni egalladi.",
+        "Oʻquvchimiz 58,7 ball toʻpladi. Ustozi — Umarova Adiba Akramovna.",
+        "Oʻquvchilarimizga kelgusi bosqichlarda ham omad yor boʻlishini tilab qolamiz!",
+      ],
+    },
     "olimpiada-davlat-tili": {
+      winners: ["Baxromova Moxida Nizomiddin qizi"],
+      subject: "Davlat tili",
+      stage: "Asosiy olimpiada, hududiy bosqich",
       tag: "Olimpiada",
       title: "Baxromova Moxida davlat tili olimpiadasining hududiy bosqichida 1-oʻrinni egalladi",
       text: [
