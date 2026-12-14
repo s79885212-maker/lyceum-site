@@ -57,6 +57,11 @@ export function getContent(lang) {
       href: `/${lang}/yangiliklar/${n.slug}`,
       dateLabel: formatDate(n.date, lang),
     })),
+    certificates: data.certificates.map((x, i) => ({
+      ...x,
+      name: t.pages.achievements.certificates.names[i],
+      scores: x.scores.map((sc) => ({ ...sc, label: t.pages.achievements.certificates.exams[sc.exam] ?? sc.exam })),
+    })),
     gallery: data.gallery,
     galleryCats: data.galleryCats.map((key) => ({ key, label: t.pages.gallery.cats[key] })),
     staff: data.staff.map((value, i) => ({ value, ...t.staff.items[i] })),

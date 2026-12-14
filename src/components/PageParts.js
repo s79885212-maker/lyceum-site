@@ -291,9 +291,46 @@ function OlympiadWinners({ c }) {
   );
 }
 
+// Xalqaro sertifikatlar: oʻquvchi rasmi (yoki bosh harflari), ismi va natijalari
+function Certificates({ c }) {
+  const p = c.t.pages.achievements.certificates;
+  return (
+    <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {c.certificates.map((x) => (
+        <li key={x.name} className="flex flex-col overflow-hidden rounded-3xl bg-navy-800 text-white shadow-lg">
+          <div className="brand-gradient h-1.5" />
+          <div className="flex items-center gap-4 p-6">
+            {x.photo ? (
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-white/20">
+                <Image src={x.photo} alt={x.name} fill sizes="64px" className="object-cover object-top" />
+              </div>
+            ) : (
+              <span className="brand-gradient grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-xl font-bold">
+                {x.initials}
+              </span>
+            )}
+            <div className="min-w-0">
+              <p className="text-lg font-bold leading-snug">{x.name}</p>
+              <p className="mt-0.5 text-sm text-white/60">{p.student}</p>
+            </div>
+          </div>
+          <ul className="mt-auto grid grid-cols-3 gap-2 px-6 pb-6">
+            {x.scores.map((sc) => (
+              <li key={sc.exam} className="rounded-2xl bg-white/8 px-3 py-4 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/60">{sc.label}</p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#f2c14e]">{sc.score}</p>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Achievements({ c }) {
   const p = c.t.pages.achievements;
-  const [olympiads, sport, contests] = childOf(c, "achievements");
+  const [olympiads, certificates, sport, contests] = childOf(c, "achievements");
   return (
     <>
       <Block id={olympiads.id}>
@@ -315,8 +352,14 @@ export function Achievements({ c }) {
         <OlympiadWinners c={c} />
       </Block>
 
-      <Block id={sport.id} bg="bg-paper">
-        <SectionHead num="02" kicker={c.t.menu.achievements} title={sport.label} />
+      <Block id={certificates.id} bg="bg-paper">
+        <SectionHead num="02" kicker={c.t.menu.achievements} title={certificates.label} />
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{p.certificates.lead}</p>
+        <Certificates c={c} />
+      </Block>
+
+      <Block id={sport.id}>
+        <SectionHead num="03" kicker={c.t.menu.achievements} title={sport.label} />
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <Photo src="/photos/sport.jpg" alt={sport.label} />
           <div>
@@ -341,8 +384,8 @@ export function Achievements({ c }) {
         </div>
       </Block>
 
-      <Block id={contests.id}>
-        <SectionHead num="03" kicker={c.t.menu.achievements} title={contests.label} />
+      <Block id={contests.id} bg="bg-paper">
+        <SectionHead num="04" kicker={c.t.menu.achievements} title={contests.label} />
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
           <div className="brand-gradient rounded-3xl p-8 text-white lg:p-10">
             <Trophy className="h-10 w-10" />

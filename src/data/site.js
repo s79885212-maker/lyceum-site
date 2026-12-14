@@ -64,6 +64,7 @@ export const menu = [
     slug: "yutuqlar",
     children: [
       { key: "olympiads", id: "olimpiadalar" },
+      { key: "certificates", id: "sertifikatlar" },
       { key: "sport", id: "sport" },
       { key: "contests", id: "korik-tanlovlar" },
     ],
@@ -118,6 +119,15 @@ export const leaders = [
 export const staff = [63, 63, 4, 34, 9, 5, 3];
 
 // "Hayotimizdan" boʻlimi rasmlari
+// Xalqaro sertifikatlar: ismlar tarjimada (pages.achievements.certificates.names), tartib bir xil.
+// photo — keyin qoʻshiladi (masalan "/certificates/ilxomjonov.jpg"); boʻlmasa ism bosh harflari chiqadi.
+// exam: "IELTS", "SAT" yoki tarjimadagi kalit ("math")
+export const certificates = [
+  { photo: null, initials: "AI", scores: [{ exam: "IELTS", score: "8.0" }, { exam: "SAT", score: "1550" }] },
+  { photo: null, initials: "DM", scores: [{ exam: "SAT", score: "1580" }] },
+  { photo: null, initials: "AM", scores: [{ exam: "IELTS", score: "7.0" }, { exam: "SAT", score: "1430" }, { exam: "math", score: "A+" }] },
+];
+
 // Yangiliklar: eng yangisi birinchi. Matnlar — tarjimada (newsItems[slug])
 export const news = [
   {
