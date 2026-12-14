@@ -330,7 +330,7 @@ function Certificates({ c }) {
 
 export function Achievements({ c }) {
   const p = c.t.pages.achievements;
-  const [olympiads, certificates, sport, contests] = childOf(c, "achievements");
+  const [olympiads, certificates, sport] = childOf(c, "achievements");
   return (
     <>
       <Block id={olympiads.id}>
@@ -380,19 +380,6 @@ export function Achievements({ c }) {
                 );
               })}
             </ul>
-          </div>
-        </div>
-      </Block>
-
-      <Block id={contests.id} bg="bg-paper">
-        <SectionHead num="04" kicker={c.t.menu.achievements} title={contests.label} />
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-          <div className="brand-gradient rounded-3xl p-8 text-white lg:p-10">
-            <Trophy className="h-10 w-10" />
-            <p className="mt-6 font-display text-6xl font-bold">2018</p>
-          </div>
-          <div className="flex flex-col justify-between gap-6 rounded-3xl border border-navy-900/10 bg-paper p-8 lg:p-10">
-            <p className="text-xl leading-relaxed">{p.contests}</p>
           </div>
         </div>
       </Block>

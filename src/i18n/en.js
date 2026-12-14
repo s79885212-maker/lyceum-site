@@ -190,7 +190,7 @@ const en = {
     },
     news: { lead: "Events and achievements from lyceum life.", latest: "Latest news", back: "All news", photos: "Photos", read: "Read more" },
     achievements: {
-      lead: "Our students' results at subject olympiads, sports competitions and contests.",
+      lead: "Our students' results in subject olympiads, international certificates and sports competitions.",
       olympiads: "Winners of national olympiad rounds and top-performing students are awarded the “Pride of Our Lyceum” and “Rector's Scholarship”.",
       years: [["2022", "45 students"], ["2023", "40 students"], ["2024", "40 students"]],
       sport: "Over the last 3 years:",

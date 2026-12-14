@@ -66,7 +66,6 @@ export const menu = [
       { key: "olympiads", id: "olimpiadalar" },
       { key: "certificates", id: "sertifikatlar" },
       { key: "sport", id: "sport" },
-      { key: "contests", id: "korik-tanlovlar" },
     ],
   },
   {

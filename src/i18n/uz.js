@@ -191,7 +191,7 @@ const uz = {
     },
     news: { lead: "Litsey hayotidagi voqealar va yutuqlar.", latest: "Soʻnggi yangiliklar", back: "Barcha yangiliklar", photos: "Fotosuratlar", read: "Batafsil" },
     achievements: {
-      lead: "Oʻquvchilarimizning fan olimpiadalari, sport musobaqalari va koʻrik-tanlovlardagi natijalari.",
+      lead: "Oʻquvchilarimizning fan olimpiadalari, xalqaro sertifikatlar va sport musobaqalaridagi natijalari.",
       olympiads: "Fan olimpiadalari Respublika bosqichi gʻoliblari va eng yuqori oʻzlashtirish koʻrsatkichiga erishgan oʻquvchilar “Akademik litseyimiz iftixori” va “Rektor stipendiyasi” bilan taqdirlanadi.",
       years: [["2022", "45 nafar"], ["2023", "40 nafar"], ["2024", "40 nafar"]],
       sport: "Oxirgi 3 yil davomida:",
