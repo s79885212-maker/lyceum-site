@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Splash from "@/components/Splash";
 import FloatingContacts from "@/components/FloatingContacts";
+import BackToTop from "@/components/BackToTop";
 import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
@@ -82,6 +83,7 @@ export default async function RootLayout({ children, params }) {
         <main className="flex-1">{children}</main>
         <Footer c={c} />
         <FloatingContacts c={c} />
+        <BackToTop label={c.t.ui.toTop} />
       </body>
     </html>
   );

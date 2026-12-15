@@ -218,6 +218,24 @@ export default function Header({ c }) {
                         {item.label}
                       </span>
                     </Link>
+                    {/* Ichki boʻlimlar (Taʼlim jarayoni, Yutuqlar) — telefonda ham alohida sahifalarga oʻtish */}
+                    {DROPDOWNS.includes(item.key) && item.children.length > 0 && (
+                      <ul className="mt-3 ml-9 space-y-1 border-l border-white/10 pl-4">
+                        {item.children.map((ch) => (
+                          <li key={ch.key}>
+                            <Link
+                              href={ch.href}
+                              onClick={() => setMenuOpen(false)}
+                              className={`block rounded-lg py-1.5 text-base font-medium transition hover:text-white ${
+                                pathname === ch.href ? "text-brand-green" : "text-white/60"
+                              }`}
+                            >
+                              {ch.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ol>

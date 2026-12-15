@@ -14,6 +14,7 @@ const zh = {
   ui: {
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
+    toTop: "返回顶部",
     mainMenu: "主菜单",
     contacts: "联系方式",
     language: "语言",

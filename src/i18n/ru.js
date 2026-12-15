@@ -15,6 +15,7 @@ const ru = {
   ui: {
     openMenu: "Открыть меню",
     closeMenu: "Закрыть меню",
+    toTop: "Наверх",
     mainMenu: "Главное меню",
     contacts: "Контакты",
     language: "Язык",

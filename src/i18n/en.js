@@ -15,6 +15,7 @@ const en = {
   ui: {
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    toTop: "Back to top",
     mainMenu: "Main menu",
     contacts: "Contacts",
     language: "Language",

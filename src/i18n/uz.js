@@ -15,6 +15,7 @@ const uz = {
   ui: {
     openMenu: "Menyuni ochish",
     closeMenu: "Menyuni yopish",
+    toTop: "Yuqoriga",
     mainMenu: "Asosiy menyu",
     contacts: "Aloqa",
     language: "Til",
