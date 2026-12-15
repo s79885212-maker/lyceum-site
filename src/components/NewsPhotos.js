@@ -26,6 +26,8 @@ export default function NewsPhotos({ photos, title, t }) {
   }, [open, close, step]);
 
   const current = photos[open];
+  // Koʻpchilik rasm yotiq boʻlsa — kataklar ham yotiq (4:3), aks holda tik (3:4)
+  const landscape = photos.filter((p) => p.w > p.h).length * 2 >= photos.length;
 
   return (
     <>
@@ -35,7 +37,7 @@ export default function NewsPhotos({ photos, title, t }) {
             <button
               type="button"
               onClick={() => setOpen(i)}
-              className="group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              className={`group relative block ${landscape ? "aspect-[4/3]" : "aspect-[3/4]"} w-full overflow-hidden rounded-2xl bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue`}
               aria-label={`${title} — ${i + 1}`}
             >
               <Image

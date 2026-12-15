@@ -52,8 +52,10 @@ export function getContent(lang) {
     })),
     // Yangiliklar: sana tilga mos yoziladi
     // Yangiliklar va olimpiada natijalari alohida: olimpiada — "Yutuqlar" ichida oʻz sahifasida
+    // Yangiliklar — eng yangisi birinchi
     news: data.news
       .filter((n) => !n.olympiad)
+      .toSorted((a, b) => b.date.localeCompare(a.date))
       .map((n) => ({ ...n, ...t.newsItems[n.slug], href: `/${lang}/yangiliklar/${n.slug}`, dateLabel: formatDate(n.date, lang) })),
     olympiads: data.news
       .filter((n) => n.olympiad)

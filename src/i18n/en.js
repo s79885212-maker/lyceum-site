@@ -265,6 +265,82 @@ const en = {
         "We wish our students the best of luck in the next rounds!",
       ],
     },
+    "bilimlar-kuni": {
+      tag: "Event",
+      title: "The lyceum celebrates Knowledge Day",
+      text: [
+        "The Academic Lyceum of Samarkand Institute of Economics and Service held a ceremony for Knowledge Day to mark the start of the 2026/2027 academic year, under the motto “As one homeland and one people, we will build a new life and a new future!”",
+        "The lyceum's leadership, teachers, students and their parents took part. Speakers talked about the goals of the new academic year, quality education for young people, developing their knowledge and skills, and contributing to the country's progress.",
+        "Students performed poems, songs and stage numbers celebrating love for the homeland, peace and unity. Everyone wished students and teachers a year of new knowledge, great achievements and confident steps towards a bright future.",
+      ],
+    },
+    "milliy-liboslar": {
+      tag: "Culture",
+      title: "“National Dress Is Our Pride” challenge",
+      text: [
+        "The Academic Lyceum of Samarkand Institute of Economics and Service held the “National Dress Is Our Pride” challenge to draw young people's attention to Uzbekistan's national traditions.",
+      ],
+    },
+    "ustozlar-kuni": {
+      tag: "Holiday",
+      title: "October 1 — Teachers' and Mentors' Day",
+      text: [
+        "On September 30, the Academic Lyceum of Samarkand Institute of Economics and Service held a festive celebration in honour of its teachers and mentors.",
+        "The event paid special tribute to the teachers' work in raising young people to be knowledgeable, spiritually mature and patriotic. Teachers received warm wishes, kind words and holiday greetings.",
+        "Songs, poems, short plays and creative performances by the students gave the celebration a special atmosphere. At the end, all teachers and mentors were wished good health, family happiness and great success in their work.",
+        "Respect for teachers is respect for the future!",
+      ],
+    },
+    "mualliflik-huquqi": {
+      tag: "Open lesson",
+      title: "Open lesson: “Your Idea, Your Work, Your Right”",
+      text: [
+        "On October 6, group 109 of the Academic Lyceum of Samarkand Institute of Economics and Service held an open lesson, “Your Idea, Your Work, Your Right”, as part of Copyright Protection Month.",
+        "Students learned what copyright and intellectual property are and how to respect copyright online and on social media, using examples from everyday life.",
+        "Questions and discussions on the topic helped strengthen the students' legal knowledge, and it was agreed to hold such lessons more often.",
+      ],
+    },
+    "tabiiy-ofatlar": {
+      tag: "Safety",
+      title: "Round table on disaster risk reduction",
+      text: [
+        "The Academic Lyceum of Samarkand Institute of Economics and Service held a round table for October 13, the International Day for Disaster Risk Reduction.",
+        "Anvar Turdikulov, a life-safety specialist at the Samarkand Region Emergency Department, told students about safety rules during earthquakes, mudflows and landslides, how evacuations are organized and how to act correctly in an emergency.",
+        "The round table helped students learn more about life safety and practise making the right decisions in emergencies.",
+      ],
+    },
+    "sichuan-korgazmasi": {
+      tag: "International",
+      title: "Our students attend the Sichuan Province Education Fair",
+      text: [
+        "During a visit by representatives of China's Sichuan Province to Uzbekistan on October 27–30, the Sichuan Province Education Fair was presented at Samarkand State Institute of Foreign Languages on October 30.",
+        "Students of the Academic Lyceum of Samarkand Institute of Economics and Service took part in the event.",
+      ],
+    },
+    "xavfsiz-yurt": {
+      tag: "Prevention",
+      title: "Prevention event during “Safe and Healthy Country” month",
+      text: [
+        "As part of the nationwide “Safe and Healthy Country” prevention month (November 1–30), the Academic Lyceum of Samarkand Institute of Economics and Service held a prevention event for its students.",
+        "Guests included Lieutenant Colonel Z.T. Akhmedov, head of the Samarkand City Road Safety Department, press secretary Senior Sergeant Kh. Safarov, and the lyceum's psychologist inspectors Lieutenant Colonel B. Khayitov and Senior Lieutenant I. Abdullaev.",
+      ],
+    },
+    "davlat-bayrogi": {
+      tag: "Hour of the Future",
+      title: "“Hour of the Future” on the history of the national flag",
+      text: [
+        "The Academic Lyceum of Samarkand Institute of Economics and Service held an “Hour of the Future” session for November 18, the day the State Flag of the Republic of Uzbekistan was adopted.",
+        "History teacher Sherzod Muslimov told students about the history of the flag, how it was adopted and what it represents.",
+      ],
+    },
+    "nabiramga-maktub": {
+      tag: "Culture",
+      title: "“A Letter to My Grandson”: an educational event",
+      text: [
+        "On November 26, 2026, the Academic Lyceum of Samarkand Institute of Economics and Service held an educational event for students titled “A Letter to My Grandson”.",
+        "Students were told about the meaning and message of the letter that President of Uzbekistan Shavkat Mirziyoyev wrote to his grandson Shavkatbek.",
+      ],
+    },
     "tibbiy-korik": {
       tag: "Health",
       title: "Medical check-up held at the lyceum",

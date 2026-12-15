@@ -134,27 +134,73 @@ export const certificates = [
 export const news = [
   {
     slug: "olimpiada-matematika",
-    date: "2026-12-14",
+    date: "2026-12-01",
     photos: [{ src: "/news/olimpiada-matematika.jpg", w: 1200, h: 900 }],
     olympiad: { year: "2026/2027", results: [{ place: 2, score: "50,1" }, { place: 4, score: "35,5" }] },
   },
   {
     slug: "olimpiada-davlat-tili-2",
-    date: "2026-12-14",
+    date: "2026-12-04",
     photos: [{ src: "/news/olimpiada-davlat-tili-2.jpg", w: 1200, h: 900 }],
     olympiad: { year: "2026/2027", results: [{ place: 2, score: "58,7" }] },
   },
   {
     slug: "olimpiada-davlat-tili",
-    date: "2026-12-14",
+    date: "2026-12-05",
     // Olimpiada natijasi — "Yutuqlar > Fan olimpiadalari" boʻlimida ham chiqadi
     olympiad: { year: "2026/2027", results: [{ place: 1, score: "74,2" }] },
     photos: [{ src: "/news/olimpiada-davlat-tili.jpg", w: 1200, h: 900 }],
   },
   {
     slug: "tibbiy-korik",
-    date: "2026-12-14",
+    date: "2026-12-11",
     photos: [1, 2, 3, 4, 5].map((n) => ({ src: `/news/tibbiy-korik-${n}.jpg`, w: 960, h: 1280 })),
+  },
+  // Telegram kanalidan (t.me/litsey_matbuot_xizmati), 2-sentabrdan
+  {
+    slug: "nabiramga-maktub",
+    date: "2026-11-26",
+    photos: [{ src: "/news/nabiramga-maktub-1.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-2.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-3.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-4.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-5.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-6.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-7.jpg", w: 800, h: 600 }, { src: "/news/nabiramga-maktub-8.jpg", w: 800, h: 600 }],
+  },
+  {
+    slug: "davlat-bayrogi",
+    date: "2026-11-16",
+    photos: [{ src: "/news/davlat-bayrogi-1.jpg", w: 800, h: 600 }, { src: "/news/davlat-bayrogi-2.jpg", w: 800, h: 600 }, { src: "/news/davlat-bayrogi-3.jpg", w: 800, h: 600 }, { src: "/news/davlat-bayrogi-4.jpg", w: 800, h: 600 }, { src: "/news/davlat-bayrogi-5.jpg", w: 800, h: 600 }, { src: "/news/davlat-bayrogi-6.jpg", w: 800, h: 600 }, { src: "/news/davlat-bayrogi-7.jpg", w: 800, h: 600 }],
+  },
+  {
+    slug: "xavfsiz-yurt",
+    date: "2026-11-04",
+    photos: [{ src: "/news/xavfsiz-yurt-1.jpg", w: 800, h: 600 }, { src: "/news/xavfsiz-yurt-2.jpg", w: 800, h: 600 }, { src: "/news/xavfsiz-yurt-3.jpg", w: 800, h: 600 }, { src: "/news/xavfsiz-yurt-4.jpg", w: 600, h: 800 }],
+  },
+  {
+    slug: "sichuan-korgazmasi",
+    date: "2026-10-30",
+    photos: [{ src: "/news/sichuan-korgazmasi-1.jpg", w: 800, h: 451 }, { src: "/news/sichuan-korgazmasi-2.jpg", w: 800, h: 451 }, { src: "/news/sichuan-korgazmasi-3.jpg", w: 800, h: 451 }, { src: "/news/sichuan-korgazmasi-4.jpg", w: 451, h: 800 }, { src: "/news/sichuan-korgazmasi-5.jpg", w: 800, h: 451 }, { src: "/news/sichuan-korgazmasi-6.jpg", w: 451, h: 800 }],
+  },
+  {
+    slug: "tabiiy-ofatlar",
+    date: "2026-10-14",
+    photos: [{ src: "/news/tabiiy-ofatlar-1.jpg", w: 800, h: 600 }, { src: "/news/tabiiy-ofatlar-2.jpg", w: 800, h: 600 }, { src: "/news/tabiiy-ofatlar-3.jpg", w: 800, h: 600 }, { src: "/news/tabiiy-ofatlar-4.jpg", w: 800, h: 600 }, { src: "/news/tabiiy-ofatlar-5.jpg", w: 800, h: 600 }, { src: "/news/tabiiy-ofatlar-6.jpg", w: 800, h: 600 }],
+  },
+  {
+    slug: "mualliflik-huquqi",
+    date: "2026-10-07",
+    photos: [{ src: "/news/mualliflik-huquqi-1.jpg", w: 800, h: 600 }, { src: "/news/mualliflik-huquqi-2.jpg", w: 800, h: 600 }, { src: "/news/mualliflik-huquqi-3.jpg", w: 800, h: 600 }, { src: "/news/mualliflik-huquqi-4.jpg", w: 800, h: 600 }, { src: "/news/mualliflik-huquqi-5.jpg", w: 800, h: 600 }, { src: "/news/mualliflik-huquqi-6.jpg", w: 800, h: 600 }],
+  },
+  {
+    slug: "ustozlar-kuni",
+    date: "2026-09-30",
+    photos: [{ src: "/news/ustozlar-kuni-1.jpg", w: 800, h: 688 }, { src: "/news/ustozlar-kuni-2.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-3.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-4.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-5.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-6.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-7.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-8.jpg", w: 800, h: 600 }, { src: "/news/ustozlar-kuni-9.jpg", w: 800, h: 600 }],
+  },
+  {
+    slug: "milliy-liboslar",
+    date: "2026-09-25",
+    photos: [{ src: "/news/milliy-liboslar-1.jpg", w: 800, h: 450 }, { src: "/news/milliy-liboslar-2.jpg", w: 800, h: 600 }, { src: "/news/milliy-liboslar-3.jpg", w: 800, h: 600 }, { src: "/news/milliy-liboslar-4.jpg", w: 600, h: 800 }],
+  },
+  {
+    slug: "bilimlar-kuni",
+    date: "2026-09-02",
+    photos: [{ src: "/news/bilimlar-kuni-1.jpg", w: 800, h: 600 }, { src: "/news/bilimlar-kuni-2.jpg", w: 800, h: 600 }, { src: "/news/bilimlar-kuni-3.jpg", w: 800, h: 600 }, { src: "/news/bilimlar-kuni-4.jpg", w: 800, h: 600 }, { src: "/news/bilimlar-kuni-5.jpg", w: 800, h: 600 }, { src: "/news/bilimlar-kuni-6.jpg", w: 800, h: 600 }, { src: "/news/bilimlar-kuni-7.jpg", w: 800, h: 600 }],
   },
 ];
 

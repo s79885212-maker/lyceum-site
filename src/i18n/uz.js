@@ -266,6 +266,82 @@ const uz = {
         "Oʻquvchilarimizga kelgusi bosqichlarda ham omad yor boʻlishini tilab qolamiz!",
       ],
     },
+    "bilimlar-kuni": {
+      tag: "Tadbir",
+      title: "Litseyda Bilimlar kuni tantanali nishonlandi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyida yangi 2026/2027-oʻquv yilining boshlanishi munosabati bilan “Yagona Vatan, yagona xalq boʻlib, yangi hayot va yangi kelajak yaratamiz!” shiori ostida Bilimlar kuniga bagʻishlangan tantanali tadbir oʻtkazildi.",
+        "Tadbirda litsey rahbariyati, professor-oʻqituvchilar, oʻquvchilar hamda ularning ota-onalari ishtirok etdi. Yangi oʻquv yilining maqsad va vazifalari, yoshlarning sifatli taʼlim olishi, bilim va koʻnikmalarini rivojlantirishi hamda Vatan ravnaqiga munosib hissa qoʻshishi haqida fikrlar bildirildi.",
+        "Bayram davomida oʻquvchilar Vatanga muhabbat, tinchlik va birlikni tarannum etuvchi sheʼrlar, kuy-qoʻshiqlar va badiiy chiqishlarni namoyish etdi. Yangi oʻquv yili barcha oʻquvchi va ustozlar uchun yangi bilimlar, ulkan marralar va yorqin kelajak sari dadil qadamlar yili boʻlishiga tilaklar bildirildi.",
+      ],
+    },
+    "milliy-liboslar": {
+      tag: "Maʼnaviyat",
+      title: "“Milliy liboslar — bizning faxrimiz” chellenji oʻtkazildi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyida yoshlar oʻrtasida milliy qadriyatlarimizga boʻlgan eʼtiborni yanada kuchaytirish maqsadida “Milliy liboslar — bizning faxrimiz” nomli chellenj oʻtkazildi.",
+      ],
+    },
+    "ustozlar-kuni": {
+      tag: "Bayram",
+      title: "1-oktabr — Oʻqituvchi va murabbiylar kuni nishonlandi",
+      text: [
+        "Joriy yilning 30-sentabr kuni Samarqand iqtisodiyot va servis instituti akademik litseyida ustoz va murabbiylarga bagʻishlangan bayram tadbiri koʻtarinki kayfiyatda tashkil etildi.",
+        "Tadbirda ustozlarning yosh avlodni bilimli, maʼnaviy yetuk va vatanparvar insonlar etib tarbiyalashdagi beqiyos mehnati alohida eʼtirof etildi. Ustozlarga samimiy tilaklar, ezgu soʻzlar va bayram tabriklari bildirildi.",
+        "Bayram dasturidagi kuy-qoʻshiqlar, sheʼrlar, sahna koʻrinishlari va oʻquvchilarning ijodiy chiqishlari tadbirga oʻzgacha fayz bagʻishladi. Yakunda barcha ustoz va murabbiylarga mustahkam sogʻliq, oilaviy xotirjamlik va kasbiy faoliyatlarida ulkan muvaffaqiyatlar tilandi.",
+        "Ustozga hurmat — kelajakka hurmat!",
+      ],
+    },
+    "mualliflik-huquqi": {
+      tag: "Ochiq dars",
+      title: "“Sening gʻoyang, sening ijoding, sening huquqing” ochiq darsi",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyining 109-guruhida 6-oktabr kuni “Mualliflik huquqini himoya qilish oyligi” doirasida “Sening gʻoyang, sening ijoding, sening huquqing” mavzusida ochiq dars tashkil etildi.",
+        "Darsda oʻquvchilar mualliflik huquqi va intellektual mulk tushunchalari, internet va ijtimoiy tarmoqlarda mualliflik huquqiga rioya etish masalalari bilan tanishdi, kundalik hayotdan misollar keltirildi.",
+        "Mavzu yuzasidan qiziqarli savol-javoblar va muhokamalar oʻtkazilib, oʻquvchilarning huquqiy bilimlari mustahkamlandi. Bunday darslarni koʻproq tashkil etishga kelishib olindi.",
+      ],
+    },
+    "tabiiy-ofatlar": {
+      tag: "Xavfsizlik",
+      title: "Tabiiy ofatlar xavfini kamaytirish boʻyicha davra suhbati",
+      text: [
+        "13-oktabr — Xalqaro tabiiy ofatlar xavfini kamaytirish kuni munosabati bilan Samarqand iqtisodiyot va servis instituti akademik litseyida davra suhbati tashkil etildi.",
+        "Tadbirda Samarqand viloyati Favqulodda vaziyatlar boshqarmasining hayot faoliyati xavfsizligi mutaxassisi Turdiqulov Anvar Abdujamilovich oʻquvchilarga zilzila, sel va togʻ koʻchkilari vaqtida xavfsizlik qoidalari, aholini evakuatsiya qilish tartibi hamda favqulodda vaziyatlarda toʻgʻri harakatlanish haqida maʼlumot berdi.",
+        "Davra suhbati oʻquvchilarning hayot faoliyati xavfsizligi boʻyicha bilimlarini oshirish va favqulodda vaziyatlarda toʻgʻri qaror qabul qilish koʻnikmalarini shakllantirishga xizmat qildi.",
+      ],
+    },
+    "sichuan-korgazmasi": {
+      tag: "Xalqaro aloqalar",
+      title: "Oʻquvchilarimiz “Sichuan provinsiyasi taʼlim koʻrgazmasi”da ishtirok etdi",
+      text: [
+        "27–30-oktabr kunlari Xitoy Xalq Respublikasi Sichuan provinsiyasi vakillarining Oʻzbekistonga tashrifi doirasida 30-oktabr kuni Samarqand davlat chet tillari institutida “Sichuan provinsiyasi taʼlim koʻrgazmasi” taqdimoti boʻlib oʻtdi.",
+        "Taqdimotda Samarqand iqtisodiyot va servis instituti akademik litseyi oʻquvchilari ham ishtirok etdi.",
+      ],
+    },
+    "xavfsiz-yurt": {
+      tag: "Profilaktika",
+      title: "“Xavfsiz va sogʻlom yurt” oyligi doirasida profilaktik tadbir",
+      text: [
+        "1–30-noyabr kunlari respublikamiz boʻylab oʻtkazilayotgan “Xavfsiz va sogʻlom yurt” profilaktik oyligi doirasida Samarqand iqtisodiyot va servis instituti akademik litseyida oʻquvchi-yoshlar ishtirokida profilaktik tadbir tashkil etildi.",
+        "Tadbirga Samarqand shahar Yoʻl harakati xavfsizligi boʻlimi boshligʻi podpolkovnik Z.T. Axmedov, matbuot kotibi katta serjant X. Safarov hamda akademik litsey psixolog inspektorlari podpolkovnik B. Xayitov va katta leytenant I. Abdullayev tashrif buyurdi.",
+      ],
+    },
+    "davlat-bayrogi": {
+      tag: "Kelajak soati",
+      title: "Davlat bayrogʻimiz tarixi haqida “Kelajak soati”",
+      text: [
+        "Samarqand iqtisodiyot va servis instituti akademik litseyida “Kelajak soati” doirasida 18-noyabr — Oʻzbekiston Respublikasi Davlat bayrogʻi qabul qilingan kun munosabati bilan tadbir oʻtkazildi.",
+        "Tarix fani oʻqituvchisi Muslimov Sherzod Akbarovich oʻquvchilarga bayrogʻimiz tarixi, qabul qilinishi va u haqidagi umumiy maʼlumotlarni yetkazdi.",
+      ],
+    },
+    "nabiramga-maktub": {
+      tag: "Maʼnaviyat",
+      title: "“Nabiramga maktub” mavzusida maʼnaviy-maʼrifiy tadbir",
+      text: [
+        "2026-yil 26-noyabr kuni Samarqand iqtisodiyot va servis instituti akademik litseyida oʻquvchilar ishtirokida “Nabiramga maktub” mavzusida maʼnaviy-maʼrifiy tadbir tashkil etildi.",
+        "Tadbirda Oʻzbekiston Respublikasi Prezidenti Shavkat Mirziyoyevning nabirasi Shavkatbekka yoʻllagan maktubining mazmun-mohiyati oʻquvchilarga tushuntirildi.",
+      ],
+    },
     "tibbiy-korik": {
       tag: "Salomatlik",
       title: "Litseyda tibbiy koʻrik oʻtkazildi",
