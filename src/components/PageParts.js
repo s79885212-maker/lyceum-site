@@ -343,7 +343,7 @@ export function OlympiadsSection({ c, bare }) {
   return (
     <Block id={olympiads.id}>
       {!bare && <SectionHead num="01" kicker={c.t.menu.achievements} title={olympiads.label} />}
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+      <div className="mt-10 max-w-3xl">
         <div>
           <p className="text-lg leading-relaxed text-muted">{p.olympiads}</p>
           <ul className="mt-8 grid grid-cols-3 gap-3">
@@ -355,7 +355,6 @@ export function OlympiadsSection({ c, bare }) {
             ))}
           </ul>
         </div>
-        <Photo src="/photos/awards.jpg" alt={olympiads.label} />
       </div>
       <OlympiadWinners c={c} />
     </Block>

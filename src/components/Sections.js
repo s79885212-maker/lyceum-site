@@ -148,13 +148,17 @@ export function Life({ c, id = "life", num = "03", title, link }) {
         <SectionHead num={num} kicker={t.life.kicker} title={title ?? t.life.title} link={link} />
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
           <article>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-navy-900">
-              <Image src={main.image} alt={main.title} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-              <span className="absolute left-4 top-4 bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-navy-900">
-                {main.tag}
-              </span>
-            </div>
-            <h3 className="mt-6 text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl">{main.title}</h3>
+            {main.image ? (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-navy-900">
+                <Image src={main.image} alt={main.title} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                <span className="absolute left-4 top-4 bg-white px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.15em] text-navy-900">
+                  {main.tag}
+                </span>
+              </div>
+            ) : (
+              <p className="font-mono text-xs uppercase tracking-[0.15em] text-brand-blue">{main.tag}</p>
+            )}
+            <h3 className={`${main.image ? "mt-6" : "mt-3"} text-2xl font-extrabold leading-snug tracking-tight sm:text-3xl`}>{main.title}</h3>
             <p className="mt-3 text-lg leading-relaxed text-muted">{main.text}</p>
           </article>
 

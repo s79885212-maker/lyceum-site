@@ -204,7 +204,7 @@ export const news = [
   },
 ];
 
-export const life = ["/photos/awards.jpg", "/photos/sport.jpg", "/photos/tourism.jpg", "/photos/cefr.jpg"];
+export const life = [null, "/photos/sport.jpg", "/photos/tourism.jpg", "/photos/cefr.jpg"];
 
 export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.uz", "https://my.gov.uz"];
 
