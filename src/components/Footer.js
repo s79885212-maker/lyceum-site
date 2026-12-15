@@ -10,6 +10,7 @@ export default function Footer({ c }) {
     [TelegramIcon, "Telegram", c.socials.telegram],
     [InstagramIcon, "Instagram", c.socials.instagram],
     [YoutubeIcon, "YouTube", c.socials.youtube],
+    [MapPin, t.contact.mapTitle, c.map.google],
   ].filter(([, , href]) => href);
   return (
     <footer className="bg-navy-900 text-white/70">
@@ -19,7 +20,7 @@ export default function Footer({ c }) {
           <p className="mt-6 max-w-sm leading-relaxed">{t.site.fullName}</p>
           <div className="mt-6 flex gap-2">
             {socials.map(([Icon, label, href]) => (
-              <a key={label} href={href === "#" ? undefined : href} aria-label={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 hover:text-white">
+              <a key={label} href={href === "#" ? undefined : href} aria-label={label} title={label} className="grid h-10 w-10 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 hover:text-white">
                 <Icon className="h-5 w-5" />
               </a>
             ))}
