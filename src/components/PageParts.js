@@ -43,6 +43,28 @@ export function PageHeader({ c, pageKey, lead }) {
   );
 }
 
+// Ichki boʻlim sahifasi sarlavhasi: Bosh sahifa › Boʻlim › Ichki boʻlim
+export function SubPageHeader({ c, pageKey, child, lead }) {
+  const parent = c.nav.find((n) => n.key === pageKey);
+  return (
+    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-brand-blue/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-48 left-1/4 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" />
+      <div className="relative w-full px-4 pb-14 pt-10 lg:px-10 lg:pb-20 lg:pt-14">
+        <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
+          <Link href={c.pages.home} className="transition hover:text-white">{c.t.menu.home}</Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <Link href={parent.href} className="transition hover:text-white">{parent.label}</Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="text-white/80">{child.label}</span>
+        </nav>
+        <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl">{child.label}</h1>
+        {lead && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/65">{lead}</p>}
+      </div>
+    </section>
+  );
+}
+
 function Block({ id, bg = "bg-white", children }) {
   return (
     <section id={id} className={`scroll-mt-28 py-16 lg:py-24 ${bg}`}>
@@ -120,14 +142,14 @@ export function Leadership({ c }) {
 }
 
 // ---------- Taʼlim jarayoni: Qabul ----------
-export function Admission({ c }) {
+export function Admission({ c, bare }) {
   const a = c.t.pages.education.admission;
   const ch = childOf(c, "education").find((x) => x.key === "admission");
   const rows = c.directions;
   const sum = (f) => rows.reduce((n, d) => n + f(d), 0);
   return (
     <Block id={ch.id} bg="bg-paper">
-      <SectionHead num="02" kicker={c.t.menu.education} title={ch.label} />
+      {!bare && <SectionHead num="02" kicker={c.t.menu.education} title={ch.label} />}
       <p className="mt-6 max-w-2xl text-lg text-muted">{a.lead}</p>
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -198,12 +220,12 @@ export function Admission({ c }) {
 }
 
 // ---------- Taʼlim jarayoni: Bitiruvchilar ----------
-export function Graduates({ c }) {
+export function Graduates({ c, bare }) {
   const g = c.t.pages.education.graduates;
   const ch = childOf(c, "education").find((x) => x.key === "graduates");
   return (
     <Block id={ch.id}>
-      <SectionHead num="03" kicker={c.t.menu.education} title={ch.label} />
+      {!bare && <SectionHead num="03" kicker={c.t.menu.education} title={ch.label} />}
       <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.5fr]">
         <div className="brand-gradient rounded-3xl p-8 text-white lg:p-10">
           <GraduationCap className="h-10 w-10" />
@@ -219,13 +241,13 @@ export function Graduates({ c }) {
 }
 
 // ---------- Taʼlim jarayoni: Taʼlim sifati ----------
-export function Quality({ c }) {
+export function Quality({ c, bare }) {
   const q = c.t.pages.education.quality;
   const ch = childOf(c, "education").find((x) => x.key === "quality");
   const icons = [ClipboardCheck, LineChart, TrendingUp, ShieldCheck];
   return (
     <Block id={ch.id} bg="bg-paper">
-      <SectionHead num="04" kicker={c.t.menu.education} title={ch.label} />
+      {!bare && <SectionHead num="04" kicker={c.t.menu.education} title={ch.label} />}
       <p className="mt-6 max-w-2xl text-lg text-muted">{q.lead}</p>
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {q.items.map((title, i) => {
@@ -312,61 +334,84 @@ function Certificates({ c }) {
   );
 }
 
-export function Achievements({ c }) {
+// Yutuqlar boʻlimlari: har biri alohida sahifada ham chiqadi (bare — sarlavhasiz)
+const achievementsPart = (c, key) => childOf(c, "achievements").find((x) => x.key === key);
+
+export function OlympiadsSection({ c, bare }) {
   const p = c.t.pages.achievements;
-  const [olympiads, certificates, sport] = childOf(c, "achievements");
+  const olympiads = achievementsPart(c, "olympiads");
+  return (
+    <Block id={olympiads.id}>
+      {!bare && <SectionHead num="01" kicker={c.t.menu.achievements} title={olympiads.label} />}
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div>
+          <p className="text-lg leading-relaxed text-muted">{p.olympiads}</p>
+          <ul className="mt-8 grid grid-cols-3 gap-3">
+            {p.years.map(([year, n]) => (
+              <li key={year} className="rounded-2xl bg-paper p-5">
+                <p className="font-mono text-xs text-brand-blue">{year}</p>
+                <p className="mt-2 font-display text-2xl font-bold">{n}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Photo src="/photos/awards.jpg" alt={olympiads.label} />
+      </div>
+      <OlympiadWinners c={c} />
+    </Block>
+  );
+}
+
+export function CertificatesSection({ c, bare }) {
+  const p = c.t.pages.achievements;
+  const certificates = achievementsPart(c, "certificates");
+  return (
+    <Block id={certificates.id} bg="bg-paper">
+      {!bare && <SectionHead num="02" kicker={c.t.menu.achievements} title={certificates.label} />}
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{p.certificates.lead}</p>
+      <Certificates c={c} />
+    </Block>
+  );
+}
+
+export function SportSection({ c, bare }) {
+  const p = c.t.pages.achievements;
+  const sport = achievementsPart(c, "sport");
+  return (
+    <Block id={sport.id}>
+      {!bare && <SectionHead num="03" kicker={c.t.menu.achievements} title={sport.label} />}
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <Photo src="/photos/sport.jpg" alt={sport.label} />
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{p.sport}</p>
+          <ul className="mt-6 space-y-4">
+            {p.medals.map(([value, label], i) => {
+              const Icon = [Trophy, Medal, Award][i];
+              return (
+                <li key={label} className="flex items-center gap-5 rounded-3xl border border-navy-900/10 bg-white p-6">
+                  <span className="brand-gradient grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="font-display text-3xl font-bold">{value}</p>
+                    <p className="mt-1 text-muted">{label}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </Block>
+  );
+}
+
+export function Achievements({ c }) {
   return (
     <>
-      <Block id={olympiads.id}>
-        <SectionHead num="01" kicker={c.t.menu.achievements} title={olympiads.label} />
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <div>
-            <p className="text-lg leading-relaxed text-muted">{p.olympiads}</p>
-            <ul className="mt-8 grid grid-cols-3 gap-3">
-              {p.years.map(([year, n]) => (
-                <li key={year} className="rounded-2xl bg-paper p-5">
-                  <p className="font-mono text-xs text-brand-blue">{year}</p>
-                  <p className="mt-2 font-display text-2xl font-bold">{n}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <Photo src="/photos/awards.jpg" alt={olympiads.label} />
-        </div>
-        <OlympiadWinners c={c} />
-      </Block>
-
-      <Block id={certificates.id} bg="bg-paper">
-        <SectionHead num="02" kicker={c.t.menu.achievements} title={certificates.label} />
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{p.certificates.lead}</p>
-        <Certificates c={c} />
-      </Block>
-
-      <Block id={sport.id}>
-        <SectionHead num="03" kicker={c.t.menu.achievements} title={sport.label} />
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          <Photo src="/photos/sport.jpg" alt={sport.label} />
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{p.sport}</p>
-            <ul className="mt-6 space-y-4">
-              {p.medals.map(([value, label], i) => {
-                const Icon = [Trophy, Medal, Award][i];
-                return (
-                  <li key={label} className="flex items-center gap-5 rounded-3xl border border-navy-900/10 bg-white p-6">
-                    <span className="brand-gradient grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white">
-                      <Icon className="h-6 w-6" />
-                    </span>
-                    <div>
-                      <p className="font-display text-3xl font-bold">{value}</p>
-                      <p className="mt-1 text-muted">{label}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </div>
-      </Block>
+      <OlympiadsSection c={c} />
+      <CertificatesSection c={c} />
+      <SportSection c={c} />
     </>
   );
 }

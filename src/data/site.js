@@ -35,6 +35,7 @@ export const languages = [
 
 // Sayt menyusi (menyu.docx asosida). Nomlari tarjimada: t.menu[key].
 // slug — sahifa manzili (/uz/<slug>), children — sahifa ichidagi boʻlimlar (#id)
+// subpages: true — har bir ichki boʻlim alohida sahifada ochiladi (/uz/<slug>/<id>)
 export const menu = [
   { key: "home", slug: "" },
   { key: "about", slug: "litsey-haqida" },
@@ -51,6 +52,7 @@ export const menu = [
   {
     key: "education",
     slug: "talim-jarayoni",
+    subpages: true,
     children: [
       { key: "directions", id: "yonalishlar" },
       { key: "admission", id: "qabul" },
@@ -62,6 +64,7 @@ export const menu = [
   {
     key: "achievements",
     slug: "yutuqlar",
+    subpages: true,
     children: [
       { key: "olympiads", id: "olimpiadalar" },
       { key: "certificates", id: "sertifikatlar" },

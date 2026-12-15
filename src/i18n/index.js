@@ -34,7 +34,7 @@ export function getContent(lang) {
         label: t.menu[m.key],
         hidden: Boolean(m.hidden),
         href,
-        children: (m.children ?? []).map((ch) => ({ key: ch.key, id: ch.id, label: t.menu[ch.key], href: `${href}#${ch.id}` })),
+        children: (m.children ?? []).map((ch) => ({ key: ch.key, id: ch.id, label: t.menu[ch.key], href: m.subpages ? `${href}/${ch.id}` : `${href}#${ch.id}` })),
       };
     }),
     heroResults: data.heroResults.map((r, i) => ({ ...r, label: t.results[i] })),

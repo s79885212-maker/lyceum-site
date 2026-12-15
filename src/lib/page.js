@@ -36,3 +36,31 @@ export function pageMetadata(key) {
     };
   };
 }
+
+// Ichki boʻlim sahifasi (/uz/talim-jarayoni/qabul): sarlavha — boʻlim nomi
+export function sectionMetadata(key) {
+  return async function generateMetadata({ params }) {
+    const { lang, slug } = await params;
+    if (!hasLocale(lang)) return null;
+    const item = menu.find((m) => m.key === key);
+    const ch = item.children.find((x) => x.id === slug);
+    if (!ch) return null;
+    const { t } = getContent(lang);
+    const path = `/${item.slug}/${ch.id}`;
+    return {
+      title: t.menu[ch.key],
+      openGraph: {
+        type: "website",
+        siteName: t.site.fullName,
+        title: `${t.menu[ch.key]} — ${t.meta.title}`,
+        description: t.meta.description,
+        url: `/${lang}${path}`,
+        images: [{ url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: t.site.fullName }],
+      },
+      alternates: {
+        canonical: `/${lang}${path}`,
+        languages: Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
+      },
+    };
+  };
+}

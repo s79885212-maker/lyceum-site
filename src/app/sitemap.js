@@ -28,5 +28,15 @@ export default function sitemap() {
       alternates: { languages },
     }));
   });
-  return [...pages, ...articles];
+  // Ichki boʻlim sahifalari: /uz/talim-jarayoni/qabul, /uz/yutuqlar/sport ...
+  const parts = menu
+    .filter((m) => m.subpages)
+    .flatMap((m) =>
+      m.children.flatMap(({ id }) => {
+        const path = `/${m.slug}/${id}`;
+        const languages = Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`]));
+        return locales.map((lang) => ({ url: `${siteUrl}/${lang}${path}`, lastModified: now, changeFrequency: "monthly", priority: 0.6, alternates: { languages } }));
+      }),
+    );
+  return [...pages, ...parts, ...articles];
 }

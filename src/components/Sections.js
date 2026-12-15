@@ -89,14 +89,14 @@ export function About({ c }) {
   );
 }
 
-export function Directions({ c, id = "directions", num = "02", link }) {
+export function Directions({ c, id = "directions", num = "02", link, bare }) {
   const { t, directions } = c;
   const d0 = t.directions;
   return (
     <section id={id} className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
-        <SectionHead num={num} kicker={d0.kicker} title={d0.title} link={link} />
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4">
+        {!bare && <SectionHead num={num} kicker={d0.kicker} title={d0.title} link={link} />}
+        <ul className={`${bare ? "" : "mt-12 "}grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4`}>
           {directions.map((d, i) => {
             const Icon = directionIcons[d.icon];
             return (
