@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { SectionHead } from "./Sections";
 import { TelegramIcon } from "./BrandIcons";
+import { staff } from "@/data/staff";
+import { staffText } from "@/i18n/staff";
 
 // Sahifa sarlavhasi: yoʻl (breadcrumb), nom, qisqa matn va boʻlimlarga tezkor havolalar
 export function PageHeader({ c, pageKey, lead }) {
@@ -424,22 +426,118 @@ function Photo({ src, alt }) {
 }
 
 // ---------- Kafedralar ----------
+const deptIcons = { exact: FlaskConical, languages: Languages, humanities: Landmark };
+
+// Kafedralar roʻyxati: har biri alohida sahifaga olib boradi (/uz/kafedralar/<id>)
 export function Departments({ c }) {
-  const icons = [FlaskConical, Languages, Landmark];
+  const st = staffText[c.lang];
   return (
     <Block>
       <ul className="grid gap-6 lg:grid-cols-3">
         {childOf(c, "departments").map((ch, i) => {
-          const Icon = icons[i];
+          const Icon = deptIcons[ch.key];
+          const people = staff[ch.key] ?? [];
+          const head = people.find((p) => p.role === "head");
           return (
-            <li key={ch.key} id={ch.id} className="flex scroll-mt-28 flex-col rounded-3xl border border-navy-900/10 bg-white p-8 transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5">
-              <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
-              <Icon className="mt-6 h-11 w-11 text-brand-blue" strokeWidth={1.5} />
-              <p className="mt-6 font-display text-2xl font-bold leading-tight">{ch.label}</p>
+            <li key={ch.key} id={ch.id} className="scroll-mt-28">
+              <Link
+                href={ch.href}
+                className="group flex h-full flex-col rounded-3xl border border-navy-900/10 bg-white p-8 transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue"
+              >
+                <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <Icon className="mt-6 h-11 w-11 text-brand-blue" strokeWidth={1.5} />
+                <p className="mt-6 font-display text-2xl font-bold leading-tight">{ch.label}</p>
+                {people.length > 0 ? (
+                  <>
+                    {head && (
+                      <p className="mt-4 text-muted">
+                        {st.head}: <span className="font-semibold text-navy-900">{head.name}</span>
+                      </p>
+                    )}
+                    <p className="mt-2 text-muted">
+                      {st.teachers}: <span className="font-semibold text-navy-900">{people.length}</span>
+                    </p>
+                  </>
+                ) : (
+                  <p className="mt-4 text-muted">{st.soon}</p>
+                )}
+                <span className="mt-auto flex items-center gap-1.5 pt-8 font-semibold text-brand-blue">
+                  {st.open}
+                  <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                </span>
+              </Link>
             </li>
           );
         })}
       </ul>
+    </Block>
+  );
+}
+
+// Bitta kafedra oʻqituvchilari: fanlar boʻyicha guruhlangan
+export function DepartmentStaff({ c, deptKey }) {
+  const st = staffText[c.lang];
+  const people = staff[deptKey] ?? [];
+  if (people.length === 0) {
+    return (
+      <Block>
+        <p className="max-w-2xl text-lg leading-relaxed text-muted">{st.soon}</p>
+      </Block>
+    );
+  }
+  const groups = Object.groupBy(people, (p) => p.subject);
+  const summary = [
+    [st.teachers, people.length],
+    [st.withCerts, people.filter((p) => p.certs.length > 0).length],
+    [st.withDegree, people.filter((p) => p.degree).length],
+  ].filter(([, n]) => n > 0);
+  return (
+    <Block>
+      <ul className="grid grid-cols-3 gap-3 sm:max-w-xl">
+        {summary.map(([label, n]) => (
+          <li key={label} className="rounded-2xl bg-paper p-5">
+            <p className="font-display text-3xl font-bold">{n}</p>
+            <p className="mt-1 text-sm leading-snug text-muted">{label}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-14 space-y-14">
+        {Object.entries(groups).map(([subject, list]) => (
+          <section key={subject} aria-labelledby={`fan-${subject}`}>
+            <h2 id={`fan-${subject}`} className="flex items-baseline gap-3 border-b border-navy-900/10 pb-4 font-display text-2xl font-bold tracking-tight">
+              {st.subjects[subject]}
+              <span className="font-mono text-sm font-normal text-muted">{list.length}</span>
+            </h2>
+            <ul className="divide-y divide-navy-900/10">
+              {list.map((p) => (
+                <li key={p.name} className="grid gap-x-8 gap-y-2 py-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_9rem_8rem]">
+                  <div>
+                    <p className="text-lg font-bold leading-snug">{p.name}</p>
+                    {p.role && <p className="mt-1 font-semibold text-brand-green">{st.roles[p.role]}</p>}
+                    <p className="mt-1 text-muted">{st.categories[p.category]}</p>
+                  </div>
+                  <div className="text-muted">
+                    <p>{st.edu[p.edu]}, {st.specs[p.spec]}</p>
+                    {p.degree && <p className="mt-1 font-semibold text-navy-900">{st.degrees[p.degree]}</p>}
+                  </div>
+                  <p className="text-muted">
+                    <span className="lg:hidden">{st.experience}: </span>
+                    <span className="font-semibold text-navy-900">{st.years(p.years)}</span>
+                  </p>
+                  <div className="flex flex-wrap items-start gap-1.5">
+                    {p.certs.map((x) => (
+                      <span key={x} title={st.certs} className="rounded-md bg-brand-blue/10 px-2 py-0.5 font-mono text-sm font-semibold text-brand-blue">
+                        {x}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </Block>
   );
 }

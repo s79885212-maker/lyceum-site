@@ -15,7 +15,7 @@ const socialLinks = (socials) => [
 ].filter((s) => s.href); // havolasi yoʻqlari koʻrsatilmaydi
 
 // Kompyuter menyusida ochiladigan ichki roʻyxati bor boʻlimlar
-const DROPDOWNS = ["education", "achievements"];
+const DROPDOWNS = ["education", "achievements", "departments"];
 
 // Tanlangan tilni 1 yilga eslab qolish
 function saveLang(code) {
@@ -159,7 +159,7 @@ export default function Header({ c }) {
                     )}
                   </Link>
                   {sub.length > 0 && (
-                    <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100">
+                    <div className={`invisible absolute ${item.key === "departments" ? "right-0" : "left-0"} top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100`}>
                       <ul className="w-72 rounded-2xl border border-white/10 bg-navy-700 p-2 shadow-2xl shadow-black/40">
                         {sub.map((ch) => (
                           <li key={ch.key}>

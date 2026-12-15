@@ -1,0 +1,55 @@
+// Kafedralar oʻqituvchilari (2026–2027 oʻquv yili, kafedralar bergan roʻyxat asosida).
+// Har bir qator: [F.I.Sh., fan, maʼlumoti, mutaxassisligi, malaka toifasi, ish staji (yil), sertifikatlar, ilmiy daraja, lavozim]
+// Fan, maʼlumot, mutaxassislik, toifa, daraja va lavozim nomlari tarjimada: src/i18n/staff.js
+const row = ([name, subject, edu, spec, category, years, certs = [], degree = null, role = null]) => ({
+  name, subject, edu, spec, category, years, certs, degree, role,
+});
+
+export const staff = {
+  exact: [
+    ["Barotov Adizjon Sadiyevich", "math", "higher", "mathTeacher", "bosh", 30, [], "candidate", "director"],
+    ["Ortiqov Umar Boltatoshovich", "math", "higher", "mathTeacher", "bosh", 33, ["B+"], null, "head"],
+    ["Botirov Zafar Shokirovich", "math", "higher", "mathTeacher", "bosh", 30],
+    ["Baratova Moxira Abdalimovna", "math", "higher", "mathTeacher", "bosh", 27],
+    ["Xoliqov Laziz Oʻtkirovich", "math", "master", "mathAnalysis", "bosh", 17, ["A"]],
+    ["Shukurov Moʻmin Muxtorovich", "math", "master", "probability", "bosh", 17, ["A+"]],
+    ["Adilov Bobir Asatilloyevich", "math", "master", "probability", "bosh", 16, ["A+"]],
+    ["Abdullayeva Tatyana Yurevna", "math", "higher", "mathTeacher", "specialist", 39],
+    ["Istamova Dilfuza Nosirovna", "math", "bachelor", "math", "yetakchi", 7],
+    ["Norkulov Jaxongir Shodiboyevich", "math", "master", "researchPedagogy", "bosh", 10, ["A+"]],
+    ["Esanov Obid Jalol oʻgʻli", "math", "master", "mathResearch", "bosh", 9, ["A+"]],
+    ["Ismatov Utkir Rustamovich", "math", "master", "probability", "katta", 12],
+    ["Sharipov Xurshid Fazliddinovich", "math", "master", "logic", "bosh", 17, [], "phd"],
+    ["Xushvaktov Alimardon Abduraimovich", "it", "bachelor", "it", "yetakchi", 21, ["A+"]],
+    ["Artikov Farxod Sayfiddinovich", "it", "master", "appliedMath", "bosh", 14, ["A+"]],
+    ["Usanov Yoqub Dilmurod oʻgʻli", "it", "master", "appliedMath", "bosh", 12, ["A+"]],
+    ["Kurbanov Mexroj Muzaffarovich", "it", "master", "vocational", "katta", 21],
+    ["Norqarayev Hikmatillo Maxamovich", "physicsAstro", "higher", "physicsTeacher", "bosh", 48, [], "candidate"],
+    ["Narzullayeva Gulbaxor Bozorkulovna", "physics", "higher", "physicsTeacher", "bosh", 32, ["B+"]],
+    ["Usmanov Sohibjon Islom oʻgʻli", "physics", "master", "physicsResearch", "bosh", 9, ["A+"]],
+    ["Bekirova Alesya Lyudvigovna", "chemBio", "higher", "chemistTeacher", "specialist", 12],
+    ["Jumanova Guliston Tirkashovna", "biology", "higher", "biologyTeacher", "bosh", 34],
+    ["Xalmuhammadov Xumoyun Rashidovich", "chemistry", "bachelor", "chemist", "specialist", 4, ["B+"]],
+  ].map(row),
+  languages: [
+    ["Abduvohidova Maxsuda Yaxshibayevna", "german", "higher", "germanPhilology", "yetakchi", 29, ["B2"], null, "head"],
+    ["Maxmudova Muhabbat Arziyevna", "german", "higher", "germanPhilology", "bosh", 58],
+    ["Rustamova Nargiza Rayimqulovna", "german", "higher", "germanPhilology", "higherEdu", 29],
+    ["Xolmurodova Shaxnoza Abduraimovna", "german", "higher", "germanPhilology", "katta", 15],
+    ["Xudoyberdiyeva Nargiza Tolibjonovna", "english", "higher", "englishPhilology", "yetakchi", 6, ["C1"]],
+    ["Muhammadkulova Aziza Akbar qizi", "english", "higher", "englishPhilology", "katta", 1, ["B2"]],
+    ["Murodullayeva Goʻzal Baxtiyorovna", "english", "higher", "englishPhilology", "yetakchi", 3, ["TKT"]],
+    ["Sharipova Guljahon Yusupovna", "english", "higher", "englishPhilology", "bosh", 7, ["ITEP"]],
+    ["Nazarova Ruxsora Toxirovna", "english", "higher", "englishPhilology", "yetakchi", 4, ["B2"]],
+    ["Isayev Sirojiddin Mamatqulovich", "english", "higher", "englishPhilology", "yetakchi", 10, ["B2"]],
+    ["Esanova Gulnoza Xatamovna", "english", "higher", "englishPhilology", "higherEdu", 10, ["C1", "TKT"]],
+    ["Berdiyev Maʼruf Shodiyor oʻgʻli", "english", "higher", "englishPhilology", "bosh", 4, ["C1"]],
+    ["Rustamova Shaxnoza Ilhomovna", "english", "higher", "englishPhilology", "bosh", 17, ["C1", "TKT", "ITEP"]],
+    ["Maxamova Visola Narzullo qizi", "english", "higher", "englishPhilology", "higherEdu", 4, ["B2"]],
+    ["Rustamova Zarina Rustamovna", "english", "higher", "englishPhilology", "higherEdu", 1, ["B2"]],
+    ["Husanova Shahlo Zarifjon qizi", "english", "higher", "englishPhilology", "higherEdu", 4, ["B2"]],
+    ["Narziyev Navruz Tolibjonovich", "english", "higher", "englishPhilology", "katta", 15],
+    ["Yalgʻasheva Munira Rustam qizi", "chinese", "higher", "chineseTeacher", "higherEdu", 8],
+  ].map(row),
+  humanities: [],
+};

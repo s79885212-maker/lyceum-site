@@ -74,6 +74,7 @@ export const menu = [
   {
     key: "departments",
     slug: "kafedralar",
+    subpages: true,
     children: [
       { key: "exact", id: "aniq-va-tabiiy-fanlar" },
       { key: "languages", id: "xorijiy-tillar" },
