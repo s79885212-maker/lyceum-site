@@ -251,8 +251,7 @@ const medal = [
 ];
 function OlympiadWinners({ c }) {
   const p = c.t.pages.achievements;
-  const results = c.news
-    .filter((n) => n.olympiad)
+  const results = c.olympiads
     .flatMap((n) => n.olympiad.results.map((r, i) => ({ ...r, news: n, name: n.winners[i] })))
     .sort((a, b) => a.place - b.place);
   if (results.length === 0) return null;

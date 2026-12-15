@@ -206,6 +206,7 @@ const en = {
         exams: { math: "Mathematics" },
         names: ["Asadbek Ilxomjonov", "Davlatbek Mamadiyorov", "Azizbek Majidov"],
       },
+      back: "All achievements",
       winners: "Olympiad winners",
       places: ["1st place", "2nd place", "3rd place", "4th place"],
       points: "points",

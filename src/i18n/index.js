@@ -51,12 +51,13 @@ export function getContent(lang) {
       days: l.days.map((d) => t.pages.leadership.days[d]),
     })),
     // Yangiliklar: sana tilga mos yoziladi
-    news: data.news.map((n) => ({
-      ...n,
-      ...t.newsItems[n.slug],
-      href: `/${lang}/yangiliklar/${n.slug}`,
-      dateLabel: formatDate(n.date, lang),
-    })),
+    // Yangiliklar va olimpiada natijalari alohida: olimpiada — "Yutuqlar" ichida oʻz sahifasida
+    news: data.news
+      .filter((n) => !n.olympiad)
+      .map((n) => ({ ...n, ...t.newsItems[n.slug], href: `/${lang}/yangiliklar/${n.slug}`, dateLabel: formatDate(n.date, lang) })),
+    olympiads: data.news
+      .filter((n) => n.olympiad)
+      .map((n) => ({ ...n, ...t.newsItems[n.slug], href: `/${lang}/yutuqlar/${n.slug}`, dateLabel: formatDate(n.date, lang) })),
     certificates: data.certificates.map((x, i) => ({
       ...x,
       name: t.pages.achievements.certificates.names[i],

@@ -16,9 +16,9 @@ export default function sitemap() {
       alternates: { languages },
     }));
   });
-  // Yangiliklar sahifalari
-  const articles = news.flatMap(({ slug, date }) => {
-    const path = `/yangiliklar/${slug}`;
+  // Yangiliklar va olimpiada sahifalari
+  const articles = news.flatMap(({ slug, date, olympiad }) => {
+    const path = `/${olympiad ? "yutuqlar" : "yangiliklar"}/${slug}`;
     const languages = Object.fromEntries(locales.map((l) => [l, `${siteUrl}/${l}${path}`]));
     return locales.map((lang) => ({
       url: `${siteUrl}/${lang}${path}`,

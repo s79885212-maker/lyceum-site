@@ -207,6 +207,7 @@ const uz = {
         exams: { math: "Matematika" },
         names: ["Ilxomjonov Asadbek Djonibekovich", "Mamadiyorov Davlatbek Umirilloyevich", "Majidov Azizbek Roziqovich"],
       },
+      back: "Barcha yutuqlar",
       winners: "Olimpiada gʻoliblari",
       places: ["1-oʻrin", "2-oʻrin", "3-oʻrin", "4-oʻrin"],
       points: "ball",

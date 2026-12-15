@@ -48,8 +48,10 @@ export function NewsList({ c }) {
 }
 
 // Bitta yangilik sahifasi
-export function NewsArticle({ c, item }) {
+// parent — yuqoridagi boʻlim (yoʻl va "orqaga" tugmasi uchun): yangiliklar yoki yutuqlar
+export function NewsArticle({ c, item, parent }) {
   const { t } = c;
+  const up = parent ?? { href: c.pages.news, label: t.menu.news, back: t.pages.news.back };
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
@@ -59,7 +61,7 @@ export function NewsArticle({ c, item }) {
           <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-white/50">
             <Link href={c.pages.home} className="transition hover:text-white">{t.menu.home}</Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <Link href={c.pages.news} className="transition hover:text-white">{t.menu.news}</Link>
+            <Link href={up.href} className="transition hover:text-white">{up.label}</Link>
           </nav>
           <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-white/70">
             <span className="rounded-full bg-white/10 px-3 py-1 font-semibold text-white">{item.tag}</span>
@@ -90,8 +92,8 @@ export function NewsArticle({ c, item }) {
           </div>
         )}
         <div className="mx-auto mt-12 w-full max-w-4xl px-4">
-          <Link href={c.pages.news} className="inline-flex items-center gap-2 rounded-full border border-navy-900/15 px-5 py-2.5 font-semibold text-navy-900 transition hover:border-brand-blue hover:text-brand-blue">
-            <ArrowLeft className="h-4 w-4" /> {t.pages.news.back}
+          <Link href={up.href} className="inline-flex items-center gap-2 rounded-full border border-navy-900/15 px-5 py-2.5 font-semibold text-navy-900 transition hover:border-brand-blue hover:text-brand-blue">
+            <ArrowLeft className="h-4 w-4" /> {up.back}
           </Link>
         </div>
       </article>
