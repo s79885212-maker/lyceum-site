@@ -19,7 +19,7 @@ export const staffText = {
     subjects: {
       math: "Matematika", it: "Informatika va axborot texnologiyalari", physics: "Fizika", physicsAstro: "Fizika va astronomiya",
       chemBio: "Kimyo va biologiya", biology: "Biologiya", chemistry: "Kimyo",
-      german: "Nemis tili", english: "Ingliz tili", chinese: "Xitoy tili",
+      german: "Nemis tili", english: "Ingliz tili", chinese: "Xitoy tili", uzbek: "Ona tili va adabiyot", russian: "Rus tili va adabiyoti", history: "Tarix", geography: "Geografiya",
     },
     edu: { higher: "Oliy", master: "Magistr", bachelor: "Bakalavr" },
     specs: {
@@ -28,10 +28,10 @@ export const staffText = {
       math: "matematika", it: "informatika va axborot texnologiyalari", appliedMath: "amaliy matematika va axborot texnologiyalari",
       vocational: "kasb-hunar fanlarini oʻqitish metodikasi", physicsTeacher: "fizik, oʻqituvchi", physicsResearch: "fizik tadqiqotchi, tadqiqotchi muhandis, pedagog",
       chemistTeacher: "kimyogar, oʻqituvchi", biologyTeacher: "biolog, biologiya va kimyo oʻqituvchisi", chemist: "kimyogar",
-      germanPhilology: "filolog, nemis tili oʻqituvchisi", englishPhilology: "filolog, ingliz tili oʻqituvchisi", chineseTeacher: "xitoy tili oʻqituvchisi",
+      germanPhilology: "filolog, nemis tili oʻqituvchisi", englishPhilology: "filolog, ingliz tili oʻqituvchisi", chineseTeacher: "xitoy tili oʻqituvchisi", uzbekPhilology: "filolog, ona tili va adabiyot oʻqituvchisi", russianPhilology: "filolog, rus tili oʻqituvchisi", historyTeacher: "tarix oʻqituvchisi", geographyTeacher: "geografiya oʻqituvchisi",
     },
     categories: { bosh: "Bosh oʻqituvchi", katta: "Katta oʻqituvchi", yetakchi: "Yetakchi oʻqituvchi", specialist: "Mutaxassis", higherEdu: "Oliy maʼlumotli" },
-    degrees: { candidate: "Fizika-matematika fanlari nomzodi", phd: "Fizika-matematika fanlari boʻyicha falsafa doktori (PhD)" },
+    degrees: { candidate: "Fizika-matematika fanlari nomzodi", phd: "Fizika-matematika fanlari boʻyicha falsafa doktori (PhD)", philologyCandidate: "Filologiya fanlari nomzodi" },
   },
   ru: {
     teachers: "Преподаватели",
@@ -47,7 +47,7 @@ export const staffText = {
     subjects: {
       math: "Математика", it: "Информатика и информационные технологии", physics: "Физика", physicsAstro: "Физика и астрономия",
       chemBio: "Химия и биология", biology: "Биология", chemistry: "Химия",
-      german: "Немецкий язык", english: "Английский язык", chinese: "Китайский язык",
+      german: "Немецкий язык", english: "Английский язык", chinese: "Китайский язык", uzbek: "Узбекский язык и литература", russian: "Русский язык и литература", history: "История", geography: "География",
     },
     edu: { higher: "Высшее", master: "Магистратура", bachelor: "Бакалавриат" },
     specs: {
@@ -56,10 +56,10 @@ export const staffText = {
       math: "математика", it: "информатика и информационные технологии", appliedMath: "прикладная математика и информационные технологии",
       vocational: "методика преподавания профессиональных дисциплин", physicsTeacher: "физик, преподаватель", physicsResearch: "физик-исследователь, инженер-исследователь, педагог",
       chemistTeacher: "химик, преподаватель", biologyTeacher: "биолог, преподаватель биологии и химии", chemist: "химик",
-      germanPhilology: "филолог, преподаватель немецкого языка", englishPhilology: "филолог, преподаватель английского языка", chineseTeacher: "преподаватель китайского языка",
+      germanPhilology: "филолог, преподаватель немецкого языка", englishPhilology: "филолог, преподаватель английского языка", chineseTeacher: "преподаватель китайского языка", uzbekPhilology: "филолог, преподаватель узбекского языка и литературы", russianPhilology: "филолог, преподаватель русского языка", historyTeacher: "преподаватель истории", geographyTeacher: "преподаватель географии",
     },
     categories: { bosh: "Главный преподаватель", katta: "Старший преподаватель", yetakchi: "Ведущий преподаватель", specialist: "Специалист", higherEdu: "Преподаватель с высшим образованием" },
-    degrees: { candidate: "Кандидат физико-математических наук", phd: "Доктор философии (PhD) по физико-математическим наукам" },
+    degrees: { candidate: "Кандидат физико-математических наук", phd: "Доктор философии (PhD) по физико-математическим наукам", philologyCandidate: "Кандидат филологических наук" },
   },
   en: {
     teachers: "Teachers",
@@ -75,7 +75,7 @@ export const staffText = {
     subjects: {
       math: "Mathematics", it: "Computer science and IT", physics: "Physics", physicsAstro: "Physics and astronomy",
       chemBio: "Chemistry and biology", biology: "Biology", chemistry: "Chemistry",
-      german: "German", english: "English", chinese: "Chinese",
+      german: "German", english: "English", chinese: "Chinese", uzbek: "Uzbek language and literature", russian: "Russian language and literature", history: "History", geography: "Geography",
     },
     edu: { higher: "Higher education", master: "Master's degree", bachelor: "Bachelor's degree" },
     specs: {
@@ -84,10 +84,10 @@ export const staffText = {
       math: "mathematics", it: "computer science and information technology", appliedMath: "applied mathematics and information technology",
       vocational: "methods of teaching vocational subjects", physicsTeacher: "physicist, teacher", physicsResearch: "research physicist, research engineer, educator",
       chemistTeacher: "chemist, teacher", biologyTeacher: "biologist, teacher of biology and chemistry", chemist: "chemist",
-      germanPhilology: "philologist, teacher of German", englishPhilology: "philologist, teacher of English", chineseTeacher: "teacher of Chinese",
+      germanPhilology: "philologist, teacher of German", englishPhilology: "philologist, teacher of English", chineseTeacher: "teacher of Chinese", uzbekPhilology: "philologist, teacher of Uzbek language and literature", russianPhilology: "philologist, teacher of Russian", historyTeacher: "history teacher", geographyTeacher: "geography teacher",
     },
     categories: { bosh: "Principal teacher", katta: "Senior teacher", yetakchi: "Lead teacher", specialist: "Specialist", higherEdu: "Teacher with higher education" },
-    degrees: { candidate: "Candidate of Physical and Mathematical Sciences", phd: "PhD in Physical and Mathematical Sciences" },
+    degrees: { candidate: "Candidate of Physical and Mathematical Sciences", phd: "PhD in Physical and Mathematical Sciences", philologyCandidate: "Candidate of Philological Sciences" },
   },
   zh: {
     teachers: "教师",
@@ -103,7 +103,7 @@ export const staffText = {
     subjects: {
       math: "数学", it: "信息学与信息技术", physics: "物理", physicsAstro: "物理与天文",
       chemBio: "化学与生物", biology: "生物", chemistry: "化学",
-      german: "德语", english: "英语", chinese: "汉语",
+      german: "德语", english: "英语", chinese: "汉语", uzbek: "乌兹别克语言与文学", russian: "俄语语言与文学", history: "历史", geography: "地理",
     },
     edu: { higher: "高等教育", master: "硕士", bachelor: "学士" },
     specs: {
@@ -112,9 +112,9 @@ export const staffText = {
       math: "数学", it: "信息学与信息技术", appliedMath: "应用数学与信息技术",
       vocational: "职业学科教学法", physicsTeacher: "物理学家、教师", physicsResearch: "物理研究员、研究工程师、教育工作者",
       chemistTeacher: "化学家、教师", biologyTeacher: "生物学家、生物与化学教师", chemist: "化学家",
-      germanPhilology: "语文学家、德语教师", englishPhilology: "语文学家、英语教师", chineseTeacher: "汉语教师",
+      germanPhilology: "语文学家、德语教师", englishPhilology: "语文学家、英语教师", chineseTeacher: "汉语教师", uzbekPhilology: "语文学家、乌兹别克语言与文学教师", russianPhilology: "语文学家、俄语教师", historyTeacher: "历史教师", geographyTeacher: "地理教师",
     },
     categories: { bosh: "首席教师", katta: "高级教师", yetakchi: "骨干教师", specialist: "专业教师", higherEdu: "高等学历教师" },
-    degrees: { candidate: "物理数学副博士", phd: "物理数学哲学博士（PhD）" },
+    degrees: { candidate: "物理数学副博士", phd: "物理数学哲学博士（PhD）", philologyCandidate: "语文学副博士" },
   },
 };
