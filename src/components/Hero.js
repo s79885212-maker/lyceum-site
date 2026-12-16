@@ -132,7 +132,7 @@ function Orbit({ heroResults }) {
 }
 
 // Telefon: natijalar litsey logotipi atrofida aylanadi
-function MiniOrbit({ heroResults, label }) {
+function MiniOrbit({ heroResults, label, lang }) {
   const { wrapRef, itemRefs } = useOrbit(heroResults.length, { rx: 0.37, ry: 0.36, fade: false });
   return (
     <div
@@ -147,7 +147,7 @@ function MiniOrbit({ heroResults, label }) {
       </svg>
       <div className="absolute left-1/2 top-1/2 h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.35),transparent)] blur-xl" />
       <span className="absolute left-1/2 top-1/2 z-[5] block h-[26%] w-[26%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-2xl ring-2 ring-white/20">
-        <Image src="/logo.jpg" alt="" fill sizes="110px" className="scale-[1.06] object-cover" />
+        <Image src={`/logos/logo-${lang}.png`} alt="" fill sizes="110px" className="object-cover" />
       </span>
       {heroResults.map((item, i) => (
         <div key={item.value} ref={(el) => (itemRefs.current[i] = el)} className="absolute left-0 top-0 will-change-transform" aria-hidden="true">
@@ -211,6 +211,18 @@ export default function Hero({ c }) {
       <Orbit heroResults={heroResults} />
 
       <div className="relative z-20 flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-10">
+        {/* Litsey muhri — sayt tiliga mos variant (public/logos/logo-<til>.png) */}
+        <div className="fade-up relative mb-7 h-28 w-28 sm:h-36 sm:w-36 xl:h-44 xl:w-44">
+          <div className="absolute -inset-6 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.45),transparent)] blur-xl" aria-hidden="true" />
+          <Image
+            src={`/logos/logo-${c.lang}.png`}
+            alt={t.site.fullName}
+            fill
+            priority
+            sizes="(min-width: 1280px) 176px, (min-width: 640px) 144px, 112px"
+            className="rounded-full object-contain shadow-2xl shadow-black/40 ring-1 ring-white/20"
+          />
+        </div>
         <p className="fade-up font-mono text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-xs">
           {h.kicker}
         </p>
@@ -263,7 +275,7 @@ export default function Hero({ c }) {
         </a>
 
         {/* Telefon: natijalar logotip atrofida aylanadi */}
-        <MiniOrbit heroResults={heroResults} label={h.results} />
+        <MiniOrbit heroResults={heroResults} label={h.results} lang={c.lang} />
       </div>
 
       <nav className="absolute bottom-10 right-10 z-20 hidden text-right 2xl:block" aria-label={t.ui.mainMenu}>
