@@ -191,6 +191,8 @@ const zh = {
       olympiads: "全国奥林匹克竞赛获奖者和优秀学生被授予“学校骄傲”称号和“校长奖学金”。",
       years: [["2022", "45 名学生"], ["2023", "40 名学生"], ["2024", "40 名学生"]],
       sport: "近 3 年：",
+      sportPhotos: "比赛照片",
+      sportCats: { football: "足球", volleyball: "排球", tennis: "乒乓球", chess: "国际象棋和跳棋", combat: "格斗", archery: "射箭" },
       medals: [
         ["3", "国际金牌"],
         ["2 · 5 · 3", "全国金、银、铜牌"],

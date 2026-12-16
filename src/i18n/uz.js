@@ -196,6 +196,8 @@ const uz = {
       olympiads: "Fan olimpiadalari Respublika bosqichi gʻoliblari va eng yuqori oʻzlashtirish koʻrsatkichiga erishgan oʻquvchilar “Akademik litseyimiz iftixori” va “Rektor stipendiyasi” bilan taqdirlanadi.",
       years: [["2022", "45 nafar"], ["2023", "40 nafar"], ["2024", "40 nafar"]],
       sport: "Oxirgi 3 yil davomida:",
+      sportPhotos: "Musobaqalardan suratlar",
+      sportCats: { football: "Futbol", volleyball: "Voleybol", tennis: "Stol tennisi", chess: "Shaxmat va shashka", combat: "Yakkakurash", archery: "Kamondan otish" },
       medals: [
         ["3", "Xalqaro miqyosda oltin medal"],
         ["2 · 5 · 3", "Respublika miqyosida oltin, kumush va bronza medal"],

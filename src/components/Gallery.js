@@ -5,7 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 // Galereya: kategoriya boʻyicha filtr + rasmni katta qilib koʻrish (strelkalar, Esc)
-export default function Gallery({ photos, cats, t }) {
+export default function Gallery({ photos, cats, t, bare }) {
   const [cat, setCat] = useState("all");
   const [open, setOpen] = useState(-1); // ochilgan rasm indeksi (-1 — yopiq)
   const list = cat === "all" ? photos : photos.filter((p) => p.cat === cat);
@@ -33,8 +33,8 @@ export default function Gallery({ photos, cats, t }) {
   const current = list[open];
 
   return (
-    <section className="bg-white py-12 lg:py-20">
-      <div className="w-full px-4 lg:px-10">
+    <section className={bare ? undefined : "bg-white py-12 lg:py-20"}>
+      <div className={bare ? undefined : "w-full px-4 lg:px-10"}>
         {/* Kategoriyalar */}
         <div className="flex flex-wrap gap-2" role="tablist">
           {tabs.map((tab) => {

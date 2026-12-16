@@ -21,6 +21,8 @@ import {
   Phone,
 } from "lucide-react";
 import { SectionHead } from "./Sections";
+import Gallery from "./Gallery";
+import { sportCats, sportPhotos } from "@/data/site";
 import { TelegramIcon } from "./BrandIcons";
 import { staff } from "@/data/staff";
 import { staffText } from "@/i18n/staff";
@@ -400,6 +402,17 @@ export function SportSection({ c, bare }) {
               );
             })}
           </ul>
+        </div>
+      </div>
+      <div className="mt-14">
+        <h3 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">{p.sportPhotos}</h3>
+        <div className="mt-6">
+          <Gallery
+            bare
+            photos={sportPhotos}
+            cats={sportCats.map((key) => ({ key, label: p.sportCats[key] }))}
+            t={c.t.pages.gallery}
+          />
         </div>
       </div>
     </Block>

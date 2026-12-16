@@ -195,6 +195,8 @@ const en = {
       olympiads: "Winners of national olympiad rounds and top-performing students are awarded the “Pride of Our Lyceum” and “Rector's Scholarship”.",
       years: [["2022", "45 students"], ["2023", "40 students"], ["2024", "40 students"]],
       sport: "Over the last 3 years:",
+      sportPhotos: "Photos from competitions",
+      sportCats: { football: "Football", volleyball: "Volleyball", tennis: "Table tennis", chess: "Chess and draughts", combat: "Martial arts", archery: "Archery" },
       medals: [
         ["3", "International gold medals"],
         ["2 · 5 · 3", "National gold, silver and bronze medals"],
