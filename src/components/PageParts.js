@@ -509,6 +509,12 @@ export function DepartmentStaff({ c, deptKey }) {
               {st.subjects[subject]}
               <span className="font-mono text-sm font-normal text-muted">{list.length}</span>
             </h2>
+            <div aria-hidden="true" className="hidden gap-x-8 border-b border-navy-900/10 py-3 text-sm font-semibold text-muted lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_9rem_8rem]">
+              <span>{st.nameCol}</span>
+              <span>{st.eduCol}</span>
+              <span>{st.experience}</span>
+              <span>{st.certs}</span>
+            </div>
             <ul className="divide-y divide-navy-900/10">
               {list.map((p) => (
                 <li key={p.name} className="grid gap-x-8 gap-y-2 py-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_9rem_8rem]">

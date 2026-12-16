@@ -7,6 +7,8 @@ const years = (locale, words) => {
 export const staffText = {
   uz: {
     teachers: "Oʻqituvchilar",
+    nameCol: "F.I.Sh.",
+    eduCol: "Maʼlumoti va mutaxassisligi",
     withCerts: "Sertifikatli",
     withDegree: "Ilmiy darajali",
     head: "Kafedra mudiri",
@@ -35,6 +37,8 @@ export const staffText = {
   },
   ru: {
     teachers: "Преподаватели",
+    nameCol: "ФИО",
+    eduCol: "Образование и специальность",
     withCerts: "С сертификатом",
     withDegree: "С учёной степенью",
     head: "Заведующий кафедрой",
@@ -63,6 +67,8 @@ export const staffText = {
   },
   en: {
     teachers: "Teachers",
+    nameCol: "Full name",
+    eduCol: "Education and specialty",
     withCerts: "With a certificate",
     withDegree: "With an academic degree",
     head: "Head of department",
@@ -91,6 +97,8 @@ export const staffText = {
   },
   zh: {
     teachers: "教师",
+    nameCol: "姓名",
+    eduCol: "学历与专业",
     withCerts: "持有证书",
     withDegree: "拥有学位",
     head: "教研室主任",
