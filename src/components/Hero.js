@@ -25,8 +25,15 @@ function ResultCard({ item, small = false }) {
           small ? "h-[62px] w-[84px] rounded-[14px]" : "h-[112px] w-[150px] rounded-[22px] xl:h-[132px] xl:w-[176px]"
         }`}
       >
-        <Image src={item.photo} alt="" fill sizes={small ? "84px" : "176px"} className="object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />
+        {item.photo ? (
+          <>
+            <Image src={item.photo} alt="" fill sizes={small ? "84px" : "176px"} className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />
+          </>
+        ) : (
+          // Rasmi yoʻq natija — rangli fon
+          <div className={`absolute inset-0 bg-gradient-to-br opacity-90 ${tile[item.color]}`} />
+        )}
         <span
           className={`absolute grid place-items-center bg-gradient-to-br ${tile[item.color]} ${
             small ? "left-1.5 top-1.5 h-5 w-5 rounded-md" : "left-2.5 top-2.5 h-8 w-8 rounded-lg"

@@ -381,8 +381,7 @@ export function SportSection({ c, bare }) {
   return (
     <Block id={sport.id}>
       {!bare && <SectionHead num="03" kicker={c.t.menu.achievements} title={sport.label} />}
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <Photo src="/photos/sport.jpg" alt={sport.label} />
+      <div className="mt-10 max-w-3xl">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{p.sport}</p>
           <ul className="mt-6 space-y-4">

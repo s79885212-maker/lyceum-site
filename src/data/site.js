@@ -89,7 +89,7 @@ export const menu = [
 // Hero atrofida aylanib yuradigan natijalar (rasm — yutuq surati)
 export const heroResults = [
   { value: "92%", icon: "graduation", color: "blue", photo: "/photos/cefr.jpg" },
-  { value: "3", icon: "globe", color: "green", photo: "/photos/sport.jpg" },
+  { value: "3", icon: "globe", color: "green" },
   { value: "125", icon: "award", color: "indigo", photo: "/photos/awards.jpg" },
   { value: "10", icon: "trophy", color: "teal", photo: "/photos/tourism.jpg" },
   { value: "240", icon: "home", color: "sky", photo: "/photos/building.jpg" },
@@ -205,7 +205,7 @@ export const news = [
   },
 ];
 
-export const life = [null, "/photos/sport.jpg", "/photos/tourism.jpg", "/photos/cefr.jpg"];
+export const life = [null, null, "/photos/tourism.jpg", "/photos/cefr.jpg"];
 
 export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.uz", "https://my.gov.uz"];
 

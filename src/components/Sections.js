@@ -165,9 +165,11 @@ export function Life({ c, id = "life", num = "03", title, link }) {
           <ol className="divide-y divide-navy-900/10 border-y border-navy-900/10">
             {rest.map((n) => (
               <li key={n.title} className="flex gap-5 py-6">
-                <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-navy-900 sm:w-40">
-                  <Image src={n.image} alt={n.title} fill sizes="160px" className="object-cover" />
-                </div>
+                {n.image && (
+                  <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-xl bg-navy-900 sm:w-40">
+                    <Image src={n.image} alt={n.title} fill sizes="160px" className="object-cover" />
+                  </div>
+                )}
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-xs uppercase tracking-[0.15em] text-brand-blue">{n.tag}</p>
                   <p className="mt-2 text-lg font-bold leading-snug">{n.title}</p>
