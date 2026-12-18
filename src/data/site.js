@@ -90,7 +90,7 @@ export const menu = [
 export const heroResults = [
   { value: "92%", icon: "graduation", color: "blue", photo: "/photos/tourism.jpg" },
   { value: "3", icon: "globe", color: "green", photo: "/sport/sport-571-4.jpg" },
-  { value: "125", icon: "award", color: "indigo" },
+  { value: "125", icon: "award", color: "indigo", photo: "/photos/stipend.jpg" },
   { value: "10", icon: "trophy", color: "teal", photo: "/photos/cefr.jpg" },
   { value: "240", icon: "home", color: "sky", photo: "/photos/building.jpg" },
 ];
