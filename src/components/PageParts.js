@@ -19,10 +19,16 @@ import {
   Languages,
   Landmark,
   Phone,
+  Calculator,
+  Atom,
+  Dna,
+  Monitor,
+  BookOpen,
+  Globe,
 } from "lucide-react";
 import { SectionHead } from "./Sections";
 import Gallery from "./Gallery";
-import { sportCats, sportPhotos } from "@/data/site";
+import { sportCats, sportPhotos, onlineSubjects } from "@/data/site";
 import { TelegramIcon } from "./BrandIcons";
 import { staff } from "@/data/staff";
 import { staffText } from "@/i18n/staff";
@@ -556,6 +562,53 @@ export function DepartmentStaff({ c, deptKey }) {
           </section>
         ))}
       </div>
+    </Block>
+  );
+}
+
+// ---------- Onlayn taʼlim ----------
+const subjectIcons = { calculator: Calculator, atom: Atom, flask: FlaskConical, dna: Dna, monitor: Monitor, book: BookOpen, languages: Languages, landmark: Landmark, globe: Globe };
+
+// Fanlar roʻyxati: bosilganda shu fanning Telegram kanali ochiladi (havola boʻlmasa — "Tez orada")
+export function OnlineSubjects({ c }) {
+  const names = staffText[c.lang].subjects;
+  const o = c.t.pages.online;
+  return (
+    <Block>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {onlineSubjects.map((s) => {
+          const Icon = subjectIcons[s.icon];
+          const body = (
+            <>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue">
+                <Icon className="h-6 w-6" strokeWidth={1.75} />
+              </span>
+              <p className="mt-5 font-display text-xl font-bold leading-tight">{names[s.key]}</p>
+              {s.link ? (
+                <span className="mt-auto flex items-center gap-2 pt-6 font-semibold text-brand-blue">
+                  <TelegramIcon className="h-4 w-4" />
+                  {o.open}
+                  <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                </span>
+              ) : (
+                <span className="mt-auto pt-6 text-sm text-muted">{o.soon}</span>
+              )}
+            </>
+          );
+          const cls = "flex h-full flex-col rounded-3xl border border-navy-900/10 bg-white p-6";
+          return (
+            <li key={s.key}>
+              {s.link ? (
+                <a href={s.link} className={`group ${cls} transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue`}>
+                  {body}
+                </a>
+              ) : (
+                <div className={cls}>{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </Block>
   );
 }

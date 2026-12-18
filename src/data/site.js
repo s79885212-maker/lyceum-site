@@ -81,6 +81,7 @@ export const menu = [
       { key: "humanities", id: "ijtimoiy-gumanitar" },
     ],
   },
+  { key: "online", slug: "onlayn-talim" },
   { key: "gallery", slug: "galereya" },
   // Aloqa sahifasi bor, lekin asosiy menyuda koʻrsatilmaydi (hidden)
   { key: "contacts", slug: "aloqa", hidden: true },
@@ -309,4 +310,21 @@ export const sportPhotos = [
   { src: "/sport/sport-9-4.jpg", cat: "football", w: 800, h: 600 },
   { src: "/sport/sport-9-5.jpg", cat: "football", w: 800, h: 600 },
   { src: "/sport/sport-9-6.jpg", cat: "football", w: 800, h: 600 },
+];
+
+// Onlayn taʼlim: har bir fan — Telegram kanal/guruh havolasi.
+// link: "" — havola hali berilmagan (kartada "Tez orada" yoziladi). Nomi: src/i18n/staff.js -> subjects
+export const onlineSubjects = [
+  { key: "math", icon: "calculator", link: "" },
+  { key: "physics", icon: "atom", link: "" },
+  { key: "chemistry", icon: "flask", link: "" },
+  { key: "biology", icon: "dna", link: "" },
+  { key: "it", icon: "monitor", link: "" },
+  { key: "uzbek", icon: "book", link: "" },
+  { key: "russian", icon: "book", link: "" },
+  { key: "english", icon: "languages", link: "" },
+  { key: "german", icon: "languages", link: "" },
+  { key: "chinese", icon: "languages", link: "" },
+  { key: "history", icon: "landmark", link: "" },
+  { key: "geography", icon: "globe", link: "" },
 ];

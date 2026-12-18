@@ -140,7 +140,7 @@ export default function Header({ c }) {
 
         {/* 3-qator: asosiy menyu (kompyuterda) */}
         <nav className="hidden border-t border-white/15 lg:block" aria-label={t.ui.mainMenu}>
-          <ul className={`flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:mx-auto min-[1280px]:w-[84%] min-[1400px]:w-[72%] xl:px-7`}>
+          <ul className={`flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:mx-auto min-[1400px]:w-[90%] min-[1700px]:w-[75%] xl:px-7`}>
             {nav.filter((n) => !n.hidden).map((item) => {
               const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
               // Faqat shu boʻlimlarda ochiladigan ichki menyu bor
@@ -149,7 +149,7 @@ export default function Header({ c }) {
                 <li key={item.key} className="group/item relative">
                   <Link
                     href={item.href}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 font-semibold transition hover:bg-white/8 ${lang === "zh" ? "text-base tracking-wide" : "text-sm xl:text-base"} hover:text-white ${
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-semibold xl:px-3 transition hover:bg-white/8 ${lang === "zh" ? "text-base tracking-wide" : "text-sm xl:text-base"} hover:text-white ${
                       active ? "text-white" : "text-white/95"
                     }`}
                   >

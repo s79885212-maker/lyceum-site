@@ -31,6 +31,7 @@ const zh = {
     news: "新闻",
     achievements: "成绩荣誉",
     departments: "教研室",
+    online: "在线学习",
     gallery: "图片展示",
     contacts: "联系我们",
     director: "校长",
@@ -214,6 +215,11 @@ const zh = {
     departments: {
       lead: "学校设有 3 个教研室。",
       text: "教研室主任、教师和科目信息即将发布。",
+    },
+    online: {
+      lead: "各科视频课程和学习资料发布在 Telegram 频道。请选择科目。",
+      soon: "即将上线",
+      open: "在 Telegram 中打开",
     },
     gallery: {
       lead: "学校教学楼、教室和宿舍图片。",

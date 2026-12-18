@@ -32,6 +32,7 @@ const en = {
     news: "News",
     achievements: "Achievements",
     departments: "Departments",
+    online: "Online learning",
     gallery: "Gallery",
     contacts: "Contacts",
     director: "Director",
@@ -218,6 +219,11 @@ const en = {
     departments: {
       lead: "The lyceum has 3 departments.",
       text: "Information about heads of department, teachers and subjects is coming soon.",
+    },
+    online: {
+      lead: "Video lessons and materials for each subject are on Telegram channels. Choose a subject.",
+      soon: "Coming soon",
+      open: "Open in Telegram",
     },
     gallery: {
       lead: "The lyceum building, classrooms and dormitory in photos.",

@@ -32,6 +32,7 @@ const uz = {
     news: "Yangiliklar",
     achievements: "Yutuqlar",
     departments: "Kafedralar",
+    online: "Onlayn taʼlim",
     gallery: "Galereya",
     contacts: "Aloqa",
     director: "Direktor",
@@ -219,6 +220,11 @@ const uz = {
     departments: {
       lead: "Litseyda 3 ta kafedra faoliyat yuritadi.",
       text: "Kafedra mudiri, oʻqituvchilar va fanlar haqida maʼlumot tez orada qoʻshiladi.",
+    },
+    online: {
+      lead: "Har bir fan boʻyicha video darslar va materiallar Telegram kanallarida. Fanni tanlang.",
+      soon: "Tez orada",
+      open: "Telegramda ochish",
     },
     gallery: {
       lead: "Litsey binosi, oʻquv xonalari va yotoqxona suratlarda.",
