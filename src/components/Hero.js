@@ -218,22 +218,35 @@ export default function Hero({ c }) {
       <Orbit heroResults={heroResults} />
 
       <div className="relative z-20 flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-10">
+        {/* Litsey muhri — sayt tiliga mos variant (public/logos/logo-<til>.png) */}
+        <div className="fade-up relative mb-7 h-36 w-36 sm:h-44 sm:w-44 xl:h-56 xl:w-56">
+          <span className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.4),transparent)] blur-2xl" aria-hidden="true" />
+          <Image
+            src={`/logos/logo-${c.lang}.png`}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1280px) 224px, (min-width: 640px) 176px, 144px"
+            className="rounded-full object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20"
+          />
+        </div>
         <p className="fade-up font-mono text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-xs">
           {h.kicker}
         </p>
 
-        {/* Sarlavha oʻrnida — sayt tiliga mos litsey muhri (public/logos/logo-<til>.png).
-            Muhr rasmining matni (alt) sarlavha boʻlib xizmat qiladi — qidiruv tizimlari va ekran oʻquvchilari uchun. */}
-        <h1 className="fade-up relative mt-7 h-64 w-64 sm:h-80 sm:w-80 xl:h-[400px] xl:w-[400px]" style={{ animationDelay: "80ms" }}>
-          <span className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.4),transparent)] blur-2xl" aria-hidden="true" />
-          <Image
-            src={`/logos/logo-${c.lang}.png`}
-            alt={t.site.fullName}
-            fill
-            priority
-            sizes="(min-width: 1280px) 400px, (min-width: 640px) 320px, 256px"
-            className="rounded-full object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20"
-          />
+        <h1
+          className="fade-up mt-6 font-display text-[clamp(32px,6vw,104px)] font-extrabold leading-[0.98] tracking-[-0.035em]"
+          style={{ animationDelay: "80ms" }}
+        >
+          {t.site.heroLines.map((line, i, all) =>
+            i === all.length - 1 ? (
+              <span key={line} className="brand-text block pb-[0.08em]">{line}</span>
+            ) : (
+              <span key={line} className="block bg-gradient-to-b from-white via-white to-white/80 bg-clip-text text-transparent">
+                {line}
+              </span>
+            ),
+          )}
         </h1>
 
         <p
