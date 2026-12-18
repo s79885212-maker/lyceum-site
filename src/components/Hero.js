@@ -218,18 +218,6 @@ export default function Hero({ c }) {
       <Orbit heroResults={heroResults} />
 
       <div className="relative z-20 flex min-h-[calc(100svh-72px)] w-full flex-col items-center justify-center px-4 py-20 text-center md:min-h-[820px] lg:px-10">
-        {/* Litsey muhri — sayt tiliga mos variant (public/logos/logo-<til>.png) */}
-        <div className="fade-up relative mb-7 h-36 w-36 sm:h-44 sm:w-44 xl:h-56 xl:w-56">
-          <span className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.4),transparent)] blur-2xl" aria-hidden="true" />
-          <Image
-            src={`/logos/logo-${c.lang}.png`}
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1280px) 224px, (min-width: 640px) 176px, 144px"
-            className="rounded-full object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20"
-          />
-        </div>
         <p className="fade-up font-mono text-[11px] uppercase tracking-[0.28em] text-white/55 sm:text-xs">
           {h.kicker}
         </p>
