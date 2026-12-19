@@ -599,7 +599,7 @@ export function OnlineSubjects({ c }) {
           return (
             <li key={s.key}>
               {s.link ? (
-                <a href={s.link} className={`group ${cls} transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue`}>
+                <a href={s.link} target="_blank" rel="noopener noreferrer" className={`group ${cls} transition hover:border-brand-blue/30 hover:shadow-lg hover:shadow-navy-900/5 focus-visible:outline-2 focus-visible:outline-brand-blue`}>
                   {body}
                 </a>
               ) : (
