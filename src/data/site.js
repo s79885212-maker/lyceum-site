@@ -319,7 +319,7 @@ export const onlineSubjects = [
   { key: "physics", icon: "atom", link: "" },
   { key: "chemistry", icon: "flask", link: "" },
   { key: "biology", icon: "dna", link: "" },
-  { key: "it", icon: "monitor", link: "" },
+  { key: "it", icon: "monitor", link: "https://t.me/inforsamisial" },
   { key: "uzbek", icon: "book", link: "" },
   { key: "russian", icon: "book", link: "" },
   { key: "english", icon: "languages", link: "" },
