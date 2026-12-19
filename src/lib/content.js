@@ -12,6 +12,7 @@
 //   achievements          — raqamlar: { years: [["2024", 40]], medals: [{ value, label: { uz } }] }
 //   site.gallery, site.sportPhotos — albomlar: [{ src, cat, w, h }]
 //   admission             — yoʻnalishlar va qabul: src/lib/admission.js
+//   home.<boʻlim>         — bosh sahifa va litsey haqida: hero, stats, ticker, about, life, staff (maydonlari: src/lib/admin/sections.js)
 //   quality               — taʼlim sifati: { items: [{ uz: { title, text }, ... }] }
 //   online                — onlayn taʼlim: { links: { <fan>: "https://t.me/..." } }
 import { cacheLife, cacheTag } from "next/cache";
@@ -147,6 +148,31 @@ const admissionDefaults = {
 };
 export const buildAdmission = (overrides) => overrides.admission ?? admissionDefaults;
 
+// ---------- Bosh sahifa va litsey haqida ----------
+const heroColors = ["blue", "green", "indigo", "teal", "sky", "emerald"];
+const homeDefaults = {
+  hero: {
+    kicker: perLang((t) => t.hero.kicker),
+    text: perLang((t) => t.hero.text),
+    items: siteDefaults.heroResults.map(({ value, icon, photo }, i) => ({ value, icon, photo, label: perLang((t) => t.results[i]) })),
+  },
+  stats: { items: siteDefaults.stats.map((s, i) => ({ ...s, label: perLang((t) => t.stats[i]) })) },
+  ticker: { items: [] },
+  about: {
+    lead: perLang((t) => t.pages.about.lead),
+    text: perLang((t) => t.about.text),
+    items: uz.about.points.map((_, i) => ({ title: perLang((t) => t.about.points[i].title), text: perLang((t) => t.about.points[i].text) })),
+  },
+  life: {
+    items: siteDefaults.life.map((photo, i) => ({ photo, tag: perLang((t) => t.life.items[i].tag), title: perLang((t) => t.life.items[i].title), text: perLang((t) => t.life.items[i].text) })),
+  },
+  staff: {
+    text: perLang((t) => t.staff.text),
+    items: siteDefaults.staff.map((value, i) => ({ value, label: perLang((t) => t.staff.items[i].label), note: perLang((t) => t.staff.items[i].note) })),
+  },
+};
+export const buildHome = (overrides) => merge(homeDefaults, overrides, "home.");
+
 // ---------- Rahbariyat ----------
 const leaderDefaults = Object.fromEntries(
   siteDefaults.menu
@@ -189,6 +215,11 @@ export function buildSiteData(overrides) {
   const data = merge(siteDefaults, overrides, "site.");
   data.leaders = buildLeaders(overrides).map(({ key, id, photo, phone, days, hours }) => ({ key, id, photo, phone, days, hours }));
   data.menu = data.menu.map((m) => (m.key === "leadership" ? { ...m, children: data.leaders.map(({ key, id }) => ({ key, id })) } : m));
+  const home = buildHome(overrides);
+  data.heroResults = home.hero.items.map(({ value, icon, photo }, i) => ({ value, icon, color: heroColors[i % heroColors.length], photo }));
+  data.stats = home.stats.items.map(({ value, suffix }) => ({ value, suffix }));
+  data.life = home.life.items.map((x) => x.photo);
+  data.staff = home.staff.items.map((x) => x.value);
   data.directions = buildAdmission(overrides).directions.map(({ icon, places, ru }) => ({ icon, places, ru }));
   data.certificates = buildCertificates(overrides).map(({ id, photo, w, h, scores }) => ({ id, photo, w, h, scores }));
   const edited = new Map(entries(overrides, "news."));
@@ -233,8 +264,19 @@ export function buildTexts(lang, overrides) {
   const leaders = buildLeaders(overrides);
   t.menu = { ...t.menu, ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
   t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
-  const { items, summary, lead, facts, perks, announcements } = admissionTexts(buildAdmission(overrides), lang);
-  t.announcements = announcements;
+  const { items, summary, lead, facts, perks, announcements, meta } = admissionTexts(buildAdmission(overrides), lang);
+  const home = buildHome(overrides);
+  const own = (v) => v?.[lang] || v?.uz || "";
+  const ownItems = (items, ...names) => items.map((x) => Object.fromEntries(names.map((name) => [name, own(x[name])])));
+  t.meta = { ...t.meta, description: t.meta.description + meta };
+  t.announcements = [...home.ticker.items.map((x) => own(x.text)), ...announcements];
+  t.hero = { ...t.hero, kicker: own(home.hero.kicker), text: own(home.hero.text) };
+  t.results = home.hero.items.map((x) => own(x.label));
+  t.stats = home.stats.items.map((x) => own(x.label));
+  t.about = { ...t.about, text: own(home.about.text), points: ownItems(home.about.items, "title", "text") };
+  t.pages.about = { ...t.pages.about, lead: own(home.about.lead) };
+  t.life = { ...t.life, items: ownItems(home.life.items, "tag", "title", "text") };
+  t.staff = { ...t.staff, text: own(home.staff.text), items: ownItems(home.staff.items, "label", "note") };
   t.directions = { ...t.directions, items, summary };
   t.pages.education = { ...t.pages.education, admission: { ...t.pages.education.admission, lead, facts, perks } };
   const { years, medals } = buildAchievements(overrides);

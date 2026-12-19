@@ -16,6 +16,7 @@ const phrases = {
     lead: (y) => `${y} oʻquv yiliga qabul eʼlon qilinadi`,
     closed: "Keyingi oʻquv yiliga qabul muddati keyinroq eʼlon qilinadi",
     news: (a, b) => `Qabul ${a}dan ${b}gacha davom etadi`,
+    meta: (y, a, b) => ` ${y} oʻquv yiliga qabul: ${a}dan ${b}gacha.`,
     study: (s) => `Oʻqish muddati — ${s}`,
     total: (n) => `Jami qabul — ${n} oʻrin`,
     period: (r) => `Qabul: ${r}`,
@@ -29,6 +30,7 @@ const phrases = {
     lead: (y) => `Объявлен приём на ${y} учебный год`,
     closed: "Сроки приёма на следующий учебный год будут объявлены позже",
     news: (a, b) => `Приём документов — с ${a} по ${b}`,
+    meta: (y, a, b) => ` Приём на ${y} учебный год: с ${a} по ${b}.`,
     study: (s) => `Срок обучения — ${s}`,
     total: (n) => `Всего мест — ${n}`,
     period: (r) => `Приём: ${r}`,
@@ -42,6 +44,7 @@ const phrases = {
     lead: (y) => `Admission for the ${y} academic year is announced`,
     closed: "Admission dates for the next academic year will be announced later",
     news: (a, b) => `Applications are accepted from ${a} to ${b}`,
+    meta: (y, a, b) => ` Admission for ${y}: ${a} – ${b}.`,
     study: (s) => `Study period — ${s}`,
     total: (n) => `Total intake — ${n} places`,
     period: (r) => `Admission: ${r}`,
@@ -55,6 +58,7 @@ const phrases = {
     lead: (y) => `${y} 学年招生已开始`,
     closed: "下一学年的招生时间将另行公布",
     news: (a, b) => `报名时间：${a}至 ${b}`,
+    meta: (y, a, b) => `${y} 学年招生：${a}至 ${b}。`,
     study: (s) => `学制 ${s}`,
     studyDash: (s) => `学制 — ${s}`,
     total: (n) => `总招生名额 — ${n} 个`,
@@ -74,7 +78,8 @@ export function admissionTexts(x, lang) {
   const start = Number(x.to.slice(0, 4));
   const study = p.years(x.years);
   const total = x.directions.reduce((n, d) => n + d.places, 0);
-  const lead = x.open ? p.lead(`${start}–${start + 1}`) : p.closed;
+  const year = `${start}–${start + 1}`;
+  const lead = x.open ? p.lead(year) : p.closed;
   const perks = x.perks.map(own);
   return {
     items: x.directions.map((d) => ({
@@ -86,6 +91,8 @@ export function admissionTexts(x, lang) {
     lead: lead + (lang === "zh" ? "。" : "."),
     facts: [...(x.open ? [[p.facts[0], range]] : []), [p.facts[1], study], [p.facts[2], String(total)]],
     perks,
+    // Qidiruv tizimlari uchun tavsifning oxirgi gapi
+    meta: x.open ? p.meta(year, from, to) : "",
     // Bosh sahifadagi yuguruvchi eʼlonlar
     announcements: [lead, ...(x.open ? [p.news(from, to)] : []), ...perks, p.study(study)],
   };

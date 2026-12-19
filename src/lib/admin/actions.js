@@ -12,6 +12,7 @@ import uz from "@/i18n/uz";
 import { checkLogin, clearAttempts, endSession, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
 import { readContent, saveContent } from "./store";
 import { isOwnPhoto } from "./photos";
+import { homeSections, isLang } from "./sections";
 
 const BLOCKED = "Juda koʻp urinish. 15 daqiqadan keyin qayta urinib koʻring.";
 // Yozilgan matn yoʻqolmasligi uchun boshqa sahifaga oʻtkazmaymiz, faqat xabar beramiz
@@ -490,4 +491,50 @@ export async function saveAdmission(input) {
   }
   if (new Set(directions.map((d) => d.title.uz)).size !== directions.length) return { error: "Ikkita yoʻnalishning nomi bir xil." };
   return store("admission", { open: input.open === true, from: input.from, to: input.to, years, perks, directions }, input.version, user);
+}
+
+// ---------- Bosh sahifa boʻlimlari ----------
+// Maydonlarni tavsif boʻyicha tekshiradi: { data } yoki { error }. where — xatoda koʻrsatiladigan joy
+function parseFields(fields, input, where) {
+  const data = {};
+  for (const [name, type, label, { max, optional, options } = {}] of fields) {
+    const value = input?.[name];
+    const fail = (text) => ({ error: `${where}${label}: ${text}` });
+    if (isLang(type)) {
+      data[name] = Object.fromEntries(Object.entries(parseLangs(value, max)).map(([l, v]) => [l, v.replace(/\s+/g, " ")]));
+      if (!data[name].uz && !optional) return fail("oʻzbekcha yozing.");
+    } else if (type === "number") {
+      data[name] = whole(value, max);
+      if (data[name] === null) return fail("butun son yozing.");
+    } else if (type === "plain") {
+      data[name] = str(value, max);
+      if (!data[name] && !optional) return fail("toʻldiring.");
+    } else if (type === "select") {
+      if (!options.some(([key]) => key === value)) return fail("roʻyxatdan tanlang.");
+      data[name] = value;
+    } else if (type === "photo") {
+      data[name] = value || null;
+      if (data[name] ? !isOwnPhoto(value) : !optional) return fail("suratni yuklang.");
+    }
+  }
+  return { data };
+}
+
+// input: { section, version, data: { ...maydonlar, items: [...] } }
+export async function saveHomeSection(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  if (typeof input?.section !== "string" || !Object.hasOwn(homeSections, input.section)) return { error: "Maʼlumot notoʻgʻri." };
+  const { fields, items } = homeSections[input.section];
+  const top = parseFields(fields, input.data, "");
+  if (top.error) return top;
+  const list = Array.isArray(input.data?.items) ? input.data.items : [];
+  if (list.length < items.min || list.length > items.max) return { error: `Qatorlar soni ${items.min} dan ${items.max} tagacha boʻlsin.` };
+  const parsed = [];
+  for (const [i, x] of list.entries()) {
+    const { data, error } = parseFields(items.fields, x, `${i + 1}-${items.name}. `);
+    if (error) return { error };
+    parsed.push(data);
+  }
+  return store(`home.${input.section}`, { ...top.data, items: parsed }, input.version, user);
 }

@@ -127,7 +127,7 @@ function Orbit({ heroResults }) {
     <div ref={wrapRef} className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
       {heroResults.map((item, i) => (
         <div
-          key={item.value}
+          key={i}
           ref={(el) => (itemRefs.current[i] = el)}
           className="pointer-events-auto absolute left-0 top-0 transition-[filter] will-change-transform hover:brightness-110"
         >
@@ -157,7 +157,7 @@ function MiniOrbit({ heroResults, label, lang }) {
         <Image src={`/logos/logo-${lang}.png`} alt="" fill sizes="110px" className="object-cover" />
       </span>
       {heroResults.map((item, i) => (
-        <div key={item.value} ref={(el) => (itemRefs.current[i] = el)} className="absolute left-0 top-0 will-change-transform" aria-hidden="true">
+        <div key={i} ref={(el) => (itemRefs.current[i] = el)} className="absolute left-0 top-0 will-change-transform" aria-hidden="true">
           <ResultCard item={item} small />
         </div>
       ))}

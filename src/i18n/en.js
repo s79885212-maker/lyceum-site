@@ -3,7 +3,7 @@ const en = {
   meta: {
     title: "Academic Lyceum of Samarkand Institute of Economics and Service",
     description:
-      "Official website of the Academic Lyceum of Samarkand Institute of Economics and Service. Admission for 2026–2027: June 10 – July 10.",
+      "Official website of the Academic Lyceum of Samarkand Institute of Economics and Service.",
   },
   site: {
     name: "Academic Lyceum of Samarkand Institute of Economics and Service",

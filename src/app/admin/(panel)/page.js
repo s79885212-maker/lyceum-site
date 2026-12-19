@@ -11,6 +11,7 @@ export default async function AdminHome() {
   const data = buildSiteData(overrides);
   const filled = overrides.quality?.items.filter((x) => x.uz.text).length ?? 0;
   const rows = [
+    ["/admin/bosh-sahifa", "Bosh sahifa", "Matnlar, raqamlar, suratlar va “Litsey haqida”"],
     ["/admin/yangiliklar", "Yangiliklar", `${data.news.filter((n) => !n.olympiad).length} ta yangilik saytda`],
     ["/admin/qabul", "Yoʻnalishlar va qabul", `${data.directions.length} ta yoʻnalish, ${data.directions.reduce((n, d) => n + d.places, 0)} oʻrin`],
     ["/admin/bitiruvchilar", "Bitiruvchilar", data.graduates.length ? `${data.graduates.length} nafar bitiruvchi` : "Roʻyxat hali boʻsh"],

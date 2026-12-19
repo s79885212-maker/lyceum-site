@@ -3,7 +3,7 @@ const uz = {
   meta: {
     title: "Samarqand iqtisodiyot va servis instituti akademik litseyi",
     description:
-      "Samarqand iqtisodiyot va servis instituti akademik litseyining rasmiy veb-sayti. 2026–2027 oʻquv yiliga qabul: 10-iyundan 10-iyulgacha.",
+      "Samarqand iqtisodiyot va servis instituti akademik litseyining rasmiy veb-sayti.",
   },
   site: {
     name: "Samarqand iqtisodiyot va servis instituti akademik litseyi",
