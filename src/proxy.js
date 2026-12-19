@@ -25,6 +25,6 @@ export function proxy(request) {
 }
 
 export const config = {
-  // _next, api va fayllarni (favicon.ico, rasm va h.k.) oʻtkazib yuboradi
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // _next, api, admin va fayllarni (favicon.ico, rasm va h.k.) oʻtkazib yuboradi
+  matcher: ["/((?!_next|api|admin(?:/|$)|.*\\..*).*)"],
 };

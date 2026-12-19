@@ -21,3 +21,29 @@ create table if not exists content_history (
 );
 
 create index if not exists content_history_key_idx on content_history (key, id desc);
+
+-- Admin panel foydalanuvchilari. Parolning oʻzi saqlanmaydi, faqat uning xeshi (scrypt)
+create table if not exists admin_users (
+  id bigint generated always as identity primary key,
+  login text not null unique,
+  name text not null,
+  password_hash text not null,
+  role text not null default 'admin',
+  created_at timestamptz not null default now()
+);
+
+-- Kirish seanslari: brauzerdagi kalitning faqat xeshi saqlanadi
+create table if not exists admin_sessions (
+  token_hash text primary key,
+  user_id bigint not null references admin_users (id) on delete cascade,
+  expires_at timestamptz not null
+);
+
+-- Xato parol urinishlari (parolni tanlab topishdan himoya)
+create table if not exists admin_attempts (
+  id bigint generated always as identity primary key,
+  bucket text not null,
+  at timestamptz not null default now()
+);
+
+create index if not exists admin_attempts_idx on admin_attempts (bucket, at);

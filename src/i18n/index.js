@@ -56,6 +56,7 @@ export async function getContent(lang) {
       name: t.pages.achievements.certificates.names[i],
       scores: x.scores.map((sc) => ({ ...sc, label: t.pages.achievements.certificates.exams[sc.exam] ?? sc.exam })),
     })),
+    graduates: data.graduates.map((g) => ({ id: g.id, name: g.name, year: g.year, uni: g.uni[lang] || g.uni.uz })),
     gallery: data.gallery,
     galleryCats: data.galleryCats.map((key) => ({ key, label: t.pages.gallery.cats[key] })),
     staff: data.staff.map((value, i) => ({ value, ...t.staff.items[i] })),

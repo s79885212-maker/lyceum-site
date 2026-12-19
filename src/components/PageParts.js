@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { SectionHead } from "./Sections";
 import Gallery from "./Gallery";
+import { NewsCard } from "./News";
 import { getSiteData, getStaff } from "@/lib/content";
 import { TelegramIcon } from "./BrandIcons";
 
@@ -230,6 +231,7 @@ export function Admission({ c, bare }) {
 // ---------- Taʼlim jarayoni: Bitiruvchilar ----------
 export function Graduates({ c, bare }) {
   const g = c.t.pages.education.graduates;
+  const years = [...new Set(c.graduates.map((x) => x.year))];
   const ch = childOf(c, "education").find((x) => x.key === "graduates");
   return (
     <Block id={ch.id}>
@@ -244,6 +246,21 @@ export function Graduates({ c, bare }) {
           <p className="text-xl leading-relaxed">{g.lead}</p>
         </div>
       </div>
+      {years.map((year) => (
+        <div key={year} className="mt-12">
+          <h3 className="font-display text-2xl font-bold tracking-tight">{g.admitted.replace("{year}", year)}</h3>
+          <ul className="mt-5 grid gap-x-10 border-t border-navy-900/10 md:grid-cols-2 xl:grid-cols-3">
+            {c.graduates
+              .filter((x) => x.year === year)
+              .map((x) => (
+                <li key={x.id} className="border-b border-navy-900/10 py-4">
+                  <p className="text-lg font-bold leading-snug">{x.name}</p>
+                  <p className="mt-1 text-muted">{x.uni}</p>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
     </Block>
   );
 }
@@ -261,9 +278,10 @@ export function Quality({ c, bare }) {
         {q.items.map((title, i) => {
           const Icon = icons[i];
           return (
-            <li key={title} className="flex flex-col rounded-3xl border border-navy-900/10 bg-white p-6">
+            <li key={i} className="flex flex-col rounded-3xl border border-navy-900/10 bg-white p-6">
               <Icon className="h-9 w-9 text-brand-blue" strokeWidth={1.5} />
               <p className="mt-5 font-display text-xl font-bold">{title}</p>
+              {q.texts?.[i] && <p className="mt-3 whitespace-pre-line leading-relaxed text-muted">{q.texts[i]}</p>}
             </li>
           );
         })}
@@ -385,6 +403,7 @@ export async function SportSection({ c, bare }) {
   const { sportCats, sportPhotos } = await getSiteData();
   const p = c.t.pages.achievements;
   const sport = achievementsPart(c, "sport");
+  const sportNews = c.news.filter((n) => n.sport);
   return (
     <Block id={sport.id}>
       {!bare && <SectionHead num="03" kicker={c.t.menu.achievements} title={sport.label} />}
@@ -409,6 +428,18 @@ export async function SportSection({ c, bare }) {
           </ul>
         </div>
       </div>
+      {sportNews.length > 0 && (
+        <div className="mt-14">
+          <h3 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">{p.sportNews}</h3>
+          <ul className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {sportNews.map((n) => (
+              <li key={n.slug}>
+                <NewsCard n={n} read={c.t.pages.news.read} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="mt-14">
         <h3 className="font-display text-2xl font-bold text-navy-900 sm:text-3xl">{p.sportPhotos}</h3>
         <div className="mt-6">

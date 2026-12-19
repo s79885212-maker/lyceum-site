@@ -183,6 +183,7 @@ const en = {
       },
       graduates: {
         lead: "On average, 92% of our graduates go on to university.",
+        admitted: "Admitted in {year}",
         stat: "University admission (avg.)",
       },
       quality: {
@@ -196,6 +197,7 @@ const en = {
       olympiads: "Winners of national olympiad rounds and top-performing students are awarded the “Pride of Our Lyceum” and “Rector's Scholarship”.",
       years: [["2022", "45 students"], ["2023", "40 students"], ["2024", "40 students"]],
       sport: "Over the last 3 years:",
+      sportNews: "Sports news",
       sportPhotos: "Photos from competitions",
       sportCats: { football: "Football", volleyball: "Volleyball", tennis: "Table tennis", chess: "Chess and draughts", combat: "Martial arts", archery: "Archery" },
       medals: [

@@ -3,6 +3,37 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight } from "lucide-react";
 import NewsPhotos from "./NewsPhotos";
 
+// Roʻyxatdagi bitta yangilik
+export function NewsCard({ n, read }) {
+  return (
+    <Link
+      href={n.href}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-paper transition hover:border-brand-blue/40 hover:shadow-xl hover:shadow-navy-900/10"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden bg-navy-900">
+        <Image
+          src={n.photos[0].src}
+          alt={n.title}
+          fill
+          sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover object-[50%_35%] transition duration-500 group-hover:scale-[1.03]"
+        />
+        <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-900">{n.tag}</span>
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <time dateTime={n.date} className="flex items-center gap-2 text-sm text-muted">
+          <CalendarDays className="h-4 w-4" /> {n.dateLabel}
+        </time>
+        <h3 className="mt-3 text-xl font-bold leading-snug">{n.title}</h3>
+        <p className="mt-3 line-clamp-3 leading-relaxed text-muted">{n.text[0]}</p>
+        <span className="mt-auto flex items-center gap-1.5 pt-5 font-semibold text-brand-blue">
+          {read} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
 // Yangiliklar roʻyxati: har bir yangilik — rasm, sana, sarlavha va qisqa matn
 export function NewsList({ c }) {
   const { t, news } = c;
@@ -14,31 +45,7 @@ export function NewsList({ c }) {
         <ul className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {news.map((n) => (
             <li key={n.slug}>
-              <Link
-                href={n.href}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-paper transition hover:border-brand-blue/40 hover:shadow-xl hover:shadow-navy-900/10"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-navy-900">
-                  <Image
-                    src={n.photos[0].src}
-                    alt={n.title}
-                    fill
-                    sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover object-[50%_35%] transition duration-500 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-xs font-semibold text-navy-900">{n.tag}</span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <time dateTime={n.date} className="flex items-center gap-2 text-sm text-muted">
-                    <CalendarDays className="h-4 w-4" /> {n.dateLabel}
-                  </time>
-                  <h3 className="mt-3 text-xl font-bold leading-snug">{n.title}</h3>
-                  <p className="mt-3 line-clamp-3 leading-relaxed text-muted">{n.text[0]}</p>
-                  <span className="mt-auto flex items-center gap-1.5 pt-5 font-semibold text-brand-blue">
-                    {t.pages.news.read} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                  </span>
-                </div>
-              </Link>
+              <NewsCard n={n} read={t.pages.news.read} />
             </li>
           ))}
         </ul>
@@ -75,8 +82,8 @@ export function NewsArticle({ c, item, parent }) {
 
       <article className="bg-white py-12 lg:py-16">
         <div className="mx-auto w-full max-w-4xl space-y-5 px-4 text-lg leading-relaxed text-ink/85">
-          {item.text.map((p) => (
-            <p key={p.slice(0, 40)}>{p}</p>
+          {item.text.map((p, i) => (
+            <p key={i}>{p}</p>
           ))}
         </div>
         {item.photos.length > 1 ? (

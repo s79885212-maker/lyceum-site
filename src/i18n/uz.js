@@ -184,6 +184,7 @@ const uz = {
       },
       graduates: {
         lead: "Bitiruvchilarimizning oʻrtacha 92 foizi oliy taʼlim muassasalariga oʻqishga kiradi.",
+        admitted: "{year}-yilda oʻqishga kirganlar",
         stat: "OTMga kirish (oʻrtacha)",
       },
       quality: {
@@ -197,6 +198,7 @@ const uz = {
       olympiads: "Fan olimpiadalari Respublika bosqichi gʻoliblari va eng yuqori oʻzlashtirish koʻrsatkichiga erishgan oʻquvchilar “Akademik litseyimiz iftixori” va “Rektor stipendiyasi” bilan taqdirlanadi.",
       years: [["2022", "45 nafar"], ["2023", "40 nafar"], ["2024", "40 nafar"]],
       sport: "Oxirgi 3 yil davomida:",
+      sportNews: "Sport yangiliklari",
       sportPhotos: "Musobaqalardan suratlar",
       sportCats: { football: "Futbol", volleyball: "Voleybol", tennis: "Stol tennisi", chess: "Shaxmat va shashka", combat: "Yakkakurash", archery: "Kamondan otish" },
       medals: [
