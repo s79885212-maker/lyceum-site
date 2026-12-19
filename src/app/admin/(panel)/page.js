@@ -21,6 +21,7 @@ export default async function AdminHome() {
     ["/admin/kafedralar", "Kafedralar", `${Object.values(buildStaff(overrides)).flat().length} nafar oʻqituvchi`],
     ["/admin/yutuqlar", "Yutuqlar", `${buildOlympiads(overrides).length} ta olimpiada, ${data.certificates.length} ta sertifikat`],
     ["/admin/galereya", "Galereya", `${data.gallery.length} ta surat`],
+    ["/admin/aloqa", "Aloqa va menyu", "Telefon, manzil, ijtimoiy tarmoqlar va menyu nomlari"],
   ];
   return (
     <>

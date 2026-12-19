@@ -226,9 +226,11 @@ export function Admission({ c, bare }) {
           <a href={`tel:${c.contacts.phone.replace(/[^\d+]/g, "")}`} className="mt-3 flex items-center gap-2 font-bold hover:underline">
             <Phone className="h-4 w-4" /> {c.contacts.phone}
           </a>
-          <a href={`https://t.me/${c.contacts.telegram.slice(1)}`} className="mt-2 flex items-center gap-2 font-bold hover:underline">
-            <TelegramIcon className="h-4 w-4" /> {c.contacts.telegram}
-          </a>
+          {c.contacts.telegram && (
+            <a href={`https://t.me/${c.contacts.telegram.slice(1)}`} className="mt-2 flex items-center gap-2 font-bold hover:underline">
+              <TelegramIcon className="h-4 w-4" /> {c.contacts.telegram}
+            </a>
+          )}
         </div>
       </div>
     </Block>

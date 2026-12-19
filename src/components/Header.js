@@ -246,7 +246,7 @@ export default function Header({ c }) {
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{t.ui.contacts}</p>
                 <ul className="mt-4 space-y-3 text-base font-semibold">
                   <li><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 shrink-0 text-brand-green" /> {site.phone}</a></li>
-                  <li className="flex items-center gap-3"><Printer className="h-4 w-4 shrink-0 text-brand-green" /> {t.ui.fax}: {site.fax}</li>
+                  {site.fax && <li className="flex items-center gap-3"><Printer className="h-4 w-4 shrink-0 text-brand-green" /> {t.ui.fax}: {site.fax}</li>}
                   <li><a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white"><Mail className="h-4 w-4 shrink-0 text-brand-green" /> {site.email}</a></li>
                   <li className="flex items-start gap-3"><MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-green" /> {t.site.address}</li>
                 </ul>

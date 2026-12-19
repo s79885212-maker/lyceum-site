@@ -12,7 +12,7 @@ import uz from "@/i18n/uz";
 import { checkLogin, clearAttempts, endSession, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
 import { readContent, saveContent } from "./store";
 import { isOwnPhoto } from "./photos";
-import { homeSections, isLang } from "./sections";
+import { allSections, isLang } from "./sections";
 
 const BLOCKED = "Juda koʻp urinish. 15 daqiqadan keyin qayta urinib koʻring.";
 // Yozilgan matn yoʻqolmasligi uchun boshqa sahifaga oʻtkazmaymiz, faqat xabar beramiz
@@ -493,11 +493,31 @@ export async function saveAdmission(input) {
   return store("admission", { open: input.open === true, from: input.from, to: input.to, years, perks, directions }, input.version, user);
 }
 
-// ---------- Bosh sahifa boʻlimlari ----------
+// ---------- Matnli boʻlimlar: bosh sahifa, aloqa, menyu ----------
+const EMAIL = /^[^\s@"<>?&]+@[^\s@"<>?&]+\.[a-z]{2,}$/i;
+
+// "edu.uz" -> "https://edu.uz"; faqat http(s) va (berilgan boʻlsa) ruxsat etilgan saytlar; notoʻgʻri boʻlsa — null
+function webLink(s, hosts) {
+  try {
+    const url = new URL(/^[a-z][a-z\d+.-]*:/i.test(s) ? s : `https://${s}`);
+    if (!/^https?:$/.test(url.protocol) || /\s/.test(s) || url.username || !/\.[a-z]{2,}$/i.test(url.hostname)) return null;
+    if (hosts && (url.pathname.length < 2 || !hosts.some((h) => url.hostname === h || url.hostname.endsWith(`.${h}`)))) return null;
+    return url.href.replace(/^([^/]+\/\/[^/]+)\/$/, "$1");
+  } catch {
+    return null;
+  }
+}
+
+// "https://t.me/nom", "nom" -> "@nom"
+const telegramName = (s) => {
+  const m = s.match(/^(?:(?:https?:\/\/)?t\.me\/|@)?(\w{4,32})\/?$/i);
+  return m ? `@${m[1]}` : null;
+};
+
 // Maydonlarni tavsif boʻyicha tekshiradi: { data } yoki { error }. where — xatoda koʻrsatiladigan joy
 function parseFields(fields, input, where) {
   const data = {};
-  for (const [name, type, label, { max, optional, options } = {}] of fields) {
+  for (const [name, type, label, { max, optional, options, hosts } = {}] of fields) {
     const value = input?.[name];
     const fail = (text) => ({ error: `${where}${label}: ${text}` });
     if (isLang(type)) {
@@ -509,6 +529,11 @@ function parseFields(fields, input, where) {
     } else if (type === "plain") {
       data[name] = str(value, max);
       if (!data[name] && !optional) return fail("toʻldiring.");
+    } else if (type === "phone" || type === "email" || type === "telegram" || type === "url") {
+      const s = str(value, max);
+      data[name] = !s ? "" : type === "url" ? webLink(s, hosts) : type === "telegram" ? telegramName(s) : (type === "phone" ? PHONE : EMAIL).test(s) ? s : null;
+      if (data[name] === null) return fail(type === "url" && hosts ? `havola notoʻgʻri. Namuna: https://${hosts[0]}/nomi` : "notoʻgʻri yozilgan.");
+      if (!s && !optional) return fail("toʻldiring.");
     } else if (type === "select") {
       if (!options.some(([key]) => key === value)) return fail("roʻyxatdan tanlang.");
       data[name] = value;
@@ -521,13 +546,14 @@ function parseFields(fields, input, where) {
 }
 
 // input: { section, version, data: { ...maydonlar, items: [...] } }
-export async function saveHomeSection(input) {
+export async function saveSection(input) {
   const user = await getUser();
   if (!user) return { error: EXPIRED };
-  if (typeof input?.section !== "string" || !Object.hasOwn(homeSections, input.section)) return { error: "Maʼlumot notoʻgʻri." };
-  const { fields, items } = homeSections[input.section];
+  if (typeof input?.section !== "string" || !Object.hasOwn(allSections, input.section)) return { error: "Maʼlumot notoʻgʻri." };
+  const { fields, items } = allSections[input.section];
   const top = parseFields(fields, input.data, "");
   if (top.error) return top;
+  if (!items) return store(`home.${input.section}`, top.data, input.version, user);
   const list = Array.isArray(input.data?.items) ? input.data.items : [];
   if (list.length < items.min || list.length > items.max) return { error: `Qatorlar soni ${items.min} dan ${items.max} tagacha boʻlsin.` };
   const parsed = [];

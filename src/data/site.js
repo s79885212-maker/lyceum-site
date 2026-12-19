@@ -11,12 +11,12 @@ export const contacts = {
 
 // Xarita: Samarqand sh., Amir Temur koʻchasi, 70.
 // Google Maps'da litsey alohida joy sifatida bor — nuqta aniq shu joyga tushishi uchun nomi bilan qidiramiz.
-const mapQuery = encodeURIComponent("Samarkand Academic lyceum under SIES, Samarkand");
-export const map = {
-  embed: `https://maps.google.com/maps?q=${mapQuery}&z=17&output=embed`,
-  google: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
-  yandex: `https://yandex.uz/maps/?text=${encodeURIComponent("Samarqand, Amir Temur ko'chasi 70")}`,
-};
+export const mapSearch = { google: "Samarkand Academic lyceum under SIES, Samarkand", yandex: "Samarqand, Amir Temur ko'chasi 70" };
+export const mapLinks = ({ google, yandex }) => ({
+  embed: `https://maps.google.com/maps?q=${encodeURIComponent(google)}&z=17&output=embed`,
+  google: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(google)}`,
+  yandex: `https://yandex.uz/maps/?text=${encodeURIComponent(yandex)}`,
+});
 
 // "" — yashiriladi; "#" — ikonka koʻrinadi, lekin hozircha havola yoʻq (keyin haqiqiy manzil qoʻyiladi)
 export const socials = {

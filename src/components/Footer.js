@@ -41,8 +41,8 @@ export default function Footer({ c }) {
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/40">{f.useful}</p>
           <ul className="mt-5 space-y-2.5">
-            {useful.map((u) => (
-              <li key={u.href}>
+            {useful.map((u, i) => (
+              <li key={i}>
                 <a href={u.href} target="_blank" rel="noreferrer" className="transition hover:text-white">{u.label}</a>
               </li>
             ))}
@@ -54,7 +54,7 @@ export default function Footer({ c }) {
           <ul className="mt-5 space-y-3">
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {t.site.address}</li>
             <li><a href={`tel:${contacts.phone.replace(/[^\d+]/g, "")}`} className="flex gap-3 transition hover:text-white"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.phone}</a></li>
-            <li className="flex gap-3"><Printer className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {t.ui.fax}: {contacts.fax}</li>
+            {contacts.fax && <li className="flex gap-3"><Printer className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {t.ui.fax}: {contacts.fax}</li>}
             <li><a href={`mailto:${contacts.email}`} className="flex gap-3 transition hover:text-white"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" /> {contacts.email}</a></li>
           </ul>
         </div>

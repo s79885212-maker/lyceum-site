@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, ClipboardCheck, GraduationCap, House, Images, KeyRound, LayoutDashboard, Newspaper, Send, Trophy, UserRound, UsersRound } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, GraduationCap, House, Images, KeyRound, LayoutDashboard, Newspaper, Phone, Send, Trophy, UserRound, UsersRound } from "lucide-react";
 
 const items = [
   ["/admin", "Boshqaruv", LayoutDashboard],
@@ -16,6 +16,7 @@ const items = [
   ["/admin/kafedralar", "Kafedralar", UsersRound],
   ["/admin/yutuqlar", "Yutuqlar", Trophy],
   ["/admin/galereya", "Galereya", Images],
+  ["/admin/aloqa", "Aloqa va menyu", Phone],
   ["/admin/parol", "Parol", KeyRound],
 ];
 

@@ -224,7 +224,7 @@ export function Contact({ c, num = "05" }) {
     { Icon: Printer, label: t.ui.fax, value: contacts.fax },
     { Icon: Mail, label: t.ui.email, value: contacts.email, href: `mailto:${contacts.email}` },
     { Icon: TelegramIcon, label: "Telegram", value: contacts.telegram, href: `https://t.me/${contacts.telegram.slice(1)}` },
-  ];
+  ].filter((r) => r.value);
   return (
     <section id="contacts" className="scroll-mt-28 bg-paper py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">

@@ -12,7 +12,7 @@
 //   achievements          — raqamlar: { years: [["2024", 40]], medals: [{ value, label: { uz } }] }
 //   site.gallery, site.sportPhotos — albomlar: [{ src, cat, w, h }]
 //   admission             — yoʻnalishlar va qabul: src/lib/admission.js
-//   home.<boʻlim>         — bosh sahifa va litsey haqida: hero, stats, ticker, about, life, staff (maydonlari: src/lib/admin/sections.js)
+//   home.<boʻlim>         — hero, stats, ticker, about, life, staff va contacts, menu, useful (maydonlari: src/lib/admin/sections.js)
 //   quality               — taʼlim sifati: { items: [{ uz: { title, text }, ... }] }
 //   online                — onlayn taʼlim: { links: { <fan>: "https://t.me/..." } }
 import { cacheLife, cacheTag } from "next/cache";
@@ -170,6 +170,23 @@ const homeDefaults = {
     text: perLang((t) => t.staff.text),
     items: siteDefaults.staff.map((value, i) => ({ value, label: perLang((t) => t.staff.items[i].label), note: perLang((t) => t.staff.items[i].note) })),
   },
+  contacts: {
+    ...siteDefaults.contacts,
+    address: perLang((t) => t.site.address),
+    lead: perLang((t) => t.pages.contacts.lead),
+    ...siteDefaults.mapSearch,
+    channel: siteDefaults.socials.telegram,
+    facebook: siteDefaults.socials.facebook,
+    instagram: siteDefaults.socials.instagram,
+    youtube: siteDefaults.socials.youtube,
+  },
+  // Rahbarlarning lavozimlari bu yerda emas: ular "leader." yozuvlarida
+  menu: Object.fromEntries(
+    siteDefaults.menu
+      .flatMap((m) => [m, ...(m.key === "leadership" ? [] : (m.children ?? []))])
+      .map(({ key }) => [key, perLang((t) => t.menu[key])]),
+  ),
+  useful: { items: siteDefaults.usefulHrefs.map((href, i) => ({ href, label: perLang((t) => t.footer.usefulLinks[i]) })) },
 };
 export const buildHome = (overrides) => merge(homeDefaults, overrides, "home.");
 
@@ -220,6 +237,11 @@ export function buildSiteData(overrides) {
   data.stats = home.stats.items.map(({ value, suffix }) => ({ value, suffix }));
   data.life = home.life.items.map((x) => x.photo);
   data.staff = home.staff.items.map((x) => x.value);
+  const { phone, fax, email, telegram, google, yandex, channel, facebook, instagram, youtube } = home.contacts;
+  data.contacts = { phone, fax, email, telegram };
+  data.map = siteDefaults.mapLinks({ google, yandex });
+  data.socials = { telegram: channel, facebook, instagram, youtube };
+  data.usefulHrefs = home.useful.items.map((x) => x.href);
   data.directions = buildAdmission(overrides).directions.map(({ icon, places, ru }) => ({ icon, places, ru }));
   data.certificates = buildCertificates(overrides).map(({ id, photo, w, h, scores }) => ({ id, photo, w, h, scores }));
   const edited = new Map(entries(overrides, "news."));
@@ -262,14 +284,17 @@ export function buildTexts(lang, overrides) {
     };
   }
   const leaders = buildLeaders(overrides);
-  t.menu = { ...t.menu, ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
-  t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
-  const { items, summary, lead, facts, perks, announcements, meta } = admissionTexts(buildAdmission(overrides), lang);
   const home = buildHome(overrides);
   const own = (v) => v?.[lang] || v?.uz || "";
+  t.menu = { ...t.menu, ...Object.fromEntries(Object.entries(home.menu).map(([key, v]) => [key, own(v)])), ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
+  t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
+  const { items, summary, lead, facts, perks, announcements, meta } = admissionTexts(buildAdmission(overrides), lang);
   const ownItems = (items, ...names) => items.map((x) => Object.fromEntries(names.map((name) => [name, own(x[name])])));
   t.meta = { ...t.meta, description: t.meta.description + meta };
   t.announcements = [...home.ticker.items.map((x) => own(x.text)), ...announcements];
+  t.site = { ...t.site, address: own(home.contacts.address) };
+  t.pages.contacts = { ...t.pages.contacts, lead: own(home.contacts.lead) };
+  t.footer = { ...t.footer, usefulLinks: home.useful.items.map((x) => own(x.label)) };
   t.hero = { ...t.hero, kicker: own(home.hero.kicker), text: own(home.hero.text) };
   t.results = home.hero.items.map((x) => own(x.label));
   t.stats = home.stats.items.map((x) => own(x.label));

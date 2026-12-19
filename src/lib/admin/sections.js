@@ -1,7 +1,8 @@
 // Matnli boʻlimlar tavsifi: admin formasi ham, saqlashdagi tekshiruv ham shundan tuziladi.
 // Maydon: [nomi, turi, yorligʻi, { max, optional, hint, options }]
+//   "phone", "email", "telegram" (@nom), "url" (opt.hosts — ruxsat etilgan saytlar) — tarjimasiz, shakli tekshiriladi
 //   "text" | "area" — 4 tilda; "number" — butun son; "plain" — tarjimasiz qisqa yozuv; "photo"; "select"
-// items — takrorlanadigan qatorlar: { name, add, min, max, hint, fields }
+// items (boʻlmasligi mumkin) — takrorlanadigan qatorlar: { name, add, min, max, hint, fields }
 const heroIcons = [["graduation", "Bitiruvchi qalpogʻi"], ["globe", "Yer shari"], ["award", "Nishon"], ["trophy", "Kubok"], ["medal", "Medal"], ["home", "Uy"]];
 
 export const homeSections = {
@@ -91,5 +92,70 @@ export const homeSections = {
     },
   },
 };
+
+const sub = (parent) => ({ max: 100, hint: `“${parent}” ichida` });
+const main = { max: 24 };
+
+export const contactSections = {
+  contacts: {
+    title: "Aloqa maʼlumotlari",
+    about: "Telefon, manzil, xarita va ijtimoiy tarmoqlar",
+    href: "/uz/aloqa",
+    fields: [
+      ["phone", "phone", "Telefon", { max: 25 }],
+      ["fax", "phone", "Faks", { max: 25, optional: true }],
+      ["email", "email", "E-mail", { max: 100 }],
+      ["telegram", "telegram", "Qabul uchun Telegram", { max: 100, optional: true, hint: "Masalan: @LITSEY_QABUL" }],
+      ["address", "text", "Manzil", { max: 200 }],
+      ["lead", "text", "“Aloqa” sahifasi sarlavhasi ostidagi gap", { max: 200 }],
+      ["google", "plain", "Google xaritadagi nomi", { max: 200, hint: "Xarita litseyni shu nom boʻyicha topadi. Manzil oʻzgarmasa, tegmang." }],
+      ["yandex", "plain", "Yandex xaritadagi manzil", { max: 200 }],
+      ["channel", "url", "Telegram kanal", { max: 300, optional: true, hosts: ["t.me", "telegram.me"] }],
+      ["facebook", "url", "Facebook", { max: 300, optional: true, hosts: ["facebook.com", "fb.com"] }],
+      ["instagram", "url", "Instagram", { max: 300, optional: true, hosts: ["instagram.com"] }],
+      ["youtube", "url", "YouTube", { max: 300, optional: true, hosts: ["youtube.com", "youtu.be"], hint: "Havolasi yozilmagan tarmoq saytda koʻrinmaydi." }],
+    ],
+  },
+  menu: {
+    title: "Menyu nomlari",
+    about: "Yuqori menyu va sahifalar sarlavhasi",
+    href: "/uz",
+    intro: "Asosiy nomlarni qisqa yozing: kompyuterda ular bitta qatorga sigʻishi kerak.",
+    fields: [
+      ["home", "text", "Bosh sahifa", main],
+      ["about", "text", "Litsey haqida", main],
+      ["leadership", "text", "Rahbariyat", main],
+      ["education", "text", "Taʼlim jarayoni", main],
+      ["directions", "text", "Taʼlim yoʻnalishlari", sub("Taʼlim jarayoni")],
+      ["admission", "text", "Qabul", sub("Taʼlim jarayoni")],
+      ["graduates", "text", "Bitiruvchilar", sub("Taʼlim jarayoni")],
+      ["quality", "text", "Taʼlim sifati", sub("Taʼlim jarayoni")],
+      ["news", "text", "Yangiliklar", main],
+      ["achievements", "text", "Yutuqlar", main],
+      ["olympiads", "text", "Fan olimpiadalari", sub("Yutuqlar")],
+      ["certificates", "text", "Xalqaro sertifikatlar", sub("Yutuqlar")],
+      ["sport", "text", "Sport musobaqalari", sub("Yutuqlar")],
+      ["departments", "text", "Kafedralar", main],
+      ["exact", "text", "Aniq va tabiiy fanlar kafedrasi", sub("Kafedralar")],
+      ["languages", "text", "Xorijiy tillar kafedrasi", sub("Kafedralar")],
+      ["humanities", "text", "Tillar va ijtimoiy-gumanitar fanlar kafedrasi", sub("Kafedralar")],
+      ["online", "text", "Onlayn taʼlim", main],
+      ["gallery", "text", "Galereya", main],
+      ["contacts", "text", "Aloqa", { ...main, hint: "Sahifa sarlavhasi, yuqori menyuda koʻrinmaydi." }],
+    ],
+  },
+  useful: {
+    title: "Foydali havolalar",
+    about: "Sayt pastidagi roʻyxat",
+    href: "/uz/aloqa",
+    fields: [],
+    items: {
+      name: "havola", add: "Havola qoʻshish", min: 1, max: 8,
+      fields: [["href", "url", "Sayt manzili", { max: 300, hint: "Masalan: https://edu.uz" }], ["label", "text", "Nomi", { max: 120 }]],
+    },
+  },
+};
+
+export const allSections = { ...homeSections, ...contactSections };
 
 export const isLang = (type) => type === "text" || type === "area";
