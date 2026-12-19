@@ -33,7 +33,7 @@ async function shrink(file) {
   }
 }
 
-async function upload(file) {
+export async function upload(file) {
   const { blob, w, h } = await shrink(file);
   let res;
   try {

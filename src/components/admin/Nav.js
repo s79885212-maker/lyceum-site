@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ClipboardCheck, GraduationCap, House, KeyRound, Newspaper, Send } from "lucide-react";
+import { ClipboardCheck, GraduationCap, House, KeyRound, Newspaper, Send, UserRound, UsersRound } from "lucide-react";
 
 const items = [
   ["/admin", "Bosh sahifa", House],
@@ -9,6 +9,8 @@ const items = [
   ["/admin/bitiruvchilar", "Bitiruvchilar", GraduationCap],
   ["/admin/talim-sifati", "Taʼlim sifati", ClipboardCheck],
   ["/admin/onlayn-talim", "Onlayn taʼlim", Send],
+  ["/admin/rahbariyat", "Rahbariyat", UserRound],
+  ["/admin/kafedralar", "Kafedralar", UsersRound],
   ["/admin/parol", "Parol", KeyRound],
 ];
 

@@ -25,11 +25,12 @@ import {
   Monitor,
   BookOpen,
   Globe,
+  UserRound,
 } from "lucide-react";
 import { SectionHead } from "./Sections";
 import Gallery from "./Gallery";
 import { NewsCard } from "./News";
-import { getSiteData, getStaff } from "@/lib/content";
+import { choiceLabel, getSiteData, getStaff } from "@/lib/content";
 import { TelegramIcon } from "./BrandIcons";
 
 // Sahifa sarlavhasi: yoʻl (breadcrumb), nom, qisqa matn va boʻlimlarga tezkor havolalar
@@ -99,13 +100,17 @@ export function Leadership({ c }) {
           >
             {/* Rasm */}
             <div className="relative w-[38%] shrink-0 bg-paper sm:w-[34%]">
-              <Image
-                src={m.photo}
-                alt={m.name.join(" ")}
-                fill
-                sizes="(min-width: 1280px) 260px, (min-width: 640px) 34vw, 38vw"
-                className="object-cover object-top"
-              />
+              {m.photo ? (
+                <Image
+                  src={m.photo}
+                  alt={m.name.join(" ")}
+                  fill
+                  sizes="(min-width: 1280px) 260px, (min-width: 640px) 34vw, 38vw"
+                  className="object-cover object-top"
+                />
+              ) : (
+                <UserRound aria-hidden="true" className="absolute inset-0 m-auto h-20 w-20 text-navy-900/20" strokeWidth={1.25} />
+              )}
             </div>
 
             {/* Maʼlumot */}
@@ -132,15 +137,17 @@ export function Leadership({ c }) {
                     </div>
                   </div>
                 )}
-                <div className="flex items-start gap-3">
-                  <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
-                  <div>
-                    <dt className="text-white/60">{p.reception}</dt>
-                    <dd className="font-semibold">
-                      {m.days.join(", ")} · {m.hours}
-                    </dd>
+                {m.days.length > 0 && (
+                  <div className="flex items-start gap-3">
+                    <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                    <div>
+                      <dt className="text-white/60">{p.reception}</dt>
+                      <dd className="font-semibold">
+                        {m.days.join(", ")}{m.hours && ` · ${m.hours}`}
+                      </dd>
+                    </div>
                   </div>
-                </div>
+                )}
               </dl>
             </div>
           </li>
@@ -533,7 +540,7 @@ export async function DepartmentStaff({ c, deptKey }) {
       </Block>
     );
   }
-  const groups = Object.groupBy(people, (p) => p.subject);
+  const groups = Object.groupBy(people, (p) => (typeof p.subject === "string" ? p.subject : p.subject.uz));
   const summary = [
     [st.teachers, people.length],
     [st.withCerts, people.filter((p) => p.certs.length > 0).length],
@@ -554,7 +561,7 @@ export async function DepartmentStaff({ c, deptKey }) {
         {Object.entries(groups).map(([subject, list]) => (
           <section key={subject} aria-labelledby={`fan-${subject}`}>
             <h2 id={`fan-${subject}`} className="flex items-baseline gap-3 border-b border-navy-900/10 pb-4 font-display text-2xl font-bold tracking-tight">
-              {st.subjects[subject]}
+              {choiceLabel(st.subjects, list[0].subject, c.lang)}
               <span className="font-mono text-sm font-normal text-muted">{list.length}</span>
             </h2>
             <div aria-hidden="true" className="hidden gap-x-8 border-b border-navy-900/10 py-3 text-sm font-semibold text-muted lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_9rem_8rem]">
@@ -565,15 +572,15 @@ export async function DepartmentStaff({ c, deptKey }) {
             </div>
             <ul className="divide-y divide-navy-900/10">
               {list.map((p) => (
-                <li key={p.name} className="grid gap-x-8 gap-y-2 py-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_9rem_8rem]">
+                <li key={p.id} className="grid gap-x-8 gap-y-2 py-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.3fr)_9rem_8rem]">
                   <div>
                     <p className="text-lg font-bold leading-snug">{p.name}</p>
                     {p.role && <p className="mt-1 font-semibold text-brand-green">{st.roles[p.role]}</p>}
                     <p className="mt-1 text-muted">{st.categories[p.category]}</p>
                   </div>
                   <div className="text-muted">
-                    <p>{st.edu[p.edu]}, {st.specs[p.spec]}</p>
-                    {p.degree && <p className="mt-1 font-semibold text-navy-900">{st.degrees[p.degree]}</p>}
+                    <p>{st.edu[p.edu]}, {choiceLabel(st.specs, p.spec, c.lang)}</p>
+                    {p.degree && <p className="mt-1 font-semibold text-navy-900">{choiceLabel(st.degrees, p.degree, c.lang)}</p>}
                   </div>
                   <p className="text-muted">
                     <span className="lg:hidden">{st.experience}: </span>

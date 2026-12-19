@@ -6,7 +6,8 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { query } from "@/lib/db";
 import { locales } from "@/i18n/locales";
-import { CONTENT_TAG, buildSiteData, newsTags } from "@/lib/content";
+import { CONTENT_TAG, buildLeaders, buildSiteData, buildStaff, deptKeys, newsTags } from "@/lib/content";
+import { staffText } from "@/i18n/staff";
 import { checkLogin, clearAttempts, endSession, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
 import { readContent, saveContent } from "./store";
 import { isOwnPhoto } from "./photos";
@@ -204,4 +205,110 @@ export async function saveOnline(input) {
   }
   const result = await store("online", { links }, input.version, user);
   return result.ok ? { ...result, links } : result;
+}
+
+// ---------- Rahbariyat ----------
+const NOT_FOUND = "Yozuv topilmadi. Roʻyxatga qaytib, sahifani yangilang.";
+const PHONE = /^[+\d][\d\s()-]{4,24}$/;
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+// input: { key?, version, pos, photo, phone, days: [0..4], from, to, names: { uz: [familiya-ism, otasining ismi] }, titles: { uz } }
+export async function saveLeader(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const names = {};
+  const titles = {};
+  for (const l of locales) {
+    const name = [str(input?.names?.[l]?.[0], 80), str(input?.names?.[l]?.[1], 80)].filter(Boolean);
+    const title = str(input?.titles?.[l], 200);
+    if (name.length) names[l] = name;
+    if (title) titles[l] = title;
+  }
+  if (!str(input?.names?.uz?.[0], 80)) return { error: "Oʻzbekcha familiya va ismni yozing." };
+  if (!titles.uz) return { error: "Oʻzbekcha lavozimni yozing." };
+  const phone = str(input.phone, 30);
+  if (phone && !PHONE.test(phone)) return { error: "Telefon raqami notoʻgʻri. Namuna: +998 66 233-95-50" };
+  const days = [0, 1, 2, 3, 4].filter((d) => Array.isArray(input.days) && input.days.includes(d));
+  if (Boolean(input.from) !== Boolean(input.to)) return { error: "Qabul vaqtining boshini ham, oxirini ham yozing." };
+  if (input.from && (!TIME.test(input.from) || !TIME.test(input.to) || input.from >= input.to)) return { error: "Qabul vaqti notoʻgʻri." };
+  if (input.from && !days.length) return { error: "Qabul kunini belgilang." };
+  const photo = input.photo || null;
+  if (photo && !isOwnPhoto(photo)) return { error: "Surat notoʻgʻri. Uni qayta yuklang." };
+  const place = Number(input.pos);
+  if (!Number.isInteger(place) || place < 1 || place > 99) return { error: "Tartib raqami 1 dan 99 gacha boʻlsin." };
+
+  const leaders = buildLeaders((await readContent()).overrides);
+  const current = leaders.find((x) => x.key === input.key);
+  if (input.key && !current) return { error: NOT_FOUND };
+  const key = input.key || `rahbar-${randomUUID().slice(0, 8)}`;
+  // Xodim roʻyxatdagi oʻrnini yozadi (1, 2, 3...); pos — ikki qoʻshni orasidagi son, boshqa yozuvlar oʻzgarmaydi
+  const others = leaders.filter((x) => x !== current);
+  const before = others[Math.min(place, others.length + 1) - 2]?.pos;
+  const after = others[place - 1]?.pos;
+  let pos = current?.pos;
+  if (pos === undefined || pos <= (before ?? -Infinity) || pos >= (after ?? Infinity)) {
+    if (before !== undefined && after !== undefined) pos = (before + after) / 2;
+    else pos = before !== undefined ? before + 1 : (after ?? 2) - 1;
+  }
+  const data = { pos, photo, phone, days, hours: input.from ? `${input.from}–${input.to}` : "", names, titles };
+  const result = await store(`leader.${key}`, data, input.key ? input.version : 0, user);
+  return result.ok ? { ...result, id: key } : result;
+}
+
+export async function deleteLeader(key, version) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const leaders = buildLeaders((await readContent()).overrides);
+  if (!leaders.some((x) => x.key === key)) return { error: NOT_FOUND };
+  if (leaders.length === 1) return { error: "Rahbariyatda kamida bitta kishi qolishi kerak." };
+  return store(`leader.${key}`, { deleted: true }, version, user);
+}
+
+// ---------- Oʻqituvchilar ----------
+// Tayyor kalit yoki xodimning oʻz matni ({ uz, ru, en, zh }); notoʻgʻri boʻlsa — null
+function choice(dict, value) {
+  if (typeof value === "string") return Object.hasOwn(dict, value) ? value : null;
+  const own = Object.fromEntries(locales.map((l) => [l, str(value?.[l], 200)]).filter(([, v]) => v));
+  return own.uz ? own : null;
+}
+
+// input: { id?, version, dept, name, subject, edu, spec, category, years, certs: "C1, TKT", degree, role }
+export async function saveTeacher(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const dict = staffText.uz;
+  const name = str(input?.name, 120);
+  if (!name) return { error: "Oʻqituvchining F.I.Sh.ni yozing." };
+  if (!deptKeys.includes(input.dept)) return { error: "Kafedrani tanlang." };
+  const subject = choice(dict.subjects, input.subject);
+  if (!subject) return { error: "Fanni tanlang yoki oʻzbekcha nomini yozing." };
+  if (typeof input.edu !== "string" || !Object.hasOwn(dict.edu, input.edu)) return { error: "Maʼlumotini tanlang." };
+  const spec = choice(dict.specs, input.spec);
+  if (!spec) return { error: "Mutaxassisligini tanlang yoki oʻzbekcha yozing." };
+  if (typeof input.category !== "string" || !Object.hasOwn(dict.categories, input.category)) return { error: "Toifasini tanlang." };
+  const years = Number(input.years);
+  if (input.years === "" || !Number.isInteger(years) || years < 0 || years > 80) return { error: "Ish stajini yillarda yozing (0 dan 80 gacha)." };
+  const certs = [...new Set(str(input.certs, 300).split(/[,;]/).map((x) => x.trim().slice(0, 30)).filter(Boolean))].slice(0, 8);
+  const degree = input.degree ? choice(dict.degrees, input.degree) : null;
+  if (input.degree && !degree) return { error: "Ilmiy darajani tanlang yoki oʻzbekcha yozing." };
+  const role = ["head", "director"].includes(input.role) ? input.role : null;
+
+  const staff = buildStaff((await readContent()).overrides);
+  const people = Object.values(staff).flat();
+  if (input.id && !people.some((p) => p.id === input.id)) return { error: NOT_FOUND };
+  // Kafedrada bitta mudir, litseyda bitta direktor
+  const same = role === "head" ? staff[input.dept] : role ? people : [];
+  const other = same.find((p) => p.role === role && p.id !== input.id);
+  if (other) return { error: `${dict.roles[role]}: ${other.name}. Avval uning lavozimini olib tashlang.` };
+
+  const id = input.id ?? randomUUID();
+  const result = await store(`teacher.${id}`, { dept: input.dept, name, subject, edu: input.edu, spec, category: input.category, years, certs, degree, role }, input.id ? input.version : 0, user);
+  return result.ok ? { ...result, id } : result;
+}
+
+export async function deleteTeacher(id, version) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  if (!Object.values(buildStaff((await readContent()).overrides)).flat().some((p) => p.id === id)) return { error: NOT_FOUND };
+  return store(`teacher.${id}`, { deleted: true }, version, user);
 }

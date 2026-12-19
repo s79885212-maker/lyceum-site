@@ -5,6 +5,8 @@ const row = ([name, subject, edu, spec, category, years, certs = [], degree = nu
   name, subject, edu, spec, category, years, certs, degree, role,
 });
 
+// Diqqat: admin panel oʻqituvchini tartib raqami boʻyicha taniydi (exact-1, exact-2 ...),
+// shuning uchun bu roʻyxatdan qator oʻchirilmaydi va tartib oʻzgartirilmaydi.
 export const staff = {
   exact: [
     ["Barotov Adizjon Sadiyevich", "math", "higher", "mathTeacher", "bosh", 30, [], "candidate", "director"],

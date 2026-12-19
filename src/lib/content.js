@@ -1,11 +1,12 @@
 // Sayt mazmuni: koddagi asl matnlar + admin panelda oʻzgartirilganlari (baza ustun turadi).
 // Baza kalitlari:
 //   site.<nom>            — src/data/site.js (masalan site.news, site.heroResults)
-//   staff.<kafedra>       — src/data/staff.js
 //   staffText.<til>.<nom> — src/i18n/staff.js
 //   text.<til>.<boʻlim>   — src/i18n/<til>.js (masalan text.uz.about)
 //   news.<slug>           — bitta yangilik: { date, tag, photos, texts: { uz, ru, en, zh } } yoki { deleted: true }
 //   graduate.<id>         — bitta bitiruvchi: { name, year, uni: { uz, ru, en, zh } } yoki { deleted: true }
+//   leader.<kalit>        — rahbar: { pos, photo, phone, days, hours, names: { uz: [..] }, titles: { uz } } yoki { deleted: true }
+//   teacher.<id>          — oʻqituvchi: { dept, name, subject, edu, spec, category, years, certs, degree, role } yoki { deleted: true }
 //   quality               — taʼlim sifati: { items: [{ uz: { title, text }, ... }] }
 //   online                — onlayn taʼlim: { links: { <fan>: "https://t.me/..." } }
 import { cacheLife, cacheTag } from "next/cache";
@@ -68,8 +69,49 @@ for (const { slug, olympiad } of siteDefaults.news) {
 }
 newsTags[SPORT_TAG] = { uz: "Sport", ru: "Спорт", en: "Sport", zh: "体育" };
 
+// ---------- Rahbariyat ----------
+const leaderDefaults = Object.fromEntries(
+  siteDefaults.menu
+    .find((m) => m.key === "leadership")
+    .children.map(({ key, id }, i) => {
+      const perLang = (fn) => Object.fromEntries(Object.entries(textDefaults).map(([l, t]) => [l, fn(t)]));
+      return [key, { id, pos: i + 1, ...siteDefaults.leaders[i], names: perLang((t) => t.pages.leadership.names[i]), titles: perLang((t) => t.menu[key]) }];
+    }),
+);
+
+// Rahbarlar tartib raqami boʻyicha: [{ key, id, pos, photo, phone, days, hours, names, titles }]
+export function buildLeaders(overrides) {
+  const all = { ...leaderDefaults };
+  // id — sahifadagi yakor (#direktor); asl rahbarlarda oʻzgarmaydi
+  for (const [key, data] of entries(overrides, "leader.")) all[key] = { id: leaderDefaults[key]?.id ?? key, ...data };
+  return Object.entries(all)
+    .filter(([, x]) => !x.deleted)
+    .map(([key, x]) => ({ key, ...x }))
+    .sort((a, b) => a.pos - b.pos);
+}
+
+// ---------- Kafedralar ----------
+export const deptKeys = Object.keys(staffDefaults);
+const teacherDefaults = Object.fromEntries(deptKeys.flatMap((dept) => staffDefaults[dept].map((p, i) => [`${dept}-${i + 1}`, { dept, ...p }])));
+const roleOrder = { director: 0, head: 1 };
+
+// { exact: [{ id, name, ... }], languages: [...], humanities: [...] } — direktor va mudir birinchi turadi
+export function buildStaff(overrides) {
+  const all = { ...teacherDefaults, ...Object.fromEntries(entries(overrides, "teacher.")) };
+  const people = Object.entries(all)
+    .filter(([, p]) => !p.deleted)
+    .map(([id, p]) => ({ id, ...p }))
+    .sort((a, b) => (roleOrder[a.role] ?? 2) - (roleOrder[b.role] ?? 2));
+  return Object.fromEntries(deptKeys.map((dept) => [dept, people.filter((p) => p.dept === dept)]));
+}
+
+// Fan, mutaxassislik va daraja: tayyor kalit ("math") yoki xodim yozgan matn ({ uz, ru, en, zh })
+export const choiceLabel = (dict, value, lang) => (typeof value === "string" ? dict[value] : value?.[lang] || value?.uz);
+
 export function buildSiteData(overrides) {
   const data = merge(siteDefaults, overrides, "site.");
+  data.leaders = buildLeaders(overrides).map(({ key, id, photo, phone, days, hours }) => ({ key, id, photo, phone, days, hours }));
+  data.menu = data.menu.map((m) => (m.key === "leadership" ? { ...m, children: data.leaders.map(({ key, id }) => ({ key, id })) } : m));
   const edited = new Map(entries(overrides, "news."));
   data.news = [
     ...data.news.filter((n) => !edited.has(n.slug)),
@@ -97,6 +139,9 @@ export function buildTexts(lang, overrides) {
       text: own?.text?.length ? own.text : n.texts.uz.text,
     };
   }
+  const leaders = buildLeaders(overrides);
+  t.menu = { ...t.menu, ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
+  t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
   if (overrides.quality) {
     const items = overrides.quality.items;
     const education = t.pages.education;
@@ -114,7 +159,7 @@ export function buildTexts(lang, overrides) {
 export async function getStaff(lang) {
   const overrides = await loadOverrides();
   return {
-    staff: merge(staffDefaults, overrides, "staff."),
+    staff: buildStaff(overrides),
     staffText: merge(staffTextDefaults[lang], overrides, `staffText.${lang}.`),
   };
 }
