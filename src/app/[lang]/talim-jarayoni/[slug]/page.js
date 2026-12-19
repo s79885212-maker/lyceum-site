@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { loadContent, sectionMetadata } from "@/lib/page";
-import { menu } from "@/data/site";
+import { getSiteData } from "@/lib/content";
 import { SubPageHeader, Admission, Graduates, Quality } from "@/components/PageParts";
 import { Directions } from "@/components/Sections";
 
@@ -14,7 +14,8 @@ const sections = {
   "talim-sifati": (c) => <Quality c={c} bare />,
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { menu } = await getSiteData();
   return menu.find((m) => m.key === "education").children.map((ch) => ({ slug: ch.id }));
 }
 

@@ -1,24 +1,15 @@
-import uz from "./uz";
-import ru from "./ru";
-import en from "./en";
-import zh from "./zh";
-import * as data from "@/data/site";
+import { getSiteData, getTexts } from "@/lib/content";
 
-export const locales = ["uz", "ru", "en", "zh"];
-export const defaultLocale = "uz";
-
-const dictionaries = { uz, ru, en, zh };
+export { locales, defaultLocale, hasLocale } from "./locales";
 
 const dateLocales = { uz: "uz-Latn-UZ", ru: "ru-RU", en: "en-GB", zh: "zh-CN" };
 function formatDate(iso, lang) {
   return new Intl.DateTimeFormat(dateLocales[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }
 
-export const hasLocale = (lang) => locales.includes(lang);
-
 // Tarjima matnlari + umumiy raqamlarni bitta obyektga birlashtiradi
-export function getContent(lang) {
-  const t = dictionaries[lang] ?? dictionaries[defaultLocale];
+export async function getContent(lang) {
+  const [data, t] = await Promise.all([getSiteData(), getTexts(lang)]);
   return {
     lang,
     t,

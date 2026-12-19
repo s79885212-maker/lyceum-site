@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { locales, hasLocale, getContent } from "@/i18n";
-import { menu } from "@/data/site";
+import { getSiteData } from "@/lib/content";
 
 // Ichki sahifa uchun: tilni tekshiradi va maʼlumotlarni qaytaradi
 export async function loadContent(params) {
@@ -14,8 +14,9 @@ export function pageMetadata(key) {
   return async function generateMetadata({ params }) {
     const { lang } = await params;
     if (!hasLocale(lang)) return {};
+    const { menu } = await getSiteData();
     const path = `/${menu.find((m) => m.key === key).slug}`;
-    const { t } = getContent(lang);
+    const { t } = await getContent(lang);
     const title = `${t.menu[key]} — ${t.meta.title}`;
     return {
       title: t.menu[key],
@@ -42,10 +43,11 @@ export function sectionMetadata(key) {
   return async function generateMetadata({ params }) {
     const { lang, slug } = await params;
     if (!hasLocale(lang)) return null;
+    const { menu } = await getSiteData();
     const item = menu.find((m) => m.key === key);
     const ch = item.children.find((x) => x.id === slug);
     if (!ch) return null;
-    const { t } = getContent(lang);
+    const { t } = await getContent(lang);
     const path = `/${item.slug}/${ch.id}`;
     return {
       title: t.menu[ch.key],

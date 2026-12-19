@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { hasLocale, getContent } from "@/i18n";
-import { menu, news } from "@/data/site";
+import { getSiteData } from "@/lib/content";
 import { articleMetadata } from "@/lib/article";
 import { sectionMetadata } from "@/lib/page";
 import { NewsArticle } from "@/components/News";
@@ -15,7 +15,8 @@ const sections = {
   sport: (c) => <SportSection c={c} bare />,
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { menu, news } = await getSiteData();
   const parts = menu.find((m) => m.key === "achievements").children.map((ch) => ({ slug: ch.id }));
   return [...parts, ...news.filter((n) => n.olympiad).map((n) => ({ slug: n.slug }))];
 }
@@ -30,7 +31,7 @@ export async function generateMetadata(props) {
 export default async function AchievementsSlugPage({ params }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const c = getContent(lang);
+  const c = await getContent(lang);
   const parts = c.nav.find((n) => n.key === "achievements").children;
   const child = parts.find((ch) => ch.id === slug);
   if (child && sections[slug]) {

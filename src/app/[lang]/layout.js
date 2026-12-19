@@ -36,7 +36,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const { t } = getContent(lang);
+  const { t } = await getContent(lang);
   return {
     metadataBase: new URL(siteUrl),
     title: { default: t.meta.title, template: `%s — ${t.meta.title}` },
@@ -68,7 +68,7 @@ export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   // c — tanlangan tildagi barcha matn va maʼlumotlar (header va footer uchun)
-  const c = getContent(lang);
+  const c = await getContent(lang);
 
   return (
     <html lang={lang} suppressHydrationWarning className={`${inter.variable} ${interTight.variable} ${jetbrains.variable} antialiased`}>

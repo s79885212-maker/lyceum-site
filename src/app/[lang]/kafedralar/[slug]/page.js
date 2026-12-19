@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 import { loadContent, sectionMetadata } from "@/lib/page";
-import { menu } from "@/data/site";
+import { getSiteData } from "@/lib/content";
 import { SubPageHeader, DepartmentStaff } from "@/components/PageParts";
 
 // Har bir kafedra — alohida sahifa: /uz/kafedralar/xorijiy-tillar
 export const instant = false;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { menu } = await getSiteData();
   return menu.find((m) => m.key === "departments").children.map((ch) => ({ slug: ch.id }));
 }
 

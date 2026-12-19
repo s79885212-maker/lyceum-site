@@ -9,7 +9,7 @@ export default async function Home({ params }) {
   if (!hasLocale(lang)) notFound();
 
   // c — tanlangan tildagi barcha matn va maʼlumotlar
-  const c = getContent(lang);
+  const c = await getContent(lang);
 
   return (
     <>

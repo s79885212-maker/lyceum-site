@@ -6,7 +6,7 @@ export function articleMetadata(list, section) {
   return async function generateMetadata({ params }) {
     const { lang, slug } = await params;
     if (!hasLocale(lang)) return {};
-    const c = getContent(lang);
+    const c = await getContent(lang);
     const item = c[list].find((n) => n.slug === slug);
     if (!item) return {};
     const path = `/${section}/${slug}`;

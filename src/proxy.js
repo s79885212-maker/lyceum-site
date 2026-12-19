@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { locales, defaultLocale } from "@/i18n";
+import { locales, defaultLocale } from "@/i18n/locales";
 
 // Tilni aniqlash: avval tanlangan til (cookie), keyin brauzer tili, boʻlmasa — oʻzbekcha
 function getLocale(request) {

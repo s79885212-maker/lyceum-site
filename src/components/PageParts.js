@@ -28,10 +28,8 @@ import {
 } from "lucide-react";
 import { SectionHead } from "./Sections";
 import Gallery from "./Gallery";
-import { sportCats, sportPhotos, onlineSubjects } from "@/data/site";
+import { getSiteData, getStaff } from "@/lib/content";
 import { TelegramIcon } from "./BrandIcons";
-import { staff } from "@/data/staff";
-import { staffText } from "@/i18n/staff";
 
 // Sahifa sarlavhasi: yoʻl (breadcrumb), nom, qisqa matn va boʻlimlarga tezkor havolalar
 export function PageHeader({ c, pageKey, lead }) {
@@ -383,7 +381,8 @@ export function CertificatesSection({ c, bare }) {
   );
 }
 
-export function SportSection({ c, bare }) {
+export async function SportSection({ c, bare }) {
+  const { sportCats, sportPhotos } = await getSiteData();
   const p = c.t.pages.achievements;
   const sport = achievementsPart(c, "sport");
   return (
@@ -447,8 +446,8 @@ function Photo({ src, alt }) {
 const deptIcons = { exact: FlaskConical, languages: Languages, humanities: Landmark };
 
 // Kafedralar roʻyxati: har biri alohida sahifaga olib boradi (/uz/kafedralar/<id>)
-export function Departments({ c }) {
-  const st = staffText[c.lang];
+export async function Departments({ c }) {
+  const { staff, staffText: st } = await getStaff(c.lang);
   return (
     <Block>
       <ul className="grid gap-6 lg:grid-cols-3">
@@ -493,8 +492,8 @@ export function Departments({ c }) {
 }
 
 // Bitta kafedra oʻqituvchilari: fanlar boʻyicha guruhlangan
-export function DepartmentStaff({ c, deptKey }) {
-  const st = staffText[c.lang];
+export async function DepartmentStaff({ c, deptKey }) {
+  const { staff, staffText: st } = await getStaff(c.lang);
   const people = staff[deptKey] ?? [];
   if (people.length === 0) {
     return (
@@ -570,8 +569,9 @@ export function DepartmentStaff({ c, deptKey }) {
 const subjectIcons = { calculator: Calculator, atom: Atom, flask: FlaskConical, dna: Dna, monitor: Monitor, book: BookOpen, languages: Languages, landmark: Landmark, globe: Globe };
 
 // Fanlar roʻyxati: bosilganda shu fanning Telegram kanali ochiladi (havola boʻlmasa — "Tez orada")
-export function OnlineSubjects({ c }) {
-  const names = staffText[c.lang].subjects;
+export async function OnlineSubjects({ c }) {
+  const [{ onlineSubjects }, { staffText }] = await Promise.all([getSiteData(), getStaff(c.lang)]);
+  const names = staffText.subjects;
   const o = c.t.pages.online;
   return (
     <Block>

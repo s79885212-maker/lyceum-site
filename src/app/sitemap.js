@@ -1,9 +1,10 @@
-import { locales } from "@/i18n";
-import { menu, news } from "@/data/site";
+import { locales } from "@/i18n/locales";
+import { getSiteData } from "@/lib/content";
 import { siteUrl } from "@/lib/site-url";
 
 // /sitemap.xml — barcha sahifalar 3 tilda, har biri uchun boshqa tillardagi versiyalari bilan
-export default function sitemap() {
+export default async function sitemap() {
+  const { menu, news } = await getSiteData();
   const now = new Date();
   const pages = menu.flatMap(({ slug }) => {
     const path = slug ? `/${slug}` : "";
