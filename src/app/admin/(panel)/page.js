@@ -31,7 +31,7 @@ export default async function AdminHome() {
           </li>
         ))}
       </ul>
-      <p className="mt-8"><a href="/uz" className="font-semibold text-brand-blue hover:underline">Saytga oʻtish</a></p>
+      <p className="mt-8"><a href="/uz" target="_blank" rel="noopener" className="font-semibold text-brand-blue hover:underline">Saytga oʻtish</a></p>
     </>
   );
 }

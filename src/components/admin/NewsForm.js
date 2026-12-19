@@ -69,7 +69,7 @@ export default function NewsForm({ item, tags, justSaved }) {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-5">
             <button disabled={pending || uploading || leaving} className={primaryCls}>{pending || leaving ? "Saqlanmoqda…" : uploading ? "Suratlar yuklanmoqda…" : "Saqlash"}</button>
-            {form.slug && <a href={`/uz/yangiliklar/${form.slug}`} className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>}
+            {form.slug && <a href={`/uz/yangiliklar/${form.slug}`} target="_blank" rel="noopener" className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>}
           </div>
           {form.slug && (
             <DeleteButton

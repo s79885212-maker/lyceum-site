@@ -44,7 +44,7 @@ export default function OnlineForm({ subjects, version: initialVersion }) {
         <Notice {...status} error={status.error && (status.field ? `${subjects.find((s) => s.key === status.field).name}: ${status.error}` : status.error)} />
         <div className="flex flex-wrap items-center gap-5">
           <button disabled={pending} className={primaryCls}>{pending ? "Saqlanmoqda…" : "Saqlash"}</button>
-          <a href="/uz/onlayn-talim" className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>
+          <a href="/uz/onlayn-talim" target="_blank" rel="noopener" className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>
         </div>
       </div>
     </form>

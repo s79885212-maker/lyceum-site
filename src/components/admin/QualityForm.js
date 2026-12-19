@@ -38,7 +38,7 @@ export default function QualityForm({ items: initial, version: initialVersion })
         <Notice {...status} />
         <div className="flex flex-wrap items-center gap-5">
           <button disabled={pending} className={primaryCls}>{pending ? "Saqlanmoqda…" : "Saqlash"}</button>
-          <a href="/uz/talim-jarayoni/talim-sifati" className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>
+          <a href="/uz/talim-jarayoni/talim-sifati" target="_blank" rel="noopener" className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>
         </div>
       </div>
     </form>
