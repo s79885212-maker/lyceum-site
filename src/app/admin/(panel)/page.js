@@ -12,6 +12,7 @@ export default async function AdminHome() {
   const filled = overrides.quality?.items.filter((x) => x.uz.text).length ?? 0;
   const rows = [
     ["/admin/yangiliklar", "Yangiliklar", `${data.news.filter((n) => !n.olympiad).length} ta yangilik saytda`],
+    ["/admin/qabul", "Yoʻnalishlar va qabul", `${data.directions.length} ta yoʻnalish, ${data.directions.reduce((n, d) => n + d.places, 0)} oʻrin`],
     ["/admin/bitiruvchilar", "Bitiruvchilar", data.graduates.length ? `${data.graduates.length} nafar bitiruvchi` : "Roʻyxat hali boʻsh"],
     ["/admin/talim-sifati", "Taʼlim sifati", `4 ta blokdan ${filled} tasida matn bor`],
     ["/admin/onlayn-talim", "Onlayn taʼlim", `${data.onlineSubjects.length} ta fandan ${data.onlineSubjects.filter((s) => s.link).length} tasida havola bor`],

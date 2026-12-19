@@ -92,15 +92,17 @@ export function About({ c }) {
 export function Directions({ c, id = "directions", num = "02", link, bare }) {
   const { t, directions } = c;
   const d0 = t.directions;
+  // Kartochkalar qatorni toʻldirmasa, boʻsh joy kulrang boʻlib qolmasin: chiziq kartochkaning oʻzida
+  const uneven = directions.length % 4 !== 0;
   return (
     <section id={id} className="scroll-mt-28 bg-white py-20 lg:py-28">
       <div className="w-full px-4 lg:px-10">
         {!bare && <SectionHead num={num} kicker={d0.kicker} title={d0.title} link={link} />}
-        <ul className={`${bare ? "" : "mt-12 "}grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 bg-navy-900/10 sm:grid-cols-2 xl:grid-cols-4`}>
+        <ul className={`${bare ? "" : "mt-12 "}grid gap-px overflow-hidden rounded-3xl border border-navy-900/10 ${uneven ? "bg-white" : "bg-navy-900/10"} sm:grid-cols-2 xl:grid-cols-4`}>
           {directions.map((d, i) => {
             const Icon = directionIcons[d.icon];
             return (
-              <li key={d.title} className="group relative flex flex-col bg-white p-8 transition hover:bg-navy-900">
+              <li key={d.title} className={`group relative flex flex-col bg-white p-8 transition hover:bg-navy-900${uneven ? " outline outline-navy-900/10" : ""}`}>
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-xs text-muted group-hover:text-white/40">{String(i + 1).padStart(2, "0")}</span>
                   <p className="text-right">

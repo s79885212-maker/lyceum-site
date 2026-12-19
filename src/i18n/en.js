@@ -61,13 +61,6 @@ const en = {
   results: ["University admission", "International gold", "Scholarship holders", "National medals", "Dormitory places"],
   stats: ["Student places", "Teachers", "Study programs", "University admission (avg.)"],
   announcementsTitle: "Announcements",
-  announcements: [
-    "Admission for the 2026–2027 academic year is announced",
-    "Applications are accepted from June 10 to July 10",
-    "Students from other regions are provided with a dormitory and subsidized meals",
-    "Students can take CEFR exams free of charge",
-    "Study period — 2 years",
-  ],
   about: {
     kicker: "About",
     title: "From knowledge to results.",
@@ -89,17 +82,17 @@ const en = {
       },
     ],
   },
+  // Qabul muddati, jami oʻrin va shu kabi gaplar: src/lib/admission.js
   directions: {
     kicker: "Education",
     title: "Programs",
     places: "places",
     ruGroup: "incl. Russian group",
-    summary: ["Total intake — 286 places", "Study period — 2 years", "Admission: June 10 – July 10"],
     items: [
-      { title: "Exact sciences (economics)", subjects: "Mathematics · Foreign language", groups: "Uzbek and Russian groups" },
-      { title: "Exact sciences (engineering)", subjects: "Mathematics · Physics", groups: "Uzbek groups" },
-      { title: "Foreign philology", subjects: "Foreign language · Native language", groups: "Uzbek and Russian groups" },
-      { title: "Social sciences and humanities", subjects: "History · Foreign language", groups: "Uzbek groups" },
+      { title: "Exact sciences (economics)", subjects: "Mathematics · Foreign language" },
+      { title: "Exact sciences (engineering)", subjects: "Mathematics · Physics" },
+      { title: "Foreign philology", subjects: "Foreign language · Native language" },
+      { title: "Social sciences and humanities", subjects: "History · Foreign language" },
     ],
   },
   life: {
@@ -167,12 +160,6 @@ const en = {
     education: {
       lead: "Study programs, admission, graduates and education quality.",
       admission: {
-        lead: "Admission for the 2026–2027 academic year is announced.",
-        facts: [
-          ["Application period", "June 10 – July 10"],
-          ["Study period", "2 years"],
-          ["Total places", "286"],
-        ],
         table: ["Program", "Total", "Uzbek", "Russian", "Core subjects"],
         total: "Total",
         perks: [

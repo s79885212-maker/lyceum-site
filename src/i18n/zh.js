@@ -60,13 +60,6 @@ const zh = {
   results: ["大学升学率", "国际金牌", "奖学金获得者", "全国奖牌", "宿舍床位"],
   stats: ["招生名额", "教师", "专业方向", "大学升学率（平均）"],
   announcementsTitle: "通知",
-  announcements: [
-    "2026–2027 学年招生已开始",
-    "报名时间：6 月 10 日至 7 月 10 日",
-    "为外地学生提供宿舍和优惠餐饮",
-    "学生可免费参加 CEFR 考试",
-    "学制 2 年",
-  ],
   about: {
     kicker: "学校简介",
     title: "从知识到成果。",
@@ -88,17 +81,17 @@ const zh = {
       },
     ],
   },
+  // Qabul muddati, jami oʻrin va shu kabi gaplar: src/lib/admission.js
   directions: {
     kicker: "教学",
     title: "专业方向",
     places: "个名额",
     ruGroup: "含俄语班",
-    summary: ["总招生名额 — 286 个", "学制 — 2 年", "招生时间：6 月 10 日至 7 月 10 日"],
     items: [
-      { title: "精确科学（经济方向）", subjects: "数学 · 外语", groups: "乌兹别克语班和俄语班" },
-      { title: "精确科学（工程方向）", subjects: "数学 · 物理", groups: "乌兹别克语班" },
-      { title: "外国语言文学", subjects: "外语 · 母语", groups: "乌兹别克语班和俄语班" },
-      { title: "社会人文科学", subjects: "历史 · 外语", groups: "乌兹别克语班" },
+      { title: "精确科学（经济方向）", subjects: "数学 · 外语" },
+      { title: "精确科学（工程方向）", subjects: "数学 · 物理" },
+      { title: "外国语言文学", subjects: "外语 · 母语" },
+      { title: "社会人文科学", subjects: "历史 · 外语" },
     ],
   },
   life: {
@@ -166,12 +159,6 @@ const zh = {
     education: {
       lead: "专业方向、招生、毕业生和教育质量。",
       admission: {
-        lead: "2026–2027 学年招生已开始。",
-        facts: [
-          ["报名时间", "6 月 10 日至 7 月 10 日"],
-          ["学制", "2 年"],
-          ["总名额", "286"],
-        ],
         table: ["专业方向", "合计", "乌兹别克语", "俄语", "主要科目"],
         total: "合计",
         perks: ["为外地学生提供宿舍和优惠餐饮", "学生可免费参加 CEFR 考试"],

@@ -11,10 +11,12 @@
 //   certificate.<id>      — sertifikat: { pos, photo, w, h, name: { uz }, scores: [{ exam, score }] } yoki { deleted: true }
 //   achievements          — raqamlar: { years: [["2024", 40]], medals: [{ value, label: { uz } }] }
 //   site.gallery, site.sportPhotos — albomlar: [{ src, cat, w, h }]
+//   admission             — yoʻnalishlar va qabul: src/lib/admission.js
 //   quality               — taʼlim sifati: { items: [{ uz: { title, text }, ... }] }
 //   online                — onlayn taʼlim: { links: { <fan>: "https://t.me/..." } }
 import { cacheLife, cacheTag } from "next/cache";
 import { hasDb, query } from "@/lib/db";
+import { admissionTexts } from "@/lib/admission";
 import * as siteDefaults from "@/data/site";
 import { staff as staffDefaults } from "@/data/staff";
 import { staffText as staffTextDefaults } from "@/i18n/staff";
@@ -130,6 +132,21 @@ const achievementDefaults = {
 };
 export const buildAchievements = (overrides) => overrides.achievements ?? achievementDefaults;
 
+// ---------- Yoʻnalishlar va qabul ----------
+const admissionDefaults = {
+  open: true,
+  from: "2026-06-10",
+  to: "2026-07-10",
+  years: 2,
+  perks: uz.pages.education.admission.perks.map((_, i) => perLang((t) => t.pages.education.admission.perks[i])),
+  directions: siteDefaults.directions.map((d, i) => ({
+    ...d,
+    title: perLang((t) => t.directions.items[i].title),
+    subjects: perLang((t) => t.directions.items[i].subjects),
+  })),
+};
+export const buildAdmission = (overrides) => overrides.admission ?? admissionDefaults;
+
 // ---------- Rahbariyat ----------
 const leaderDefaults = Object.fromEntries(
   siteDefaults.menu
@@ -172,6 +189,7 @@ export function buildSiteData(overrides) {
   const data = merge(siteDefaults, overrides, "site.");
   data.leaders = buildLeaders(overrides).map(({ key, id, photo, phone, days, hours }) => ({ key, id, photo, phone, days, hours }));
   data.menu = data.menu.map((m) => (m.key === "leadership" ? { ...m, children: data.leaders.map(({ key, id }) => ({ key, id })) } : m));
+  data.directions = buildAdmission(overrides).directions.map(({ icon, places, ru }) => ({ icon, places, ru }));
   data.certificates = buildCertificates(overrides).map(({ id, photo, w, h, scores }) => ({ id, photo, w, h, scores }));
   const edited = new Map(entries(overrides, "news."));
   data.news = [
@@ -215,6 +233,10 @@ export function buildTexts(lang, overrides) {
   const leaders = buildLeaders(overrides);
   t.menu = { ...t.menu, ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
   t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
+  const { items, summary, lead, facts, perks, announcements } = admissionTexts(buildAdmission(overrides), lang);
+  t.announcements = announcements;
+  t.directions = { ...t.directions, items, summary };
+  t.pages.education = { ...t.pages.education, admission: { ...t.pages.education.admission, lead, facts, perks } };
   const { years, medals } = buildAchievements(overrides);
   const achievements = t.pages.achievements;
   t.pages.achievements = {

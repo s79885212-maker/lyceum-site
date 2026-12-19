@@ -61,13 +61,6 @@ const uz = {
   results: ["OTMga kirish", "Xalqaro oltin medal", "Stipendiya sohibi", "Respublika medali", "Yotoqxona oʻrni"],
   stats: ["Oʻquvchi oʻrni", "Oʻqituvchi", "Taʼlim yoʻnalishi", "OTMga kirish (oʻrtacha)"],
   announcementsTitle: "Eʼlonlar",
-  announcements: [
-    "2026–2027 oʻquv yiliga qabul eʼlon qilinadi",
-    "Qabul 10-iyundan 10-iyulgacha davom etadi",
-    "Viloyat va tumanlardan kelganlar yotoqxona va imtiyozli ovqatlanish bilan taʼminlanadi",
-    "CEFR imtihonlarini bepul topshirish imkoniyati mavjud",
-    "Oʻqish muddati — 2 yil",
-  ],
   about: {
     kicker: "Litsey haqida",
     title: "Bilimdan — natijaga.",
@@ -89,17 +82,17 @@ const uz = {
       },
     ],
   },
+  // Qabul muddati, jami oʻrin va shu kabi gaplar: src/lib/admission.js
   directions: {
     kicker: "Taʼlim",
     title: "Yoʻnalishlar",
     places: "oʻrin",
     ruGroup: "shundan rus guruhi",
-    summary: ["Jami qabul — 286 oʻrin", "Oʻqish muddati — 2 yil", "Qabul: 10-iyun — 10-iyul"],
     items: [
-      { title: "Aniq fanlar (iqtisod)", subjects: "Matematika · Xorijiy til", groups: "Oʻzbek va rus guruhlari" },
-      { title: "Aniq fanlar (texnik)", subjects: "Matematika · Fizika", groups: "Oʻzbek guruhlari" },
-      { title: "Xorijiy filologiya", subjects: "Xorijiy til · Ona tili", groups: "Oʻzbek va rus guruhlari" },
-      { title: "Ijtimoiy-gumanitar fanlar", subjects: "Tarix · Xorijiy til", groups: "Oʻzbek guruhlari" },
+      { title: "Aniq fanlar (iqtisod)", subjects: "Matematika · Xorijiy til" },
+      { title: "Aniq fanlar (texnik)", subjects: "Matematika · Fizika" },
+      { title: "Xorijiy filologiya", subjects: "Xorijiy til · Ona tili" },
+      { title: "Ijtimoiy-gumanitar fanlar", subjects: "Tarix · Xorijiy til" },
     ],
   },
   life: {
@@ -168,12 +161,6 @@ const uz = {
     education: {
       lead: "Taʼlim yoʻnalishlari, qabul tartibi, bitiruvchilar va taʼlim sifati.",
       admission: {
-        lead: "2026–2027 oʻquv yiliga qabul eʼlon qilinadi.",
-        facts: [
-          ["Qabul muddati", "10-iyun — 10-iyul"],
-          ["Oʻqish muddati", "2 yil"],
-          ["Jami oʻrin", "286"],
-        ],
         table: ["Yoʻnalish", "Jami", "Oʻzbek", "Rus", "Yoʻnalish fanlari"],
         total: "Jami",
         perks: [

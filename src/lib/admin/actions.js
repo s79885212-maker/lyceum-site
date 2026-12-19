@@ -451,3 +451,43 @@ export async function saveAlbum(input) {
   if (full.some((p) => !cats.includes(p.cat))) return { error: "Har bir surat uchun boʻlimni tanlang." };
   return store(`site.${input.album}`, full, input.version, user);
 }
+
+// ---------- Yoʻnalishlar va qabul ----------
+const DIRECTION_ICONS = ["chart", "calculator", "languages", "landmark"];
+const whole = (v, max) => (v === "" || v === null || !Number.isInteger(Number(v)) || Number(v) < 0 || Number(v) > max ? null : Number(v));
+
+// input: { version, open, from, to, years, perks: [2 ta { uz }], directions: [{ icon, places, ru, title: { uz }, subjects: { uz: "Matematika, Fizika" } }] }
+export async function saveAdmission(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  if (!validDate(input?.from) || !validDate(input.to)) return { error: "Qabul sanalarini toʻgʻri kiriting." };
+  if (input.from >= input.to) return { error: "Qabulning oxirgi kuni birinchi kunidan keyin boʻlsin." };
+  if (input.from.slice(0, 4) !== input.to.slice(0, 4)) return { error: "Qabul bir yil ichida boshlanib, tugashi kerak." };
+  const years = whole(input.years, 9);
+  if (!years) return { error: "Oʻqish muddatini yillarda yozing." };
+  if (!Array.isArray(input.perks) || input.perks.length !== 2) return { error: "Maʼlumot notoʻgʻri." };
+  const perks = input.perks.map((x) => parseLangs(x, 300));
+  if (perks.some((x) => !x.uz)) return { error: "Ikkala imkoniyatni ham oʻzbekcha yozing." };
+  const list = Array.isArray(input.directions) ? input.directions.slice(0, 8) : [];
+  if (!list.length) return { error: "Kamida bitta yoʻnalish qolsin." };
+  const directions = [];
+  for (const [i, d] of list.entries()) {
+    const title = parseLangs(d?.title, 120);
+    const subjects = Object.fromEntries(
+      Object.entries(parseLangs(d?.subjects, 200))
+        .map(([l, v]) => [l, v.split(/[·,;，、]/).map((x) => x.trim()).filter(Boolean).join(" · ")])
+        .filter(([, v]) => v),
+    );
+    const places = whole(d?.places, 9999);
+    const ru = whole(d?.ru, 9999);
+    const name = title.uz || `${i + 1}-yoʻnalish`;
+    if (!title.uz) return { error: `${name}: oʻzbekcha nomini yozing.` };
+    if (!subjects.uz) return { error: `${name}: fanlarini oʻzbekcha yozing.` };
+    if (!places) return { error: `${name}: jami oʻrin sonini yozing.` };
+    if (ru === null || ru > places) return { error: `${name}: rus guruhidagi oʻrin jami oʻrindan koʻp boʻlmasin. Boʻlmasa, 0 yozing.` };
+    if (!DIRECTION_ICONS.includes(d.icon)) return { error: `${name}: belgisini tanlang.` };
+    directions.push({ icon: d.icon, places, ru, title, subjects });
+  }
+  if (new Set(directions.map((d) => d.title.uz)).size !== directions.length) return { error: "Ikkita yoʻnalishning nomi bir xil." };
+  return store("admission", { open: input.open === true, from: input.from, to: input.to, years, perks, directions }, input.version, user);
+}
