@@ -47,7 +47,7 @@ export async function upload(file) {
 }
 
 // onChange(fn) — fn eski roʻyxatdan yangisini qaytaradi
-export default function PhotoPicker({ photos, onChange, onBusy }) {
+export default function PhotoPicker({ photos, onChange, onBusy, hint = "Birinchi surat yangiliklar roʻyxatida chiqadi. Suratlar oʻzi kichrayadi." }) {
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState("");
 
@@ -83,7 +83,7 @@ export default function PhotoPicker({ photos, onChange, onBusy }) {
   return (
     <fieldset>
       <legend className="font-semibold">Suratlar</legend>
-      <p className="mt-1 text-sm text-muted">Birinchi surat yangiliklar roʻyxatida chiqadi. Suratlar oʻzi kichrayadi.</p>
+      <p className="mt-1 text-sm text-muted">{hint}</p>
       {photos.length > 0 && (
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {photos.map((p, i) => (

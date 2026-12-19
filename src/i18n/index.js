@@ -58,7 +58,7 @@ export async function getContent(lang) {
     })),
     graduates: data.graduates.map((g) => ({ id: g.id, name: g.name, year: g.year, uni: g.uni[lang] || g.uni.uz })),
     gallery: data.gallery,
-    galleryCats: data.galleryCats.map((key) => ({ key, label: t.pages.gallery.cats[key] })),
+    galleryCats: data.galleryCats.filter((key) => data.gallery.some((p) => p.cat === key)).map((key) => ({ key, label: t.pages.gallery.cats[key] })),
     staff: data.staff.map((value, i) => ({ value, ...t.staff.items[i] })),
     useful: data.usefulHrefs.map((href, i) => ({ href, label: t.footer.usefulLinks[i] })),
   };

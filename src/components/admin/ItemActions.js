@@ -7,7 +7,8 @@ import { Notice, primaryCls } from "./ui";
 
 // Bitta yozuv formasi (rahbar, oʻqituvchi): saqlash, oʻchirish va yangi yozuvdan keyin oʻz sahifasiga oʻtish.
 // id va version shu yerda saqlanadi: “Saqlash” qayta bosilsa, nusxa yaratilmaydi.
-export function useItem({ base, id: initialId, version: initialVersion, justSaved }) {
+// home — oʻchirilgandan keyin qaytiladigan roʻyxat
+export function useItem({ base, home = base, id: initialId, version: initialVersion, justSaved }) {
   const [ref, setRef] = useState({ id: initialId, version: initialVersion });
   const [leaving, setLeaving] = useState(false);
   const save = useSave();
@@ -28,7 +29,7 @@ export function useItem({ base, id: initialId, version: initialVersion, justSave
           if (!ref.id) go(`${base}/${r.id}?saqlandi=1`);
         },
       ),
-    remove: (action) => save.run(() => action(ref.id, ref.version), () => go(base), "Oʻchirildi."),
+    remove: (action) => save.run(() => action(ref.id, ref.version), () => go(home), "Oʻchirildi."),
   };
 }
 

@@ -211,7 +211,7 @@ export const life = [null, null, "/photos/tourism.jpg", "/photos/cefr.jpg"];
 export const usefulHrefs = ["https://sies.uz", "https://edu.uz", "https://uzbmb.uz", "https://my.gov.uz"];
 
 // Galereya: rasm, kategoriya va oʻlchami (kategoriya nomlari tarjimada: pages.gallery.cats)
-export const galleryCats = ["building", "hall", "classes", "computers", "library", "dorm"];
+export const galleryCats = ["building", "hall", "classes", "computers", "library", "dorm", "canteen", "gym", "other"]; // suratsiz kategoriya saytda koʻrinmaydi
 export const gallery = [
   // Tartib: eng chiroyli rasmlar boshida, oddiylari oxirida
   { src: "/gallery/building-9203.jpg", cat: "building", w: 1200, h: 1600 },
@@ -251,7 +251,7 @@ export const gallery = [
 ];
 
 // Sport musobaqalari suratlari (litsey Telegram kanalidan), yangilari birinchi
-export const sportCats = ["football", "volleyball", "tennis", "chess", "combat", "archery"];
+export const sportCats = ["football", "volleyball", "tennis", "chess", "combat", "archery", "basketball", "athletics", "swimming", "other"];
 export const sportPhotos = [
   { src: "/sport/sport-854-1.jpg", cat: "football", w: 800, h: 600 },
   { src: "/sport/sport-854-2.jpg", cat: "football", w: 800, h: 600 },

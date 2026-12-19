@@ -200,7 +200,7 @@ const uz = {
       sport: "Oxirgi 3 yil davomida:",
       sportNews: "Sport yangiliklari",
       sportPhotos: "Musobaqalardan suratlar",
-      sportCats: { football: "Futbol", volleyball: "Voleybol", tennis: "Stol tennisi", chess: "Shaxmat va shashka", combat: "Yakkakurash", archery: "Kamondan otish" },
+      sportCats: { football: "Futbol", volleyball: "Voleybol", tennis: "Stol tennisi", chess: "Shaxmat va shashka", combat: "Yakkakurash", archery: "Kamondan otish", basketball: "Basketbol", athletics: "Yengil atletika", swimming: "Suzish", other: "Boshqa" },
       medals: [
         ["3", "Xalqaro miqyosda oltin medal"],
         ["2 · 5 · 3", "Respublika miqyosida oltin, kumush va bronza medal"],
@@ -234,7 +234,7 @@ const uz = {
       close: "Yopish",
       prev: "Oldingi",
       next: "Keyingi",
-      cats: { building: "Bino", hall: "Majlislar zali", classes: "Oʻquv xonalari", computers: "Kompyuter xonalari", library: "Axborot-resurs markazi", dorm: "Yotoqxona" },
+      cats: { building: "Bino", hall: "Majlislar zali", classes: "Oʻquv xonalari", computers: "Kompyuter xonalari", library: "Axborot-resurs markazi", dorm: "Yotoqxona", canteen: "Oshxona", gym: "Sport zali", other: "Boshqa" },
     },
     contacts: { lead: "Savollaringiz boʻlsa, biz bilan bogʻlaning." },
   },

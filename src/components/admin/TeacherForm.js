@@ -9,7 +9,7 @@ import { Field, inputCls } from "./ui";
 const OWN = "__own";
 
 // Tayyor roʻyxatdan tanlash (tarjimasi bor) yoki oʻz matnini 4 tilda yozish
-function Choice({ label, options, value, onChange, empty }) {
+export function Choice({ label, options, value, onChange, empty }) {
   const own = value !== null && typeof value === "object";
   return (
     <div>

@@ -195,7 +195,7 @@ const zh = {
       sport: "近 3 年：",
       sportNews: "体育新闻",
       sportPhotos: "比赛照片",
-      sportCats: { football: "足球", volleyball: "排球", tennis: "乒乓球", chess: "国际象棋和跳棋", combat: "格斗", archery: "射箭" },
+      sportCats: { football: "足球", volleyball: "排球", tennis: "乒乓球", chess: "国际象棋和跳棋", combat: "格斗", archery: "射箭", basketball: "篮球", athletics: "田径", swimming: "游泳", other: "其他" },
       medals: [
         ["3", "国际金牌"],
         ["2 · 5 · 3", "全国金、银、铜牌"],
@@ -229,7 +229,7 @@ const zh = {
       close: "关闭",
       prev: "上一张",
       next: "下一张",
-      cats: { building: "教学楼", hall: "礼堂", classes: "教室", computers: "计算机教室", library: "信息资源中心", dorm: "宿舍" },
+      cats: { building: "教学楼", hall: "礼堂", classes: "教室", computers: "计算机教室", library: "信息资源中心", dorm: "宿舍", canteen: "食堂", gym: "体育馆", other: "其他" },
     },
     contacts: { lead: "有问题吗？欢迎联系我们。" },
   },

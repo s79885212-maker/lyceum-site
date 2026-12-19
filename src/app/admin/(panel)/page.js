@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/admin/auth";
 import { readContent } from "@/lib/admin/store";
-import { buildSiteData, buildStaff } from "@/lib/content";
+import { buildOlympiads, buildSiteData, buildStaff } from "@/lib/content";
 import { PageTitle, primaryCls } from "@/components/admin/ui";
 
 export const instant = false;
@@ -17,6 +17,8 @@ export default async function AdminHome() {
     ["/admin/onlayn-talim", "Onlayn taʼlim", `${data.onlineSubjects.length} ta fandan ${data.onlineSubjects.filter((s) => s.link).length} tasida havola bor`],
     ["/admin/rahbariyat", "Rahbariyat", `${data.leaders.length} nafar rahbar`],
     ["/admin/kafedralar", "Kafedralar", `${Object.values(buildStaff(overrides)).flat().length} nafar oʻqituvchi`],
+    ["/admin/yutuqlar", "Yutuqlar", `${buildOlympiads(overrides).length} ta olimpiada, ${data.certificates.length} ta sertifikat`],
+    ["/admin/galereya", "Galereya", `${data.gallery.length} ta surat`],
   ];
   return (
     <>

@@ -307,15 +307,15 @@ const medal = [
 function OlympiadWinners({ c }) {
   const p = c.t.pages.achievements;
   const results = c.olympiads
-    .flatMap((n) => n.olympiad.results.map((r, i) => ({ ...r, news: n, name: n.winners[i] })))
-    .sort((a, b) => a.place - b.place);
+    .flatMap((n) => n.olympiad.results.map((r, i) => ({ ...r, key: `${n.slug}-${i}`, news: n, name: n.winners[i] })))
+    .sort((a, b) => b.news.olympiad.year.localeCompare(a.news.olympiad.year) || a.place - b.place);
   if (results.length === 0) return null;
   return (
     <div className="mt-14">
       <h3 className="font-display text-2xl font-bold tracking-tight">{p.winners}</h3>
       <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {results.map(({ place, score, news: n, name }) => (
-          <li key={`${n.slug}-${place}`}>
+        {results.map(({ key, place, score, news: n, name }) => (
+          <li key={key}>
             <Link
               href={n.href}
               className="group flex h-full items-start gap-5 rounded-2xl border border-navy-900/10 bg-paper p-6 transition hover:border-brand-blue/40 hover:shadow-lg hover:shadow-navy-900/10"
@@ -329,7 +329,7 @@ function OlympiadWinners({ c }) {
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-brand-blue">
-                  {p.places[place - 1]} · {score} {p.points}
+                  {p.places[place - 1]}{score && ` · ${score} ${p.points}`}
                 </p>
                 <p className="mt-1 text-lg font-bold leading-snug">{name}</p>
                 <p className="mt-1 text-muted">{n.subject}</p>
@@ -350,7 +350,7 @@ function Certificates({ c }) {
   return (
     <ul className="mt-10 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
       {c.certificates.map((x) => (
-        <li key={x.name}>
+        <li key={x.id}>
           <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-navy-900/10">
             <Image
               src={x.photo}
@@ -453,7 +453,7 @@ export async function SportSection({ c, bare }) {
           <Gallery
             bare
             photos={sportPhotos}
-            cats={sportCats.map((key) => ({ key, label: p.sportCats[key] }))}
+            cats={sportCats.filter((key) => sportPhotos.some((x) => x.cat === key)).map((key) => ({ key, label: p.sportCats[key] }))}
             t={c.t.pages.gallery}
           />
         </div>

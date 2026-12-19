@@ -199,7 +199,7 @@ const en = {
       sport: "Over the last 3 years:",
       sportNews: "Sports news",
       sportPhotos: "Photos from competitions",
-      sportCats: { football: "Football", volleyball: "Volleyball", tennis: "Table tennis", chess: "Chess and draughts", combat: "Martial arts", archery: "Archery" },
+      sportCats: { football: "Football", volleyball: "Volleyball", tennis: "Table tennis", chess: "Chess and draughts", combat: "Martial arts", archery: "Archery", basketball: "Basketball", athletics: "Athletics", swimming: "Swimming", other: "Other" },
       medals: [
         ["3", "International gold medals"],
         ["2 · 5 · 3", "National gold, silver and bronze medals"],
@@ -233,7 +233,7 @@ const en = {
       close: "Close",
       prev: "Previous",
       next: "Next",
-      cats: { building: "Building", hall: "Assembly hall", classes: "Classrooms", computers: "Computer labs", library: "Information resource center", dorm: "Dormitory" },
+      cats: { building: "Building", hall: "Assembly hall", classes: "Classrooms", computers: "Computer labs", library: "Information resource center", dorm: "Dormitory", canteen: "Canteen", gym: "Gym", other: "Other" },
     },
     contacts: { lead: "Have a question? Get in touch." },
   },

@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { ClipboardCheck, GraduationCap, House, KeyRound, Newspaper, Send, UserRound, UsersRound } from "lucide-react";
+import { ClipboardCheck, GraduationCap, House, Images, KeyRound, Newspaper, Send, Trophy, UserRound, UsersRound } from "lucide-react";
 
 const items = [
   ["/admin", "Bosh sahifa", House],
@@ -11,15 +12,23 @@ const items = [
   ["/admin/onlayn-talim", "Onlayn taʼlim", Send],
   ["/admin/rahbariyat", "Rahbariyat", UserRound],
   ["/admin/kafedralar", "Kafedralar", UsersRound],
+  ["/admin/yutuqlar", "Yutuqlar", Trophy],
+  ["/admin/galereya", "Galereya", Images],
   ["/admin/parol", "Parol", KeyRound],
 ];
 
 // Oddiy <a>: sahifa toʻliq qayta yuklanadi, formada eski maʼlumot qolib ketmaydi
 export default function Nav() {
   const path = usePathname();
+  const list = useRef(null);
+  // Telefonda menyu yonga suriladi: ochiq boʻlim koʻrinib tursin
+  useEffect(() => {
+    const el = list.current?.querySelector("[aria-current]");
+    if (el) list.current.scrollLeft = el.offsetLeft - 16;
+  }, [path]);
   return (
     <nav aria-label="Admin panel boʻlimlari">
-      <ul className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:px-4 lg:pb-0">
+      <ul ref={list} className="relative flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:px-4 lg:pb-0">
         {items.map(([href, label, Icon]) => {
           const active = href === "/admin" ? path === href : path.startsWith(href);
           return (

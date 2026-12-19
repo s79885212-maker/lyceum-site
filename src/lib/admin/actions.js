@@ -6,8 +6,9 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { query } from "@/lib/db";
 import { locales } from "@/i18n/locales";
-import { CONTENT_TAG, buildLeaders, buildSiteData, buildStaff, deptKeys, newsTags } from "@/lib/content";
+import { CONTENT_TAG, buildCertificates, buildLeaders, buildOlympiads, buildSiteData, buildStaff, deptKeys, newsTags } from "@/lib/content";
 import { staffText } from "@/i18n/staff";
+import uz from "@/i18n/uz";
 import { checkLogin, clearAttempts, endSession, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
 import { readContent, saveContent } from "./store";
 import { isOwnPhoto } from "./photos";
@@ -108,10 +109,29 @@ function validDate(s) {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s) && s >= "2005-01-01" && s <= "2100-01-01";
 }
 
-// input: { slug?, version, date, tag, photos, texts: { uz: { title, text }, ... } }
-export async function saveNews(input) {
-  const user = await getUser();
-  if (!user) return { error: EXPIRED };
+// Yangilik va olimpiada manzillari bitta roʻyxatda: oʻchirilganlari ham band hisoblanadi
+const RESERVED = ["olimpiadalar", "sertifikatlar", "sport"];
+function freeSlug(title, fallback, overrides) {
+  const used = Object.keys(overrides).map((k) => k.match(/^(?:news|olympiad)\.(.+)$/)?.[1]);
+  const taken = new Set([...RESERVED, ...used, ...buildSiteData({}).news.map((n) => n.slug)]);
+  const base = slugify(title) || fallback;
+  let slug = base;
+  for (let i = 2; taken.has(slug); i++) slug = `${base}-${i}`;
+  return slug;
+}
+
+const BAD_PHOTO = "Suratlardan biri notoʻgʻri. Uni oʻchirib, qayta yuklang.";
+// [{ src, w, h }]; birortasi notoʻgʻri boʻlsa — null
+function parsePhotos(list, max) {
+  const photos = (Array.isArray(list) ? list : []).slice(0, max).map((p) => ({ src: p?.src, w: Math.round(Number(p?.w)), h: Math.round(Number(p?.h)) }));
+  return photos.some((p) => !isOwnPhoto(p.src) || !(p.w > 0 && p.w < 20000) || !(p.h > 0 && p.h < 20000)) ? null : photos;
+}
+
+// { uz: "...", ru: "..." } — boʻsh tarjimalar yozilmaydi
+const parseLangs = (value, max) => Object.fromEntries(locales.map((l) => [l, str(value?.[l], max)]).filter(([, v]) => v));
+
+// Sarlavha va matn 4 tilda: { texts } yoki { error }
+function parseArticle(input) {
   const texts = {};
   for (const l of locales) {
     const title = str(input?.texts?.[l]?.title, 300);
@@ -120,11 +140,31 @@ export async function saveNews(input) {
   }
   if (!texts.uz?.title) return { error: "Oʻzbekcha sarlavhani yozing." };
   if (!texts.uz.text.length) return { error: "Oʻzbekcha matnni yozing." };
+  return { texts };
+}
+
+// Xodim roʻyxatdagi oʻrnini yozadi (1, 2, 3...); natija — ikki qoʻshni orasidagi son, boshqa yozuvlar oʻzgarmaydi
+function placePos(others, place, pos) {
+  const before = others[Math.min(place, others.length + 1) - 2]?.pos;
+  const after = others[place - 1]?.pos;
+  if (pos !== undefined && pos > (before ?? -Infinity) && pos < (after ?? Infinity)) return pos;
+  if (before !== undefined && after !== undefined) return (before + after) / 2;
+  return before !== undefined ? before + 1 : (after ?? 2) - 1;
+}
+const BAD_PLACE = "Tartib raqami 1 dan 99 gacha boʻlsin.";
+const validPlace = (n) => Number.isInteger(n) && n >= 1 && n <= 99;
+
+// input: { slug?, version, date, tag, photos, texts: { uz: { title, text }, ... } }
+export async function saveNews(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const { texts, error } = parseArticle(input);
+  if (error) return { error };
   if (!validDate(input.date)) return { error: "Sanani toʻgʻri kiriting." };
   if (typeof input.tag !== "string" || !Object.hasOwn(newsTags, input.tag)) return { error: "Yangilik turini tanlang." };
-  const photos = (Array.isArray(input.photos) ? input.photos : []).slice(0, 30).map((p) => ({ src: p?.src, w: Math.round(Number(p?.w)), h: Math.round(Number(p?.h)) }));
+  const photos = parsePhotos(input.photos, 30);
+  if (!photos) return { error: BAD_PHOTO };
   if (!photos.length) return { error: "Kamida bitta surat qoʻshing." };
-  if (photos.some((p) => !isOwnPhoto(p.src) || !(p.w > 0 && p.w < 20000) || !(p.h > 0 && p.h < 20000))) return { error: "Suratlardan biri notoʻgʻri. Uni oʻchirib, qayta yuklang." };
 
   const { overrides } = await readContent();
   const all = buildSiteData(overrides).news;
@@ -132,12 +172,7 @@ export async function saveNews(input) {
   if (slug) {
     const current = validSlug(slug) && all.find((n) => n.slug === slug);
     if (!current || current.olympiad) return { error: "Bu yangilik topilmadi. Roʻyxatga qaytib, sahifani yangilang." };
-  } else {
-    const taken = new Set([...all.map((n) => n.slug), ...Object.keys(overrides).filter((k) => k.startsWith("news.")).map((k) => k.slice(5))]);
-    const base = slugify(texts.uz.title) || "yangilik";
-    slug = base;
-    for (let i = 2; taken.has(slug); i++) slug = `${base}-${i}`;
-  }
+  } else slug = freeSlug(texts.uz.title, "yangilik", overrides);
   const result = await store(`news.${slug}`, { date: input.date, tag: input.tag, photos, texts }, input.slug ? input.version : 0, user);
   return result.ok ? { ...result, slug } : result;
 }
@@ -235,21 +270,13 @@ export async function saveLeader(input) {
   const photo = input.photo || null;
   if (photo && !isOwnPhoto(photo)) return { error: "Surat notoʻgʻri. Uni qayta yuklang." };
   const place = Number(input.pos);
-  if (!Number.isInteger(place) || place < 1 || place > 99) return { error: "Tartib raqami 1 dan 99 gacha boʻlsin." };
+  if (!validPlace(place)) return { error: BAD_PLACE };
 
   const leaders = buildLeaders((await readContent()).overrides);
   const current = leaders.find((x) => x.key === input.key);
   if (input.key && !current) return { error: NOT_FOUND };
   const key = input.key || `rahbar-${randomUUID().slice(0, 8)}`;
-  // Xodim roʻyxatdagi oʻrnini yozadi (1, 2, 3...); pos — ikki qoʻshni orasidagi son, boshqa yozuvlar oʻzgarmaydi
-  const others = leaders.filter((x) => x !== current);
-  const before = others[Math.min(place, others.length + 1) - 2]?.pos;
-  const after = others[place - 1]?.pos;
-  let pos = current?.pos;
-  if (pos === undefined || pos <= (before ?? -Infinity) || pos >= (after ?? Infinity)) {
-    if (before !== undefined && after !== undefined) pos = (before + after) / 2;
-    else pos = before !== undefined ? before + 1 : (after ?? 2) - 1;
-  }
+  const pos = placePos(leaders.filter((x) => x !== current), place, current?.pos);
   const data = { pos, photo, phone, days, hours: input.from ? `${input.from}–${input.to}` : "", names, titles };
   const result = await store(`leader.${key}`, data, input.key ? input.version : 0, user);
   return result.ok ? { ...result, id: key } : result;
@@ -268,7 +295,7 @@ export async function deleteLeader(key, version) {
 // Tayyor kalit yoki xodimning oʻz matni ({ uz, ru, en, zh }); notoʻgʻri boʻlsa — null
 function choice(dict, value) {
   if (typeof value === "string") return Object.hasOwn(dict, value) ? value : null;
-  const own = Object.fromEntries(locales.map((l) => [l, str(value?.[l], 200)]).filter(([, v]) => v));
+  const own = parseLangs(value, 200);
   return own.uz ? own : null;
 }
 
@@ -311,4 +338,116 @@ export async function deleteTeacher(id, version) {
   if (!user) return { error: EXPIRED };
   if (!Object.values(buildStaff((await readContent()).overrides)).flat().some((p) => p.id === id)) return { error: NOT_FOUND };
   return store(`teacher.${id}`, { deleted: true }, version, user);
+}
+
+// ---------- Olimpiadalar ----------
+// input: { slug?, version, date, year, subject, stage: { uz }, photos, results: [{ place, score, name: { uz } }], texts }
+export async function saveOlympiad(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const list = Array.isArray(input?.results) ? input.results.slice(0, 20) : [];
+  if (!list.length) return { error: "Kamida bitta gʻolibni qoʻshing." };
+  const results = list.map((r) => ({ place: Number(r?.place), score: str(r?.score, 10).replace(".", ","), name: parseLangs(r?.name, 120) }));
+  if (results.some((r) => !r.name.uz)) return { error: "Har bir gʻolibning oʻzbekcha ism-familiyasini yozing." };
+  if (results.some((r) => !Number.isInteger(r.place) || !uz.pages.achievements.places[r.place - 1])) return { error: "Oʻrinni tanlang." };
+  if (results.some((r) => r.score && !/^\d{1,4}(,\d{1,2})?$/.test(r.score))) return { error: "Ball faqat raqam bilan yoziladi. Namuna: 74,2" };
+  const subject = choice(staffText.uz.subjects, input.subject);
+  if (!subject) return { error: "Fanni tanlang yoki oʻzbekcha nomini yozing." };
+  const stage = parseLangs(input.stage, 200);
+  if (!stage.uz) return { error: "Olimpiada bosqichini oʻzbekcha yozing." };
+  const [, from, to] = str(input.year, 9).match(/^(\d{4})\/(\d{4})$/) ?? [];
+  if (!from || Number(to) !== Number(from) + 1) return { error: "Oʻquv yilini toʻgʻri yozing. Namuna: 2026/2027" };
+  if (!validDate(input.date)) return { error: "Sanani toʻgʻri kiriting." };
+  const { texts, error } = parseArticle(input);
+  if (error) return { error };
+  const photos = parsePhotos(input.photos, 30);
+  if (!photos) return { error: BAD_PHOTO };
+  if (!photos.length) return { error: "Kamida bitta surat qoʻshing." };
+
+  const { overrides } = await readContent();
+  if (input.slug && !buildOlympiads(overrides).some((x) => x.slug === input.slug)) return { error: NOT_FOUND };
+  const slug = input.slug || freeSlug(texts.uz.title, "olimpiada", overrides);
+  const result = await store(`olympiad.${slug}`, { date: input.date, year: `${from}/${to}`, subject, stage, photos, results, texts }, input.slug ? input.version : 0, user);
+  return result.ok ? { ...result, id: slug } : result;
+}
+
+export async function deleteOlympiad(slug, version) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  if (!buildOlympiads((await readContent()).overrides).some((x) => x.slug === slug)) return { error: NOT_FOUND };
+  return store(`olympiad.${slug}`, { deleted: true }, version, user);
+}
+
+// ---------- Sertifikatlar ----------
+// "IELTS 8.0, Matematika A+" -> [{ exam: "IELTS", score: "8.0" }, { exam: "math", score: "A+" }]; notoʻgʻri boʻlsa — null
+function parseScores(value) {
+  const parts = str(value, 200).split(/[;\n]|,(?=\s)/).map((x) => x.trim()).filter(Boolean);
+  const { exams } = uz.pages.achievements.certificates;
+  const scores = parts.map((x) => {
+    const [, name, score] = x.match(/^(.+?)\s+(\S+)$/) ?? [];
+    const key = Object.keys(exams).find((k) => exams[k].toLowerCase() === name?.toLowerCase());
+    return { exam: key ?? name, score };
+  });
+  return scores.length && scores.every((x) => x.exam) ? scores : null;
+}
+
+// input: { id?, version, place, photo: { src, w, h }, name: { uz }, scores: "IELTS 8.0, SAT 1550" }
+export async function saveCertificate(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const photos = parsePhotos([input?.photo], 1);
+  if (!photos) return { error: "Poster suratini yuklang." };
+  const name = parseLangs(input.name, 120);
+  if (!name.uz) return { error: "Oʻquvchining oʻzbekcha ism-familiyasini yozing." };
+  const scores = parseScores(input.scores);
+  if (!scores) return { error: "Natijani yozing: imtihon nomi va ball. Namuna: IELTS 8.0, SAT 1550" };
+  const place = Number(input.place);
+  if (!validPlace(place)) return { error: BAD_PLACE };
+  const list = buildCertificates((await readContent()).overrides);
+  const current = list.find((x) => x.id === input.id);
+  if (input.id && !current) return { error: NOT_FOUND };
+  const id = input.id || randomUUID();
+  const { src, w, h } = photos[0];
+  const pos = placePos(list.filter((x) => x !== current), place, current?.pos);
+  const result = await store(`certificate.${id}`, { pos, photo: src, w, h, name, scores }, input.id ? input.version : 0, user);
+  return result.ok ? { ...result, id } : result;
+}
+
+export async function deleteCertificate(id, version) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  if (!buildCertificates((await readContent()).overrides).some((x) => x.id === id)) return { error: NOT_FOUND };
+  return store(`certificate.${id}`, { deleted: true }, version, user);
+}
+
+// ---------- Yutuqlar raqamlari ----------
+// input: { version, years: [{ year, n }], medals: [3 ta { value, label: { uz } }] }
+export async function saveAchievements(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const years = (Array.isArray(input?.years) ? input.years : []).slice(0, 12).map((x) => [str(x?.year, 4), x?.n === "" ? NaN : Number(x?.n)]);
+  if (!years.length) return { error: "Kamida bitta yilni qoldiring." };
+  if (years.some(([y, n]) => !/^20\d\d$/.test(y) || !Number.isInteger(n) || n < 0 || n > 9999)) return { error: "Yil va oʻquvchilar sonini raqam bilan yozing. Namuna: 2025 va 40" };
+  if (new Set(years.map(([y]) => y)).size !== years.length) return { error: "Bitta yil ikki marta yozilgan." };
+  if (!Array.isArray(input.medals) || input.medals.length !== 3) return { error: "Maʼlumot notoʻgʻri." };
+  const medals = input.medals.map((m) => ({ value: str(m?.value, 20), label: parseLangs(m?.label, 200) }));
+  if (medals.some((m) => !m.value || !m.label.uz)) return { error: "Har bir medal qatorida soni va oʻzbekcha nomi boʻlsin." };
+  return store("achievements", { years: years.sort((a, b) => a[0].localeCompare(b[0])), medals }, input.version, user);
+}
+
+// ---------- Albomlar (galereya va sport suratlari) ----------
+// input: { album: "gallery" | "sportPhotos", version, photos: [{ src, cat, w, h }] }
+export async function saveAlbum(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const site = buildSiteData({});
+  const cats = { gallery: site.galleryCats, sportPhotos: site.sportCats }[input?.album];
+  if (!cats) return { error: "Maʼlumot notoʻgʻri." };
+  const photos = parsePhotos(input.photos, 400);
+  if (!photos) return { error: BAD_PHOTO };
+  if (!photos.length) return { error: "Albomda kamida bitta surat qolsin." };
+  if (input.photos.length > 400) return { error: "Albomga 400 tagacha surat sigʻadi. Eskilarini oʻchiring." };
+  const full = photos.map((p, i) => ({ ...p, cat: input.photos[i].cat }));
+  if (full.some((p) => !cats.includes(p.cat))) return { error: "Har bir surat uchun boʻlimni tanlang." };
+  return store(`site.${input.album}`, full, input.version, user);
 }

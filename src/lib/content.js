@@ -7,6 +7,10 @@
 //   graduate.<id>         — bitta bitiruvchi: { name, year, uni: { uz, ru, en, zh } } yoki { deleted: true }
 //   leader.<kalit>        — rahbar: { pos, photo, phone, days, hours, names: { uz: [..] }, titles: { uz } } yoki { deleted: true }
 //   teacher.<id>          — oʻqituvchi: { dept, name, subject, edu, spec, category, years, certs, degree, role } yoki { deleted: true }
+//   olympiad.<slug>       — olimpiada natijasi: { date, year, subject, stage: { uz }, photos, results: [{ place, score, name: { uz } }], texts } yoki { deleted: true }
+//   certificate.<id>      — sertifikat: { pos, photo, w, h, name: { uz }, scores: [{ exam, score }] } yoki { deleted: true }
+//   achievements          — raqamlar: { years: [["2024", 40]], medals: [{ value, label: { uz } }] }
+//   site.gallery, site.sportPhotos — albomlar: [{ src, cat, w, h }]
 //   quality               — taʼlim sifati: { items: [{ uz: { title, text }, ... }] }
 //   online                — onlayn taʼlim: { links: { <fan>: "https://t.me/..." } }
 import { cacheLife, cacheTag } from "next/cache";
@@ -69,12 +73,68 @@ for (const { slug, olympiad } of siteDefaults.news) {
 }
 newsTags[SPORT_TAG] = { uz: "Sport", ru: "Спорт", en: "Sport", zh: "体育" };
 
+const perLang = (fn) => Object.fromEntries(Object.entries(textDefaults).map(([l, t]) => [l, fn(t)]));
+
+// ---------- Olimpiadalar ----------
+const olympiadDefaults = siteDefaults.news
+  .filter((n) => n.olympiad)
+  .map(({ slug, date, photos, olympiad }) => ({
+    slug,
+    date,
+    photos,
+    year: olympiad.year,
+    subject: perLang((t) => t.newsItems[slug].subject),
+    stage: perLang((t) => t.newsItems[slug].stage),
+    results: olympiad.results.map((r, i) => ({ ...r, name: perLang((t) => t.newsItems[slug].winners[i]) })),
+    texts: perLang((t) => ({ title: t.newsItems[slug].title, text: t.newsItems[slug].text })),
+  }));
+const olympiadTag = perLang((t) => t.newsItems[olympiadDefaults[0].slug].tag);
+export const olympiadStage = olympiadDefaults[0].stage;
+
+export function buildOlympiads(overrides) {
+  const edited = new Map(entries(overrides, "olympiad."));
+  const own = new Set(olympiadDefaults.map((x) => x.slug));
+  return [
+    ...olympiadDefaults.map((x) => (edited.has(x.slug) ? { slug: x.slug, ...edited.get(x.slug) } : x)),
+    ...[...edited].filter(([slug]) => !own.has(slug)).map(([slug, x]) => ({ slug, ...x })),
+  ].filter((x) => !x.deleted);
+}
+
+// ---------- Sertifikatlar ----------
+const certificateDefaults = Object.fromEntries(
+  siteDefaults.certificates.map(({ photo, w, h, scores }, i) => [
+    `sertifikat-${i + 1}`,
+    { pos: i + 1, photo, w, h, scores, name: perLang((t) => t.pages.achievements.certificates.names[i]) },
+  ]),
+);
+
+export function buildCertificates(overrides) {
+  return Object.entries({ ...certificateDefaults, ...Object.fromEntries(entries(overrides, "certificate.")) })
+    .filter(([, x]) => !x.deleted)
+    .map(([id, x]) => ({ id, ...x }))
+    .sort((a, b) => a.pos - b.pos);
+}
+
+// ---------- Yutuqlar raqamlari ----------
+// Iqtidorli oʻquvchilar soni: tarjimasi tayyor
+const ruStudents = new Intl.PluralRules("ru");
+const students = {
+  uz: (n) => `${n} nafar`,
+  ru: (n) => `${n} ${{ one: "ученик", few: "ученика" }[ruStudents.select(n)] ?? "учеников"}`,
+  en: (n) => `${n} ${n === 1 ? "student" : "students"}`,
+  zh: (n) => `${n} 名学生`,
+};
+const achievementDefaults = {
+  years: uz.pages.achievements.years.map(([year, n]) => [year, parseInt(n, 10)]),
+  medals: uz.pages.achievements.medals.map(([value], i) => ({ value, label: perLang((t) => t.pages.achievements.medals[i][1]) })),
+};
+export const buildAchievements = (overrides) => overrides.achievements ?? achievementDefaults;
+
 // ---------- Rahbariyat ----------
 const leaderDefaults = Object.fromEntries(
   siteDefaults.menu
     .find((m) => m.key === "leadership")
     .children.map(({ key, id }, i) => {
-      const perLang = (fn) => Object.fromEntries(Object.entries(textDefaults).map(([l, t]) => [l, fn(t)]));
       return [key, { id, pos: i + 1, ...siteDefaults.leaders[i], names: perLang((t) => t.pages.leadership.names[i]), titles: perLang((t) => t.menu[key]) }];
     }),
 );
@@ -112,9 +172,11 @@ export function buildSiteData(overrides) {
   const data = merge(siteDefaults, overrides, "site.");
   data.leaders = buildLeaders(overrides).map(({ key, id, photo, phone, days, hours }) => ({ key, id, photo, phone, days, hours }));
   data.menu = data.menu.map((m) => (m.key === "leadership" ? { ...m, children: data.leaders.map(({ key, id }) => ({ key, id })) } : m));
+  data.certificates = buildCertificates(overrides).map(({ id, photo, w, h, scores }) => ({ id, photo, w, h, scores }));
   const edited = new Map(entries(overrides, "news."));
   data.news = [
-    ...data.news.filter((n) => !edited.has(n.slug)),
+    ...buildOlympiads(overrides).map(({ slug, date, photos, year, results }) => ({ slug, date, photos, olympiad: { year, results: results.map(({ place, score }) => ({ place, score })) } })),
+    ...data.news.filter((n) => !n.olympiad && !edited.has(n.slug)),
     ...[...edited].filter(([, n]) => !n.deleted).map(([slug, n]) => ({ slug, date: n.date, photos: n.photos, sport: n.tag === SPORT_TAG })),
   ];
   data.graduates = entries(overrides, "graduate.")
@@ -139,9 +201,28 @@ export function buildTexts(lang, overrides) {
       text: own?.text?.length ? own.text : n.texts.uz.text,
     };
   }
+  for (const x of buildOlympiads(overrides)) {
+    const own = x.texts[lang];
+    t.newsItems[x.slug] = {
+      winners: x.results.map((r) => r.name[lang] || r.name.uz),
+      subject: choiceLabel(staffTextDefaults[lang].subjects, x.subject, lang),
+      stage: x.stage[lang] || x.stage.uz,
+      tag: olympiadTag[lang],
+      title: own?.title || x.texts.uz.title,
+      text: own?.text?.length ? own.text : x.texts.uz.text,
+    };
+  }
   const leaders = buildLeaders(overrides);
   t.menu = { ...t.menu, ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
   t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
+  const { years, medals } = buildAchievements(overrides);
+  const achievements = t.pages.achievements;
+  t.pages.achievements = {
+    ...achievements,
+    years: years.map(([year, n]) => [year, students[lang](n)]),
+    medals: medals.map((m) => [m.value, m.label[lang] || m.label.uz]),
+    certificates: { ...achievements.certificates, names: buildCertificates(overrides).map((x) => x.name[lang] || x.name.uz) },
+  };
   if (overrides.quality) {
     const items = overrides.quality.items;
     const education = t.pages.education;
