@@ -12,6 +12,7 @@ import { Field, Notice, inputCls, primaryCls } from "./ui";
 export default function NewsForm({ item, tags, justSaved }) {
   const [form, setForm] = useState(item);
   const [uploading, setUploading] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const { pending, status, touch, run } = useSave();
   const set = (patch) => {
     touch();
@@ -25,8 +26,12 @@ export default function NewsForm({ item, tags, justSaved }) {
       () => saveNews(form),
       (r) => {
         // Yangi yangilik: endi uning oʻz sahifasida davom etamiz
-        if (!form.slug) setTimeout(() => window.location.replace(`/admin/yangiliklar/${r.slug}?saqlandi=1`));
-        else setForm((f) => ({ ...f, version: r.version }));
+        // (slug darhol yoziladi: “Saqlash” yana bosilsa, nusxa yaratilmaydi)
+        setForm((f) => ({ ...f, slug: r.slug, version: r.version }));
+        if (!form.slug) {
+          setLeaving(true);
+          setTimeout(() => window.location.replace(`/admin/yangiliklar/${r.slug}?saqlandi=1`));
+        }
       },
     );
   }
@@ -63,7 +68,7 @@ export default function NewsForm({ item, tags, justSaved }) {
         <Notice {...status} ok={status.ok ?? (justSaved ? "Yangilik saytga qoʻshildi." : undefined)} />
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-5">
-            <button disabled={pending || uploading} className={primaryCls}>{pending ? "Saqlanmoqda…" : uploading ? "Suratlar yuklanmoqda…" : "Saqlash"}</button>
+            <button disabled={pending || uploading || leaving} className={primaryCls}>{pending || leaving ? "Saqlanmoqda…" : uploading ? "Suratlar yuklanmoqda…" : "Saqlash"}</button>
             {form.slug && <a href={`/uz/yangiliklar/${form.slug}`} className="font-semibold text-brand-blue hover:underline">Saytda koʻrish</a>}
           </div>
           {form.slug && (
