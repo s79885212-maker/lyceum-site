@@ -72,7 +72,11 @@ export default async function GuidePage() {
         <p>“Bu maʼlumotni hozirgina boshqa xodim oʻzgartirdi” degan yozuv chiqsa, sahifani yangilab, oʻzgarishni qayta kiriting.</p>
       </Part>
       <Part title="Parol">
-        <p>Parolni <a href="/admin/parol" className="font-semibold text-brand-blue hover:underline">Parol</a> boʻlimida oʻzgartirasiz. Parolni unutsangiz, asosiy administratordan yangi havola soʻrang.</p>
+        <p>Parolni <a href="/admin/parol" className="font-semibold text-brand-blue hover:underline">Parol</a> boʻlimida oʻzgartirasiz. Parolni unutsangiz, hamkasbingizdan yangi havola soʻrang: u “Xodimlar” boʻlimida “Parolni tiklash havolasi”ni bosadi.</p>
+      </Part>
+      <Part title="Yangi xodim qoʻshish">
+        <p><a href="/admin/xodimlar" className="font-semibold text-brand-blue hover:underline">Xodimlar</a> boʻlimida ismini yozib, “Havola yaratish”ni bosing va havolani faqat shu xodimning oʻziga yuboring. U login va parolni oʻzi tanlaydi. Havola 7 kun va bir marta ishlaydi.</p>
+        <p>Xodim ishdan ketsa, uning yonidagi “Kirishni yopish”ni bosing.</p>
       </Part>
       <Part title="Esda tuting">
         <ul className="list-disc space-y-2 pl-6">{rules.map((x) => <li key={x}>{x}</li>)}</ul>

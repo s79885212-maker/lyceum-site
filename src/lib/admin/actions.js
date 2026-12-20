@@ -9,7 +9,7 @@ import { locales } from "@/i18n/locales";
 import { CONTENT_TAG, buildCertificates, buildLeaders, buildOlympiads, buildSiteData, buildStaff, deptKeys, newsTags } from "@/lib/content";
 import { staffText } from "@/i18n/staff";
 import uz from "@/i18n/uz";
-import { acceptInvite, checkLogin, clearAttempts, createInvite, endSession, findInvite, getUser, hashPassword, hasUsers, normalizeLogin, requireAdmin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
+import { acceptInvite, checkLogin, clearAttempts, createInvite, endSession, findInvite, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
 import { readContent, restorePoint, saveContent } from "./store";
 import { isOwnPhoto } from "./photos";
 import { allSections, isLang } from "./sections";
@@ -87,17 +87,18 @@ export async function changePassword(_, form) {
   return { ok: "Parol oʻzgartirildi. Boshqa qurilmalarda qaytadan kirish kerak boʻladi." };
 }
 
-// ---------- Xodimlar (faqat asosiy administrator) ----------
+// ---------- Xodimlar ----------
+// Hamma xodim boshqalarni taklif qila oladi. Asosiy administratorning (role = admin) kirishi va paroliga tegib boʻlmaydi
 // Taklif havolasi faqat shu javobda koʻrinadi: bazada uning xeshi qoladi
 export async function inviteStaff(_, form) {
-  await requireAdmin();
+  await requireUser();
   const name = str(form.get("name"), 80);
   if (!name) return { error: "Xodimning ismini yozing." };
   return { name, token: await createInvite(name) };
 }
 
 export async function resetStaffPassword(_, form) {
-  await requireAdmin();
+  await requireUser();
   const [user] = await query("select id, name from admin_users where id = $1::bigint and active and role <> 'admin'", [staffId(form)]);
   if (!user) return { error: "Xodim topilmadi. Sahifani yangilang." };
   return { name: user.name, token: await createInvite(user.name, user.id) };
@@ -107,9 +108,9 @@ const staffId = (form) => (/^\d{1,15}$/.test(form.get("id")) ? form.get("id") : 
 
 // Kirishni yopish yoki qayta ochish. Yopilganda xodim darhol hamma qurilmadan chiqariladi
 export async function setStaffAccess(form) {
-  await requireAdmin();
+  const me = await requireUser();
   const active = form.get("active") === "1";
-  const [user] = await query("update admin_users set active = $2::boolean where id = $1::bigint and role <> 'admin' returning id", [staffId(form), active]);
+  const [user] = await query("update admin_users set active = $2::boolean where id = $1::bigint and role <> 'admin' and id <> $3::bigint returning id", [staffId(form), active, me.id]);
   if (user && !active) {
     await query("delete from admin_sessions where user_id = $1", [user.id]);
     await query("delete from admin_invites where user_id = $1", [user.id]);
@@ -118,7 +119,7 @@ export async function setStaffAccess(form) {
 }
 
 export async function cancelInvite(form) {
-  await requireAdmin();
+  await requireUser();
   await query("delete from admin_invites where token_hash = $1 and user_id is null", [String(form.get("id") ?? "")]);
   redirect("/admin/xodimlar");
 }
@@ -129,7 +130,7 @@ export async function acceptStaffInvite(_, form) {
   const login = normalizeLogin(form.get("login"));
   const fail = (error) => ({ error, login });
   const invite = await findInvite(token);
-  if (!invite) return fail("Havola eskirgan yoki ishlatib boʻlingan. Administratordan yangisini soʻrang.");
+  if (!invite) return fail("Havola eskirgan yoki ishlatib boʻlingan. Hamkasbingizdan yangisini soʻrang.");
   if (!invite.login && !LOGIN.test(login)) return fail(BAD_LOGIN);
   const password = String(form.get("password") ?? "");
   const bad = passwordError(password, String(form.get("repeat") ?? ""));
@@ -143,7 +144,7 @@ export async function acceptStaffInvite(_, form) {
     if (/duplicate key/i.test(e.message)) return fail(TAKEN);
     throw e;
   }
-  if (!id) return fail("Havola eskirgan yoki ishlatib boʻlingan. Administratordan yangisini soʻrang.");
+  if (!id) return fail("Havola eskirgan yoki ishlatib boʻlingan. Hamkasbingizdan yangisini soʻrang.");
   await startSession(id);
   redirect("/admin");
 }

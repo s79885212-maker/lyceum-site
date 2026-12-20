@@ -18,7 +18,7 @@ export default async function PanelLayout({ children }) {
             <button className="min-h-11 rounded-lg px-3 font-medium text-white/80 hover:text-white">Chiqish</button>
           </form>
         </div>
-        <Nav admin={user.role === "admin"} />
+        <Nav />
         <div className="mt-auto hidden px-7 py-5 lg:block">
           <p className="truncate font-medium">{user.name}</p>
           <form action={logout}>

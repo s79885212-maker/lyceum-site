@@ -12,7 +12,7 @@ export default async function InvitePage({ params }) {
   const invite = await findInvite(token);
   if (!invite) {
     return (
-      <EntryScreen title="Havola ishlamaydi" text="U eskirgan yoki ishlatib boʻlingan. Administratordan yangi havola soʻrang.">
+      <EntryScreen title="Havola ishlamaydi" text="U eskirgan yoki ishlatib boʻlingan. Hamkasbingizdan yangi havola soʻrang.">
         <a href="/admin/kirish" className={secondaryCls}>Kirish sahifasi</a>
       </EntryScreen>
     );

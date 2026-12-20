@@ -104,12 +104,6 @@ export async function requireUser() {
   return (await getUser()) ?? redirect("/admin/kirish");
 }
 
-// Xodimlar roʻyxatini faqat asosiy administrator boshqaradi
-export async function requireAdmin() {
-  const user = await requireUser();
-  return user.role === "admin" ? user : redirect("/admin");
-}
-
 // ---------- Bir martalik havolalar ----------
 export const INVITE_DAYS = 7;
 

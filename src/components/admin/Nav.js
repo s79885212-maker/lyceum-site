@@ -18,13 +18,13 @@ const items = [
   ["/admin/galereya", "Galereya", Images],
   ["/admin/aloqa", "Aloqa va menyu", Phone],
   ["/admin/tarix", "Oʻzgarishlar tarixi", History],
-  ["/admin/xodimlar", "Xodimlar", UserCog, true], // faqat asosiy administratorga
+  ["/admin/xodimlar", "Xodimlar", UserCog],
   ["/admin/qollanma", "Qoʻllanma", BookOpen],
   ["/admin/parol", "Parol", KeyRound],
 ];
 
 // Oddiy <a>: sahifa toʻliq qayta yuklanadi, formada eski maʼlumot qolib ketmaydi
-export default function Nav({ admin }) {
+export default function Nav() {
   const path = usePathname();
   const list = useRef(null);
   // Telefonda menyu yonga suriladi: ochiq boʻlim koʻrinib tursin
@@ -35,7 +35,7 @@ export default function Nav({ admin }) {
   return (
     <nav aria-label="Admin panel boʻlimlari">
       <ul ref={list} className="relative flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:px-4 lg:pb-0">
-        {items.filter(([, , , adminOnly]) => admin || !adminOnly).map(([href, label, Icon]) => {
+        {items.map(([href, label, Icon]) => {
           const active = href === "/admin" ? path === href : path.startsWith(href);
           return (
             <li key={href} className="shrink-0">

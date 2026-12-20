@@ -1,5 +1,5 @@
 import { cancelInvite } from "@/lib/admin/actions";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireUser } from "@/lib/admin/auth";
 import { query } from "@/lib/db";
 import { PageTitle, secondaryCls } from "@/components/admin/ui";
 import { InviteStaffForm, StaffActions } from "@/components/admin/StaffForms";
@@ -11,12 +11,12 @@ export const metadata = { title: "Xodimlar" };
 const day = new Intl.DateTimeFormat("uz-Latn-UZ", { day: "numeric", month: "long", timeZone: "Asia/Tashkent" });
 
 export default async function StaffPage() {
-  await requireAdmin();
+  const me = await requireUser();
   const users = await query("select id, login, name, role, active from admin_users order by active desc, id");
   const invites = await query("select token_hash, name, expires_at from admin_invites where user_id is null and expires_at > now() order by expires_at desc");
   return (
     <>
-      <PageTitle title="Xodimlar" text="Har bir xodim oʻz logini bilan kiradi va hamma boʻlimlarni tahrirlay oladi. Bu sahifani faqat siz koʻrasiz." />
+      <PageTitle title="Xodimlar" text="Har bir xodim oʻz logini bilan kiradi va hamma boʻlimlarni tahrirlay oladi. Yangi xodimni istalgan xodim taklif qilishi mumkin." />
       <ul className="divide-y divide-navy-900/10 border-y border-navy-900/10">
         {users.map((u) => (
           <li key={u.id} className="grid gap-4 px-2 py-5 md:grid-cols-[1fr_1.6fr] md:items-start">
@@ -24,7 +24,7 @@ export default async function StaffPage() {
               <p className="break-words font-display text-xl font-bold">{u.name}</p>
               <p className="break-words text-muted">{u.login}{!u.active && ", kirishi yopilgan"}</p>
             </div>
-            {u.role === "admin" ? <p className="text-muted md:pt-2">Asosiy administrator</p> : <StaffActions id={String(u.id)} active={u.active} />}
+            {u.role === "admin" || u.id === me.id ? <p className="text-muted md:pt-2">{u.role === "admin" ? "Asosiy administrator" : "Bu siz"}</p> : <StaffActions key={String(u.active)} id={String(u.id)} active={u.active} />}
           </li>
         ))}
       </ul>
