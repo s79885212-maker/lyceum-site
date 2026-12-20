@@ -47,3 +47,14 @@ create table if not exists admin_attempts (
 );
 
 create index if not exists admin_attempts_idx on admin_attempts (bucket, at);
+
+-- Ishdan ketgan xodim oʻchirilmaydi, faqat kirishi yopiladi (tarixda ismi qoladi)
+alter table admin_users add column if not exists active boolean not null default true;
+
+-- Bir martalik havolalar: yangi xodim (user_id boʻsh) yoki parolni tiklash. Havoladagi kalitning faqat xeshi saqlanadi
+create table if not exists admin_invites (
+  token_hash text primary key,
+  name text not null,
+  user_id bigint references admin_users (id) on delete cascade,
+  expires_at timestamptz not null
+);

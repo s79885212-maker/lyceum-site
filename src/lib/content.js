@@ -38,8 +38,11 @@ async function loadOverrides() {
   cacheLife("max");
   if (!hasDb) return {};
   const rows = await query("select key, data from content");
-  return Object.fromEntries(rows.map((r) => [r.key, r.data]));
+  return toOverrides(rows);
 }
+
+// { reset: true } — boʻlim tarixdan koddagi asl holatiga qaytarilgan
+export const toOverrides = (rows) => Object.fromEntries(rows.filter((r) => !r.data?.reset).map((r) => [r.key, r.data]));
 
 // { news: [...], about: {...} } ichidagi har bir boʻlimni bazadagi nusxasi bilan almashtiradi
 function merge(defaults, overrides, prefix) {
@@ -332,4 +335,18 @@ export async function getStaff(lang) {
     staff: buildStaff(overrides),
     staffText: merge(staffTextDefaults[lang], overrides, `staffText.${lang}.`),
   };
+}
+
+// Koddagi asl nusxasi bor kalitlar (qolganlarini xodimlar yaratgan)
+const itemDefaults = {
+  news: siteDefaults.news.filter((n) => !n.olympiad).map((n) => n.slug),
+  olympiad: olympiadDefaults.map((x) => x.slug),
+  certificate: Object.keys(certificateDefaults),
+  leader: Object.keys(leaderDefaults),
+  teacher: Object.keys(teacherDefaults),
+  graduate: [],
+};
+export function hasDefault(key) {
+  const [, kind, id] = key.match(/^([a-z]+)\.(.+)$/) ?? [];
+  return itemDefaults[kind]?.includes(id) ?? true;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { changePassword, createFirstAdmin, login } from "@/lib/admin/actions";
+import { acceptStaffInvite, changePassword, createFirstAdmin, login } from "@/lib/admin/actions";
 import { Field, Notice, inputCls, primaryCls } from "./ui";
 
 const passwordHint = "Kamida 10 ta belgi. Boshqa saytlardagi parolingizni ishlatmang.";
@@ -64,6 +64,31 @@ export function PasswordForm({ login: userLogin }) {
       </Field>
       <Notice {...state} />
       <button disabled={pending} className={primaryCls}>{pending ? "Saqlanmoqda…" : "Parolni oʻzgartirish"}</button>
+    </form>
+  );
+}
+
+// Taklif havolasi: yangi xodim login va parol tanlaydi, parol tiklanayotganda — faqat parol
+export function InviteForm({ token, login: ownLogin }) {
+  const [state, action, pending] = useActionState(acceptStaffInvite, {});
+  return (
+    <form action={action} className="space-y-5">
+      <input type="hidden" name="token" value={token} />
+      {ownLogin ? (
+        <input type="text" name="username" autoComplete="username" defaultValue={ownLogin} hidden readOnly />
+      ) : (
+        <Field label="Login" hint="Lotin harflari va raqamlar, masalan: aziza.karimova">
+          <input {...loginProps} defaultValue={state.login} />
+        </Field>
+      )}
+      <Field label="Yangi parol" hint={passwordHint}>
+        <input name="password" type="password" required minLength={10} autoComplete="new-password" className={inputCls} />
+      </Field>
+      <Field label="Parolni takrorlang">
+        <input name="repeat" type="password" required autoComplete="new-password" className={inputCls} />
+      </Field>
+      <Notice error={state.error} />
+      <button disabled={pending} className={`${primaryCls} w-full`}>{pending ? "Saqlanmoqda…" : "Saqlash va kirish"}</button>
     </form>
   );
 }

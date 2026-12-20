@@ -9,8 +9,8 @@ import { locales } from "@/i18n/locales";
 import { CONTENT_TAG, buildCertificates, buildLeaders, buildOlympiads, buildSiteData, buildStaff, deptKeys, newsTags } from "@/lib/content";
 import { staffText } from "@/i18n/staff";
 import uz from "@/i18n/uz";
-import { checkLogin, clearAttempts, endSession, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
-import { readContent, saveContent } from "./store";
+import { acceptInvite, checkLogin, clearAttempts, createInvite, endSession, findInvite, getUser, hashPassword, hasUsers, normalizeLogin, requireAdmin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
+import { readContent, restorePoint, saveContent } from "./store";
 import { isOwnPhoto } from "./photos";
 import { allSections, isLang } from "./sections";
 
@@ -47,6 +47,9 @@ function passwordError(password, repeat) {
   return null;
 }
 
+const LOGIN = /^[a-z0-9._-]{3,40}$/;
+const BAD_LOGIN = "Login 3–40 ta belgi: lotin harflari, raqam, nuqta yoki chiziqcha.";
+
 // Birinchi administrator: faqat bazada hali hech kim boʻlmasa va Vercel'dagi maxfiy kod toʻgʻri kiritilsa
 export async function createFirstAdmin(_, form) {
   const secret = process.env.ADMIN_SETUP_CODE;
@@ -56,7 +59,7 @@ export async function createFirstAdmin(_, form) {
   if (await tooManyAttempts("setup")) return fail(BLOCKED);
   if (!sameSecret(String(form.get("code") ?? "").trim(), secret.trim())) return fail("Maxfiy kod notoʻgʻri.");
   if (!values.name) return fail("Ismingizni kiriting.");
-  if (!/^[a-z0-9._-]{3,40}$/.test(values.login)) return fail("Login 3–40 ta belgi: lotin harflari, raqam, nuqta yoki chiziqcha.");
+  if (!LOGIN.test(values.login)) return fail(BAD_LOGIN);
   const password = String(form.get("password") ?? "");
   const bad = passwordError(password, String(form.get("repeat") ?? ""));
   if (bad) return fail(bad);
@@ -82,6 +85,76 @@ export async function changePassword(_, form) {
   await clearAttempts(`parol:${user.login}`);
   await startSession(user.id);
   return { ok: "Parol oʻzgartirildi. Boshqa qurilmalarda qaytadan kirish kerak boʻladi." };
+}
+
+// ---------- Xodimlar (faqat asosiy administrator) ----------
+// Taklif havolasi faqat shu javobda koʻrinadi: bazada uning xeshi qoladi
+export async function inviteStaff(_, form) {
+  await requireAdmin();
+  const name = str(form.get("name"), 80);
+  if (!name) return { error: "Xodimning ismini yozing." };
+  return { name, token: await createInvite(name) };
+}
+
+export async function resetStaffPassword(_, form) {
+  await requireAdmin();
+  const [user] = await query("select id, name from admin_users where id = $1::bigint and active and role <> 'admin'", [staffId(form)]);
+  if (!user) return { error: "Xodim topilmadi. Sahifani yangilang." };
+  return { name: user.name, token: await createInvite(user.name, user.id) };
+}
+
+const staffId = (form) => (/^\d{1,15}$/.test(form.get("id")) ? form.get("id") : null);
+
+// Kirishni yopish yoki qayta ochish. Yopilganda xodim darhol hamma qurilmadan chiqariladi
+export async function setStaffAccess(form) {
+  await requireAdmin();
+  const active = form.get("active") === "1";
+  const [user] = await query("update admin_users set active = $2::boolean where id = $1::bigint and role <> 'admin' returning id", [staffId(form), active]);
+  if (user && !active) {
+    await query("delete from admin_sessions where user_id = $1", [user.id]);
+    await query("delete from admin_invites where user_id = $1", [user.id]);
+  }
+  redirect("/admin/xodimlar");
+}
+
+export async function cancelInvite(form) {
+  await requireAdmin();
+  await query("delete from admin_invites where token_hash = $1 and user_id is null", [String(form.get("id") ?? "")]);
+  redirect("/admin/xodimlar");
+}
+
+// Xodim havolani ochib, login va parolni oʻzi tanlaydi (parol tiklanayotganda — faqat parolni)
+export async function acceptStaffInvite(_, form) {
+  const token = String(form.get("token") ?? "");
+  const login = normalizeLogin(form.get("login"));
+  const fail = (error) => ({ error, login });
+  const invite = await findInvite(token);
+  if (!invite) return fail("Havola eskirgan yoki ishlatib boʻlingan. Administratordan yangisini soʻrang.");
+  if (!invite.login && !LOGIN.test(login)) return fail(BAD_LOGIN);
+  const password = String(form.get("password") ?? "");
+  const bad = passwordError(password, String(form.get("repeat") ?? ""));
+  if (bad) return fail(bad);
+  const TAKEN = "Bu login band. Boshqasini oʻylab toping.";
+  if (!invite.login && (await query("select 1 from admin_users where login = $1", [login])).length) return fail(TAKEN);
+  let id;
+  try {
+    id = await acceptInvite(token, invite.login ? null : login, password);
+  } catch (e) {
+    if (/duplicate key/i.test(e.message)) return fail(TAKEN);
+    throw e;
+  }
+  if (!id) return fail("Havola eskirgan yoki ishlatib boʻlingan. Administratordan yangisini soʻrang.");
+  await startSession(id);
+  redirect("/admin");
+}
+
+// ---------- Tarix ----------
+export async function restoreContent(id, version) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const point = /^\d{1,15}$/.test(id) ? await restorePoint(id) : null;
+  if (!point) return { error: "Bu holatni qaytarib boʻlmaydi. Sahifani yangilang." };
+  return store(point.key, point.data, version, user);
 }
 
 // ---------- Saqlash ----------

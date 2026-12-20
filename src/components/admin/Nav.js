@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, ClipboardCheck, GraduationCap, House, Images, KeyRound, LayoutDashboard, Newspaper, Phone, Send, Trophy, UserRound, UsersRound } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, GraduationCap, History, House, Images, KeyRound, LayoutDashboard, Newspaper, Phone, Send, Trophy, UserCog, UserRound, UsersRound } from "lucide-react";
 
 const items = [
   ["/admin", "Boshqaruv", LayoutDashboard],
@@ -17,11 +17,13 @@ const items = [
   ["/admin/yutuqlar", "Yutuqlar", Trophy],
   ["/admin/galereya", "Galereya", Images],
   ["/admin/aloqa", "Aloqa va menyu", Phone],
+  ["/admin/tarix", "Oʻzgarishlar tarixi", History],
+  ["/admin/xodimlar", "Xodimlar", UserCog, true], // faqat asosiy administratorga
   ["/admin/parol", "Parol", KeyRound],
 ];
 
 // Oddiy <a>: sahifa toʻliq qayta yuklanadi, formada eski maʼlumot qolib ketmaydi
-export default function Nav() {
+export default function Nav({ admin }) {
   const path = usePathname();
   const list = useRef(null);
   // Telefonda menyu yonga suriladi: ochiq boʻlim koʻrinib tursin
@@ -32,14 +34,14 @@ export default function Nav() {
   return (
     <nav aria-label="Admin panel boʻlimlari">
       <ul ref={list} className="relative flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:overflow-visible lg:px-4 lg:pb-0">
-        {items.map(([href, label, Icon]) => {
+        {items.filter(([, , , adminOnly]) => admin || !adminOnly).map(([href, label, Icon]) => {
           const active = href === "/admin" ? path === href : path.startsWith(href);
           return (
             <li key={href} className="shrink-0">
               <a
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-medium transition focus-visible:outline-2 focus-visible:outline-brand-sky ${active ? "bg-white text-navy-800" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3.5 lg:min-h-10 font-medium transition focus-visible:outline-2 focus-visible:outline-brand-sky ${active ? "bg-white text-navy-800" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
               >
                 <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} /> {label}
               </a>

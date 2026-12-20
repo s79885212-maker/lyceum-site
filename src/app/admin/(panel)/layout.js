@@ -8,8 +8,8 @@ export default async function PanelLayout({ children }) {
   const user = await requireUser();
   return (
     <div className="lg:grid lg:min-h-screen lg:grid-cols-[16rem_1fr]">
-      <aside className="bg-navy-800 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
-        <div className="flex items-center justify-between gap-3 px-4 py-4 lg:block lg:px-7 lg:py-7">
+      <aside className="bg-navy-800 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
+        <div className="flex items-center justify-between gap-3 px-4 py-4 lg:block lg:px-7 lg:py-5">
           <a href="/admin" className="flex items-center gap-3 font-display text-lg font-bold">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.jpg" alt="" width="36" height="36" className="h-9 w-9 rounded-full" /> Admin panel
@@ -18,8 +18,8 @@ export default async function PanelLayout({ children }) {
             <button className="min-h-11 rounded-lg px-3 font-medium text-white/80 hover:text-white">Chiqish</button>
           </form>
         </div>
-        <Nav />
-        <div className="mt-auto hidden px-7 py-6 lg:block">
+        <Nav admin={user.role === "admin"} />
+        <div className="mt-auto hidden px-7 py-5 lg:block">
           <p className="truncate font-medium">{user.name}</p>
           <form action={logout}>
             <button className="mt-1 text-white/70 underline-offset-4 hover:text-white hover:underline">Chiqish</button>
