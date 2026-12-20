@@ -38,7 +38,8 @@ export default async function AdminHome() {
           </li>
         ))}
       </ul>
-      <p className="mt-8"><a href="/uz" target="_blank" rel="noopener" className="font-semibold text-brand-blue hover:underline">Saytga oʻtish</a></p>
+      <p className="mt-8"><a href="/admin/qollanma" className="font-semibold text-brand-blue hover:underline">Qoʻllanmani oʻqish</a></p>
+      <p className="mt-3"><a href="/uz" target="_blank" rel="noopener" className="font-semibold text-brand-blue hover:underline">Saytga oʻtish</a></p>
     </>
   );
 }

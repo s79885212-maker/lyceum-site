@@ -8,7 +8,7 @@ export default async function PanelLayout({ children }) {
   const user = await requireUser();
   return (
     <div className="lg:grid lg:min-h-screen lg:grid-cols-[16rem_1fr]">
-      <aside className="bg-navy-800 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
+      <aside className="bg-navy-800 text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto [scrollbar-color:rgba(255,255,255,0.25)_transparent] [scrollbar-width:thin]">
         <div className="flex items-center justify-between gap-3 px-4 py-4 lg:block lg:px-7 lg:py-5">
           <a href="/admin" className="flex items-center gap-3 font-display text-lg font-bold">
             {/* eslint-disable-next-line @next/next/no-img-element */}

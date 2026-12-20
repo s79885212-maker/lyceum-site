@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, ClipboardCheck, GraduationCap, History, House, Images, KeyRound, LayoutDashboard, Newspaper, Phone, Send, Trophy, UserCog, UserRound, UsersRound } from "lucide-react";
+import { BookOpen, CalendarCheck, ClipboardCheck, GraduationCap, History, House, Images, KeyRound, LayoutDashboard, Newspaper, Phone, Send, Trophy, UserCog, UserRound, UsersRound } from "lucide-react";
 
 const items = [
   ["/admin", "Boshqaruv", LayoutDashboard],
@@ -19,6 +19,7 @@ const items = [
   ["/admin/aloqa", "Aloqa va menyu", Phone],
   ["/admin/tarix", "Oʻzgarishlar tarixi", History],
   ["/admin/xodimlar", "Xodimlar", UserCog, true], // faqat asosiy administratorga
+  ["/admin/qollanma", "Qoʻllanma", BookOpen],
   ["/admin/parol", "Parol", KeyRound],
 ];
 
@@ -41,7 +42,7 @@ export default function Nav({ admin }) {
               <a
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-11 items-center gap-3 rounded-lg px-3.5 lg:min-h-10 font-medium transition focus-visible:outline-2 focus-visible:outline-brand-sky ${active ? "bg-white text-navy-800" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3.5 lg:min-h-9 font-medium transition focus-visible:outline-2 focus-visible:outline-brand-sky ${active ? "bg-white text-navy-800" : "text-white/75 hover:bg-white/10 hover:text-white"}`}
               >
                 <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} /> {label}
               </a>
