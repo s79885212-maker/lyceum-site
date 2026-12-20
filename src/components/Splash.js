@@ -7,7 +7,7 @@ import { LogoMark } from "./Logo";
 // Logotip atrofidagi halqa sahifa yuklanguncha toʻladi, keyin ekran yoʻqoladi.
 // Bir seans davomida faqat bir marta koʻrsatiladi (sahifadan sahifaga oʻtganda takrorlanmaydi).
 const MIN_MS = 900; // juda tez yuklansa ham halqa koʻrinib ulgurishi uchun
-const MAX_MS = 4000; // sekin internetda ham saytni uzoq toʻsib turmaslik uchun
+const MAX_MS = 1500; // sekin internetda ham saytni uzoq toʻsib turmaslik uchun
 
 function seenBefore() {
   try {

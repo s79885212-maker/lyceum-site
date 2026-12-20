@@ -76,7 +76,7 @@ function useOrbit(n, { rx, ry, maxRx = 760, fade = true }) {
     const ro = new ResizeObserver(() => (size = { w: wrap.clientWidth, h: wrap.clientHeight }));
     ro.observe(wrap);
 
-    let raf;
+    let raf = 0;
     let angle0 = -Math.PI / 2 + 0.35;
     let last = performance.now();
 
@@ -110,9 +110,17 @@ function useOrbit(n, { rx, ry, maxRx = 760, fade = true }) {
     };
 
     place();
-    if (!reduce) raf = requestAnimationFrame(loop);
+    // Faqat ekranda koʻrinib turganda aylanadi — telefon protsessori bekorga ishlamasligi uchun
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (reduce || !entry.isIntersecting) return;
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    });
+    io.observe(wrap);
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       ro.disconnect();
     };
   }, [n, rx, ry, maxRx, fade]);
@@ -165,23 +173,23 @@ function MiniOrbit({ heroResults, label, lang }) {
   );
 }
 
+const ring = "absolute left-1/2 top-[46%] h-[1500px] w-[1500px] max-w-none -translate-x-1/2 -translate-y-1/2";
+
 function Backdrop() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
       <div className="absolute left-1/2 top-[46%] h-[900px] w-[1300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,124,246,0.16),transparent)]" />
-      <svg className="absolute left-1/2 top-[46%] h-[1500px] w-[1500px] -translate-x-1/2 -translate-y-1/2" viewBox="0 0 1500 1500">
+      {/* Har bir aylanuvchi halqa alohida svg: brauzer uni qayta chizmasdan, tayyor qatlam sifatida aylantiradi */}
+      <svg className={ring} viewBox="0 0 1500 1500">
         <g fill="none" stroke="rgba(255,255,255,0.05)">
           <circle cx="750" cy="750" r="330" />
           <circle cx="750" cy="750" r="520" />
           <circle cx="750" cy="750" r="700" />
         </g>
-        <g className="spin-slow" style={{ transformOrigin: "750px 750px" }} fill="none" strokeLinecap="round">
-          <circle cx="750" cy="750" r="520" stroke="url(#arc-blue)" strokeWidth="2" strokeDasharray="700 2567" />
-          <circle cx="750" cy="750" r="700" stroke="url(#arc-green)" strokeWidth="2" strokeDasharray="900 3498" strokeDashoffset="-1900" />
-        </g>
-        <g className="spin-slower" style={{ transformOrigin: "750px 750px" }} fill="none" strokeLinecap="round">
-          <circle cx="750" cy="750" r="330" stroke="url(#arc-sky)" strokeWidth="1.5" strokeDasharray="380 1693" strokeDashoffset="-900" />
-        </g>
+      </svg>
+      <svg className={`${ring} spin-slow will-change-transform`} viewBox="0 0 1500 1500" fill="none" strokeLinecap="round">
+        <circle cx="750" cy="750" r="520" stroke="url(#arc-blue)" strokeWidth="2" strokeDasharray="700 2567" />
+        <circle cx="750" cy="750" r="700" stroke="url(#arc-green)" strokeWidth="2" strokeDasharray="900 3498" strokeDashoffset="-1900" />
         <defs>
           <linearGradient id="arc-blue" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#2f7cf6" stopOpacity="0" />
@@ -191,6 +199,11 @@ function Backdrop() {
             <stop offset="0" stopColor="#19b886" stopOpacity="0" />
             <stop offset="1" stopColor="#19b886" stopOpacity="0.8" />
           </linearGradient>
+        </defs>
+      </svg>
+      <svg className={`${ring} spin-slower will-change-transform`} viewBox="0 0 1500 1500" fill="none" strokeLinecap="round">
+        <circle cx="750" cy="750" r="330" stroke="url(#arc-sky)" strokeWidth="1.5" strokeDasharray="380 1693" strokeDashoffset="-900" />
+        <defs>
           <linearGradient id="arc-sky" x1="0" y1="1" x2="1" y2="0">
             <stop offset="0" stopColor="#38bdf8" stopOpacity="0" />
             <stop offset="1" stopColor="#38bdf8" stopOpacity="0.7" />
