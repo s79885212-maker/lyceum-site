@@ -6,7 +6,7 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { query } from "@/lib/db";
 import { locales } from "@/i18n/locales";
-import { CONTENT_TAG, buildCertificates, buildLeaders, buildOlympiads, buildSiteData, buildStaff, deptKeys, newsTags } from "@/lib/content";
+import { CONTENT_TAG, buildCertificates, buildLeaders, buildMenu, buildOlympiads, buildPages, buildSiteData, buildStaff, deptKeys, newsTags, siteSlugs } from "@/lib/content";
 import { staffText } from "@/i18n/staff";
 import uz from "@/i18n/uz";
 import { acceptInvite, checkLogin, clearAttempts, createInvite, endSession, findInvite, getUser, hashPassword, hasUsers, normalizeLogin, requireUser, sameSecret, startSession, tooManyAttempts } from "./auth";
@@ -565,6 +565,62 @@ export async function saveAdmission(input) {
   }
   if (new Set(directions.map((d) => d.title.uz)).size !== directions.length) return { error: "Ikkita yoʻnalishning nomi bir xil." };
   return store("admission", { open: input.open === true, from: input.from, to: input.to, years, perks, directions }, input.version, user);
+}
+
+// ---------- Menyu boʻlimlari ----------
+const HAS_INSIDE = "Bu boʻlimning ichida boshqa boʻlimlar bor. Avval ularni boshqa joyga koʻchiring.";
+
+// input: { slug?, version, parent: "" | menyu kaliti, after: "" | qaysi boʻlimdan keyin, photos, texts: { uz: { title, text } } }
+export async function savePage(input) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const texts = {};
+  for (const l of locales) {
+    const title = str(input?.texts?.[l]?.title, 60).replace(/\s+/g, " ");
+    const text = str(input?.texts?.[l]?.text, 20000).split(/\n+/).map((p) => p.trim()).filter(Boolean);
+    if (title || text.length) texts[l] = { title, text };
+  }
+  if (!texts.uz?.title) return { error: "Boʻlimning oʻzbekcha nomini yozing." };
+  const photos = parsePhotos(input.photos, 60);
+  if (!photos) return { error: BAD_PHOTO };
+
+  const { overrides } = await readContent();
+  const pages = buildPages(overrides);
+  const current = pages.find((x) => x.slug === input.slug);
+  if (input.slug && !current) return { error: NOT_FOUND };
+  const inside = current && pages.some((x) => x.parent === current.key);
+  if (!texts.uz.text.length && !photos.length && !inside) return { error: "Oʻzbekcha matn yozing yoki surat qoʻshing: boʻlim boʻsh boʻlmasin." };
+
+  const tree = buildMenu(overrides).filter((m) => !m.hidden);
+  const parent = input.parent || "";
+  if (parent && inside) return { error: HAS_INSIDE };
+  const home = parent && tree.find((m) => m.key === parent && m.slug && m.key !== current?.key);
+  if (parent && !home) return { error: "Boʻlim joyini tanlang." };
+  const others = (home ? home.submenu : tree).filter((x) => x.key !== current?.key);
+  const place = others.findIndex((x) => x.key === input.after) + 1;
+  if (!place && (input.after || !parent)) return { error: "Qaysi boʻlimdan keyin turishini tanlang." };
+  const pos = placePos(others, place + 1, current?.parent === parent ? current.pos : undefined);
+
+  let slug = current?.slug;
+  if (!slug) {
+    // Oʻchirilgan boʻlimlarning manzili ham band: tarixdan qaytarish mumkin
+    const taken = new Set([...siteSlugs, "404", ...Object.keys(overrides).filter((k) => k.startsWith("page.")).map((k) => k.slice(5))]);
+    const base = slugify(texts.uz.title) || "bolim";
+    slug = base;
+    for (let i = 2; taken.has(slug); i++) slug = `${base}-${i}`;
+  }
+  const result = await store(`page.${slug}`, { parent, pos, photos, texts }, current ? input.version : 0, user);
+  return result.ok ? { ...result, slug } : result;
+}
+
+export async function deletePage(slug, version) {
+  const user = await getUser();
+  if (!user) return { error: EXPIRED };
+  const pages = buildPages((await readContent()).overrides);
+  const current = pages.find((x) => x.slug === slug);
+  if (!current) return { error: NOT_FOUND };
+  if (pages.some((x) => x.parent === current.key)) return { error: HAS_INSIDE };
+  return store(`page.${slug}`, { deleted: true }, version, user);
 }
 
 // ---------- Matnli boʻlimlar: bosh sahifa, aloqa, menyu ----------

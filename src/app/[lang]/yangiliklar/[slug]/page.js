@@ -18,7 +18,7 @@ export const generateMetadata = articleMetadata("news", "yangiliklar");
 export default async function NewsItemPage({ params }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const c = await getContent(lang);
+  const c = await getContent(lang, slug);
   // Eski havola: olimpiada natijasi endi "Yutuqlar" boʻlimida
   const olympiad = c.olympiads.find((n) => n.slug === slug);
   if (olympiad) permanentRedirect(olympiad.href);

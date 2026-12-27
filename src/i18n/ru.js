@@ -14,6 +14,7 @@ const ru = {
   },
   ui: {
     openMenu: "Открыть меню",
+    more: "Ещё",
     closeMenu: "Закрыть меню",
     toTop: "Наверх",
     mainMenu: "Главное меню",

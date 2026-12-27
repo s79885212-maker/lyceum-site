@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/admin/auth";
 import { readContent } from "@/lib/admin/store";
-import { buildOlympiads, buildSiteData, buildStaff } from "@/lib/content";
+import { buildOlympiads, buildPages, buildSiteData, buildStaff } from "@/lib/content";
 import { PageTitle, primaryCls } from "@/components/admin/ui";
 
 export const instant = false;
@@ -10,6 +10,7 @@ export default async function AdminHome() {
   const { overrides } = await readContent();
   const data = buildSiteData(overrides);
   const filled = overrides.quality?.items.filter((x) => x.uz.text).length ?? 0;
+  const pages = buildPages(overrides).length;
   const rows = [
     ["/admin/bosh-sahifa", "Bosh sahifa", "Matnlar, raqamlar, suratlar va “Litsey haqida”"],
     ["/admin/yangiliklar", "Yangiliklar", `${data.news.filter((n) => !n.olympiad).length} ta yangilik saytda`],
@@ -21,6 +22,7 @@ export default async function AdminHome() {
     ["/admin/kafedralar", "Kafedralar", `${Object.values(buildStaff(overrides)).flat().length} nafar oʻqituvchi`],
     ["/admin/yutuqlar", "Yutuqlar", `${buildOlympiads(overrides).length} ta olimpiada, ${data.certificates.length} ta sertifikat`],
     ["/admin/galereya", "Galereya", `${data.gallery.length} ta surat`],
+    ["/admin/bolimlar", "Menyu boʻlimlari", pages ? `${pages} ta qoʻshilgan boʻlim` : "Saytga yangi boʻlim qoʻshish"],
     ["/admin/aloqa", "Aloqa va menyu", "Telefon, manzil, ijtimoiy tarmoqlar va menyu nomlari"],
   ];
   return (

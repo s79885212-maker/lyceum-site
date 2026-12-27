@@ -271,7 +271,7 @@ export default function Hero({ c }) {
             href="#about"
             className="inline-flex items-center justify-center gap-3 border border-white/30 px-8 py-5 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-white transition hover:border-white hover:bg-white/5"
           >
-            {c.nav[1].label}
+            {t.menu.about}
           </a>
         </div>
         <a

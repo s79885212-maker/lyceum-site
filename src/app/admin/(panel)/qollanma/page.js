@@ -23,6 +23,7 @@ const sections = [
   ["/admin/yutuqlar", "Yutuqlar", "Olimpiada gʻoliblari, sertifikatlar, sport suratlari va raqamlar."],
   ["/admin/galereya", "Galereya", "Avval surat boʻlimini tanlang, keyin suratlarni yuklang. Bir nechtasini birdan tanlash mumkin."],
   ["/admin/bosh-sahifa", "Bosh sahifa", "Bosh sahifadagi matnlar, raqamlar, eʼlonlar va “Litsey haqida”. Raqam matn ichida ham yozilgan boʻlsa, matnni ham tuzating."],
+  ["/admin/bolimlar", "Menyu boʻlimlari", "Menyuga yangi boʻlim qoʻshish: nomi, matni va suratlari. Boʻlim menyuda alohida turishi yoki boshqa boʻlim ichida ochilishi mumkin. Saytning asl boʻlimlari bu yerdan oʻchirilmaydi."],
   ["/admin/aloqa", "Aloqa va menyu", "Telefon, manzil, ijtimoiy tarmoqlar va menyu nomlari. Manzilni toʻrtala tilda ham oʻzgartiring."],
 ];
 

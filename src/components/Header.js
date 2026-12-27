@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Mail, Phone, Printer, ChevronDown, Menu, X, MapPin } from "lucide-react";
+import DesktopNav from "./DesktopNav";
 import Logo from "./Logo";
 import { FacebookIcon, InstagramIcon, TelegramIcon, YoutubeIcon, Flag } from "./BrandIcons";
 
@@ -13,9 +14,6 @@ const socialLinks = (socials) => [
   { href: socials.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: socials.youtube, label: "YouTube", Icon: YoutubeIcon },
 ].filter((s) => s.href); // havolasi yoʻqlari koʻrsatilmaydi
-
-// Kompyuter menyusida ochiladigan ichki roʻyxati bor boʻlimlar
-const DROPDOWNS = ["education", "achievements", "departments"];
 
 // Tanlangan tilni 1 yilga eslab qolish
 function saveLang(code) {
@@ -139,46 +137,7 @@ export default function Header({ c }) {
       </div>
 
         {/* 3-qator: asosiy menyu (kompyuterda) */}
-        <nav className="hidden border-t border-white/15 lg:block" aria-label={t.ui.mainMenu}>
-          <ul className={`flex w-full items-center justify-between gap-1 px-6 py-0.5 xl:mx-auto min-[1400px]:w-[90%] min-[1700px]:w-[75%] xl:px-7`}>
-            {nav.filter((n) => !n.hidden).map((item) => {
-              const active = item.key === "home" ? pathname === item.href : pathname.startsWith(item.href);
-              // Faqat shu boʻlimlarda ochiladigan ichki menyu bor
-              const sub = DROPDOWNS.includes(item.key) ? item.children : [];
-              return (
-                <li key={item.key} className="group/item relative">
-                  <Link
-                    href={item.href}
-                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 font-semibold xl:px-3 transition hover:bg-white/8 ${lang === "zh" ? "text-base tracking-wide" : "text-sm xl:text-base"} hover:text-white ${
-                      active ? "text-white" : "text-white/95"
-                    }`}
-                  >
-                    {item.label}
-                    {sub.length > 0 && (
-                      <ChevronDown className="h-3.5 w-3.5 opacity-90 transition group-hover/item:rotate-180" />
-                    )}
-                  </Link>
-                  {sub.length > 0 && (
-                    <div className={`invisible absolute ${item.key === "departments" ? "right-0" : "left-0"} top-full z-50 pt-3 opacity-0 transition group-focus-within/item:visible group-focus-within/item:opacity-100 group-hover/item:visible group-hover/item:opacity-100`}>
-                      <ul className="w-72 rounded-2xl border border-white/10 bg-navy-700 p-2 shadow-2xl shadow-black/40">
-                        {sub.map((ch) => (
-                          <li key={ch.key}>
-                            <Link
-                              href={ch.href}
-                              className="block rounded-xl px-3.5 py-2.5 text-sm font-medium leading-snug text-white/90 transition hover:bg-white/8 hover:text-white"
-                            >
-                              {ch.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-              </ul>
-        </nav>
+        <DesktopNav nav={nav} lang={lang} t={t} />
     </header>
 
       {/* Toʻliq ekranli menyu (header tashqarisida — backdrop-blur fixed ni buzmasligi uchun) */}
@@ -219,9 +178,9 @@ export default function Header({ c }) {
                       </span>
                     </Link>
                     {/* Ichki boʻlimlar (Taʼlim jarayoni, Yutuqlar) — telefonda ham alohida sahifalarga oʻtish */}
-                    {DROPDOWNS.includes(item.key) && item.children.length > 0 && (
+                    {item.submenu.length > 0 && (
                       <ul className="mt-3 ml-9 space-y-1 border-l border-white/10 pl-4">
-                        {item.children.map((ch) => (
+                        {item.submenu.map((ch) => (
                           <li key={ch.key}>
                             <Link
                               href={ch.href}

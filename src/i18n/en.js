@@ -14,6 +14,7 @@ const en = {
   },
   ui: {
     openMenu: "Open menu",
+    more: "More",
     closeMenu: "Close menu",
     toTop: "Back to top",
     mainMenu: "Main menu",

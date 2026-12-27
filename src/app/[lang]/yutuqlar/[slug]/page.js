@@ -31,7 +31,7 @@ export async function generateMetadata(props) {
 export default async function AchievementsSlugPage({ params }) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const c = await getContent(lang);
+  const c = await getContent(lang, slug);
   const parts = c.nav.find((n) => n.key === "achievements").children;
   const child = parts.find((ch) => ch.id === slug);
   if (child && sections[slug]) {

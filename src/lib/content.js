@@ -14,6 +14,7 @@
 //   admission             — yoʻnalishlar va qabul: src/lib/admission.js
 //   home.<boʻlim>         — hero, stats, ticker, about, life, staff va contacts, menu, useful (maydonlari: src/lib/admin/sections.js)
 //   quality               — taʼlim sifati: { items: [{ uz: { title, text }, ... }] }
+//   page.<slug>           — xodim qoʻshgan menyu boʻlimi: { parent, pos, photos, texts: { uz: { title, text } } } yoki { deleted: true }
 //   online                — onlayn taʼlim: { links: { <fan>: "https://t.me/..." } }
 import { cacheLife, cacheTag } from "next/cache";
 import { hasDb, query } from "@/lib/db";
@@ -32,9 +33,11 @@ export const CONTENT_TAG = "content";
 
 // Oʻzgartirilgan boʻlimlar. Admin panel saqlaganda CONTENT_TAG yangilanadi va sahifalar qayta tuziladi.
 // Baza javob bermasa, xato ataylab ushlanmaydi: aks holda sahifa eski, oʻzgartirilmagan matn bilan tuzilib qolardi.
-async function loadOverrides() {
+// scope — manzildagi slug (faqat /[slug] sahifalarida beriladi). Aks holda xodim endigina qoʻshgan sahifani birinchi
+// ochgan odam 404 koʻradi: Next.js unga deploy paytidagi eski nusxani beradi. Slug bilan esa yozuv alohida, yangi oʻqiladi.
+async function loadOverrides(scope = "") {
   "use cache";
-  cacheTag(CONTENT_TAG);
+  cacheTag(CONTENT_TAG, `${CONTENT_TAG}:${scope.slice(0, 100)}`);
   cacheLife("max");
   if (!hasDb) return {};
   const rows = await query("select key, data from content");
@@ -53,12 +56,12 @@ function merge(defaults, overrides, prefix) {
   return out;
 }
 
-export async function getSiteData() {
-  return buildSiteData(await loadOverrides());
+export async function getSiteData(scope) {
+  return buildSiteData(await loadOverrides(scope));
 }
 
-export async function getTexts(lang) {
-  return buildTexts(lang, await loadOverrides());
+export async function getTexts(lang, scope) {
+  return buildTexts(lang, await loadOverrides(scope));
 }
 
 // ---------- Sayt va admin panel uchun umumiy hisoblash ----------
@@ -231,10 +234,41 @@ export function buildStaff(overrides) {
 // Fan, mutaxassislik va daraja: tayyor kalit ("math") yoki xodim yozgan matn ({ uz, ru, en, zh })
 export const choiceLabel = (dict, value, lang) => (typeof value === "string" ? dict[value] : value?.[lang] || value?.uz);
 
+// ---------- Xodimlar qoʻshgan menyu boʻlimlari ----------
+// parent — qaysi boʻlim ichida ("" — yuqori menyuning oʻzida). Ichki boʻlimning ichida yana boʻlim boʻlmaydi
+const pageKey = (slug) => `page:${slug}`;
+export function buildPages(overrides) {
+  const all = entries(overrides, "page.").filter(([, x]) => !x.deleted).map(([slug, x]) => ({ slug, key: pageKey(slug), ...x }));
+  const top = new Set([...siteDefaults.menu.filter((m) => !m.hidden && m.slug).map((m) => m.key), ...all.filter((x) => !x.parent).map((x) => x.key)]);
+  // Boʻlimi oʻchirilgan boʻlsa (tarixdan qaytarilganda), sahifa yoʻqolmaydi — yuqori menyuga chiqadi
+  return all.map((x) => (top.has(x.parent) ? x : { ...x, parent: "" }));
+}
+
+// Menyu daraxti: [{ key, slug, hidden, pos, submenu: [{ key, slug yoki id, pos }] }] — tartib raqami boʻyicha
+export function buildMenu(overrides) {
+  const pages = buildPages(overrides);
+  const byPos = (a, b) => a.pos - b.pos;
+  const inside = (key) => pages.filter((x) => x.parent === key);
+  return [
+    ...siteDefaults.menu.map((m, pos) => ({ key: m.key, slug: m.slug, hidden: Boolean(m.hidden), pos, submenu: [...(m.subpages ? m.children.map((ch, i) => ({ ...ch, pos: i })) : []), ...inside(m.key)].sort(byPos) })),
+    ...inside("").map((x) => ({ key: x.key, slug: x.slug, hidden: false, pos: x.pos, submenu: inside(x.key).sort(byPos) })),
+  ].sort(byPos);
+}
+
+export const siteSlugs = siteDefaults.menu.map((m) => m.slug).filter(Boolean);
+const pageLabel = (x, lang) => x.texts[lang]?.title || x.texts.uz.title;
+
+// Bitta qoʻshilgan boʻlim sahifasi; bunday boʻlim boʻlmasa — undefined
+export async function getPage(lang, slug) {
+  const page = buildPages(await loadOverrides(slug)).find((x) => x.slug === slug);
+  return page && { key: page.key, parent: page.parent, photos: page.photos, title: pageLabel(page, lang), text: page.texts[lang]?.text?.length ? page.texts[lang].text : page.texts.uz.text };
+}
+
 export function buildSiteData(overrides) {
   const data = merge(siteDefaults, overrides, "site.");
   data.leaders = buildLeaders(overrides).map(({ key, id, photo, phone, days, hours }) => ({ key, id, photo, phone, days, hours }));
   data.menu = data.menu.map((m) => (m.key === "leadership" ? { ...m, children: data.leaders.map(({ key, id }) => ({ key, id })) } : m));
+  data.menuTree = buildMenu(overrides);
   const home = buildHome(overrides);
   data.heroResults = home.hero.items.map(({ value, icon, photo }, i) => ({ value, icon, color: heroColors[i % heroColors.length], photo }));
   data.stats = home.stats.items.map(({ value, suffix }) => ({ value, suffix }));
@@ -289,7 +323,7 @@ export function buildTexts(lang, overrides) {
   const leaders = buildLeaders(overrides);
   const home = buildHome(overrides);
   const own = (v) => v?.[lang] || v?.uz || "";
-  t.menu = { ...t.menu, ...Object.fromEntries(Object.entries(home.menu).map(([key, v]) => [key, own(v)])), ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])) };
+  t.menu = { ...t.menu, ...Object.fromEntries(Object.entries(home.menu).map(([key, v]) => [key, own(v)])), ...Object.fromEntries(leaders.map((x) => [x.key, x.titles[lang] || x.titles.uz])), ...Object.fromEntries(buildPages(overrides).map((x) => [x.key, pageLabel(x, lang)])) };
   t.pages = { ...t.pages, leadership: { ...t.pages.leadership, names: leaders.map((x) => (x.names[lang]?.length ? x.names[lang] : x.names.uz)) } };
   const { items, summary, lead, facts, perks, announcements, meta } = admissionTexts(buildAdmission(overrides), lang);
   const ownItems = (items, ...names) => items.map((x) => Object.fromEntries(names.map((name) => [name, own(x[name])])));
@@ -345,6 +379,7 @@ const itemDefaults = {
   leader: Object.keys(leaderDefaults),
   teacher: Object.keys(teacherDefaults),
   graduate: [],
+  page: [],
 };
 export function hasDefault(key) {
   const [, kind, id] = key.match(/^([a-z]+)\.(.+)$/) ?? [];

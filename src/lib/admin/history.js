@@ -19,6 +19,7 @@ const kinds = {
   certificate: ["Sertifikat", (id) => `/admin/yutuqlar/sertifikat/${id}`, (x) => x.name?.uz, (id) => buildCertificates({}).find((x) => x.id === id)?.name.uz],
   leader: ["Rahbar", (id) => `/admin/rahbariyat/${id}`, (x) => x.names?.uz?.join(" "), (id) => buildLeaders({}).find((x) => x.key === id)?.names.uz.join(" ")],
   teacher: ["Oʻqituvchi", (id) => `/admin/kafedralar/${id}`, (x) => x.name, (id) => Object.values(buildStaff({})).flat().find((x) => x.id === id)?.name],
+  page: ["Menyu boʻlimi", (id) => `/admin/bolimlar/${id}`, (x) => x.texts?.uz?.title, () => undefined],
   graduate: ["Bitiruvchi", () => "/admin/bitiruvchilar", (x) => x.name, () => undefined],
 };
 

@@ -13,6 +13,7 @@ const zh = {
   },
   ui: {
     openMenu: "打开菜单",
+    more: "更多",
     closeMenu: "关闭菜单",
     toTop: "返回顶部",
     mainMenu: "主菜单",

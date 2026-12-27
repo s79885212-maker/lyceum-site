@@ -7,9 +7,9 @@ function formatDate(iso, lang) {
   return new Intl.DateTimeFormat(dateLocales[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }
 
-// Tarjima matnlari + umumiy raqamlarni bitta obyektga birlashtiradi
-export async function getContent(lang) {
-  const [data, t] = await Promise.all([getSiteData(), getTexts(lang)]);
+// Tarjima matnlari + umumiy raqamlarni bitta obyektga birlashtiradi. scope — /[slug] sahifalarida slug (src/lib/content.js)
+export async function getContent(lang, scope) {
+  const [data, t] = await Promise.all([getSiteData(scope), getTexts(lang, scope)]);
   return {
     lang,
     t,
@@ -17,15 +17,19 @@ export async function getContent(lang) {
     map: data.map,
     socials: data.socials,
     languages: data.languages,
-    // Menyu: { key, label, href, children: [{ key, label, href }] }
-    nav: data.menu.map((m) => {
+    // Menyu: { key, label, href, children, submenu }. children — sahifa ichidagi boʻlimlar (kodda),
+    // submenu — yuqori menyuda ochiladigan roʻyxat (xodimlar qoʻshgan boʻlimlar bilan)
+    nav: data.menuTree.map((m) => {
+      const base = data.menu.find((x) => x.key === m.key);
       const href = m.slug ? `/${lang}/${m.slug}` : `/${lang}`;
       return {
         key: m.key,
         label: t.menu[m.key],
-        hidden: Boolean(m.hidden),
+        hidden: m.hidden,
         href,
-        children: (m.children ?? []).map((ch) => ({ key: ch.key, id: ch.id, label: t.menu[ch.key], href: m.subpages ? `${href}/${ch.id}` : `${href}#${ch.id}` })),
+        own: !base,
+        children: (base?.children ?? []).map((ch) => ({ key: ch.key, id: ch.id, label: t.menu[ch.key], href: base.subpages ? `${href}/${ch.id}` : `${href}#${ch.id}` })),
+        submenu: m.submenu.map((ch) => ({ key: ch.key, label: t.menu[ch.key], href: ch.slug ? `/${lang}/${ch.slug}` : `${href}/${ch.id}` })),
       };
     }),
     heroResults: data.heroResults.map((r, i) => ({ ...r, label: t.results[i] })),
