@@ -7,6 +7,8 @@ import Splash from "@/components/Splash";
 import FloatingContacts from "@/components/FloatingContacts";
 import BackToTop from "@/components/BackToTop";
 import Snow from "@/components/Snow";
+import JsonLd from "@/components/JsonLd";
+import { describe, schoolJsonLd } from "@/lib/about-site";
 import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
@@ -37,16 +39,17 @@ export async function generateMetadata({ params }) {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { t } = await getContent(lang);
+  const description = `${t.meta.description} ${describe(t, t.hero.text)}`;
   return {
     metadataBase: new URL(siteUrl),
     title: { default: t.meta.title, template: `%s — ${t.meta.title}` },
-    description: t.meta.description,
+    description,
     // Havola yuborilganda (Telegram, Facebook ...) chiqadigan rasm va matn
     openGraph: {
       type: "website",
       siteName: t.site.fullName,
       title: t.meta.title,
-      description: t.meta.description,
+      description,
       locale: { uz: "uz_UZ", ru: "ru_RU", en: "en_US", zh: "zh_CN" }[lang],
       url: `/${lang}`,
       images: [{ url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: t.site.fullName }],
@@ -54,7 +57,7 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: "summary_large_image",
       title: t.meta.title,
-      description: t.meta.description,
+      description,
       images: [`/og-${lang}.jpg`],
     },
     alternates: {
@@ -79,6 +82,7 @@ export default async function RootLayout({ children, params }) {
             __html: `try{if(sessionStorage.getItem("splash"))document.documentElement.classList.add("splash-seen")}catch(e){}`,
           }}
         />
+        <JsonLd data={await schoolJsonLd(c)} />
         <Splash lines={c.t.site.logoLines} />
         <Header c={c} />
         <main className="flex-1">{children}</main>

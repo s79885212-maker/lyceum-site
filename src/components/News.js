@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight } from "lucide-react";
+import { articleJsonLd } from "@/lib/about-site";
+import JsonLd from "./JsonLd";
 import NewsPhotos from "./NewsPhotos";
 
 // Roʻyxatdagi bitta yangilik
@@ -61,6 +63,7 @@ export function NewsArticle({ c, item, parent }) {
   const up = parent ?? { href: c.pages.news, label: t.menu.news, back: t.pages.news.back };
   return (
     <>
+      <JsonLd data={articleJsonLd(c, item)} />
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-brand-blue/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-48 left-1/4 h-[420px] w-[420px] rounded-full bg-brand-green/15 blur-3xl" />
